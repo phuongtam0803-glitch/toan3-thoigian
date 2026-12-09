@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhà Thám Hiểm Thời Gian – Toán 3</title>
+<meta name="claude:search" content="Game ôn Toán lớp 3 về thời gian biểu và cộng trừ số đo thời gian. Học sinh nhập mã, chọn một trong 5 trạm, rồi kéo thả, chọn đáp án hoặc gõ số. Màu pastel, linh vật đồng hồ Tích Tắc. Cũng có thể gọi là game Ong tìm tổ.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#FFF7E3;--ink:#2B2A33;--mut:#6b6877;--pri:#FF8A3D;--pri-d:#E26F22;--teal:#1FB6A6;--blue:#3B82F6;--card:#fff;--ok:#2EAD5B;--okbg:#E4F7EA;--bad:#E5484D;--badbg:#FDE7E8;--yel:#FFF2B3;--grn:#D9F0D3;--line:#F0DFB8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Segoe UI',Roboto,Arial,sans-serif;font-size:18px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+#app{max-width:720px;margin:0 auto;padding:12px 14px 40px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 0 var(--ink)}
+.center{text-align:center}
+h1{font-size:28px;line-height:1.15;margin:6px 0;color:var(--pri-d)}
+h2{font-size:24px;margin:6px 0}
+.sub{margin:6px 0 14px;color:var(--mut)}
+.h{font-weight:800;margin-bottom:8px}
+.mascot{width:64px;height:64px;vertical-align:middle}
+.mascot.big{width:110px;height:110px}
+.mascot.sm{width:40px;height:40px;margin-right:8px}
+.btn{font:inherit;font-weight:800;font-size:19px;padding:12px 20px;border-radius:16px;border:3px solid var(--ink);background:var(--pri);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink);min-height:50px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{background:#d9d4c7;color:#8b8678;box-shadow:0 4px 0 #8b8678;border-color:#8b8678;cursor:not-allowed}
+.btn.big{display:block;width:100%;margin:12px 0 0}
+.btn.ghost{background:#fff;color:var(--ink)}
+.link{font:inherit;background:none;border:0;color:var(--blue);font-weight:800;cursor:pointer;padding:8px}
+.inp{font:inherit;font-size:22px;font-weight:800;width:100%;padding:12px 14px;border:3px solid var(--ink);border-radius:14px;text-align:center;text-transform:uppercase;background:#fff}
+.inp.num{text-transform:none;width:120px}
+.inp.good{background:var(--okbg);border-color:var(--ok)}.inp.bad{background:var(--badbg);border-color:var(--bad)}
+label{display:block;font-weight:800;margin:14px 0 6px}
+.err{color:var(--bad);font-weight:800;min-height:24px;margin-top:6px}
+.note{background:var(--yel);border:2px dashed #c9a400;border-radius:12px;padding:8px 12px;font-size:16px;margin:10px 0}
+.note.ok{background:var(--okbg);border-color:var(--ok);border-style:solid}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.top>div:first-child{display:flex;align-items:center}
+.prog{flex:1;height:14px;background:#fff;border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.stats{display:flex;gap:12px;margin:10px 0}
+.stats div{flex:1;background:#fff;border:3px solid var(--ink);border-radius:16px;text-align:center;padding:8px}
+.stats b{display:block;font-size:30px;color:var(--pri-d);line-height:1.1}.stats span{font-size:15px;color:var(--mut)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;font:inherit;font-weight:800;padding:12px 6px;border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff}
+.hint{font-size:15px;color:var(--mut);margin:8px 0 0}
+.tram{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px;margin:10px 0;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.tram:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.tram .ic{font-size:36px}.tram .tx{flex:1}.tram .tx b{display:block;font-size:19px}.tram small{color:var(--mut);font-size:15px;display:block}
+.tram .bs{font-weight:800;font-size:15px;white-space:nowrap}
+.legend{text-align:center;color:var(--mut);font-size:15px}
+.score{display:flex;gap:10px;margin:10px 0}
+.score div{flex:1;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 10px;text-align:center}
+.score small{display:block;font-size:13px;color:var(--mut)}.score b{font-size:24px}
+.score .turn{background:var(--yel)}
+.turnbar{border-radius:12px;padding:6px 12px;font-weight:800;text-align:center;color:#fff;margin:6px 0}
+.turnbar.p0{background:var(--teal)}.turnbar.p1{background:var(--blue)}
+.q .badge{display:inline-block;font-size:14px;font-weight:800;padding:3px 10px;border-radius:20px;background:var(--grn);border:2px solid var(--ink)}
+.q .badge.hard{background:#FFD9B8}
+.prompt{font-size:21px;font-weight:800;margin:12px 0}
+.vis{margin:10px 0;overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:17px;background:#fff}
+.tbl th,.tbl td{border:2px solid var(--ink);padding:6px 8px;text-align:center}
+.tbl th{background:var(--yel)}
+.tbl td:first-child{text-align:left}
+.clockwrap{text-align:center}.clock{width:210px;height:210px}.clock.mirror{transform:scaleX(-1)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;font:inherit;font-size:20px;font-weight:800;text-align:left;padding:12px;border:3px solid var(--ink);border-radius:16px;background:#fff;cursor:pointer;min-height:54px}
+.opt b{width:34px;height:34px;flex:none;border-radius:50%;background:var(--yel);border:2px solid var(--ink);display:grid;place-items:center}
+.opt:active:not(:disabled){background:var(--yel)}
+.opt.good{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.typebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.unit{font-weight:800;font-size:20px}
+.slotsarea{margin:10px 0}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:118px;min-height:62px;vertical-align:middle;border:3px dashed #8b8678;border-radius:14px;background:#faf6ea;padding:3px}
+.slot.good{border:3px solid var(--ok);background:var(--okbg)}.slot.bad{border:3px solid var(--bad);background:var(--badbg)}
+.nest{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--grn);border:3px solid var(--ink);border-radius:16px;padding:8px 10px;margin:8px 0;flex-wrap:wrap}
+.nestlab{font-weight:800;flex:1;min-width:120px}.nestlab b{font-size:22px}
+.ord{display:flex;align-items:center;gap:10px;margin:8px 0}.ord>b{width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.ord .slot{flex:1}
+.eq{display:flex;align-items:flex-end;justify-content:center;gap:6px;flex-wrap:wrap}
+.eqbox{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;font-size:16px}.eqbox .slot{min-width:92px}.eqbox small{font-weight:800;color:var(--mut)}.eqbox>b{padding:14px 6px}
+.op{font-size:24px;font-weight:800;padding-bottom:14px}
+.tbl .slot{min-width:64px;min-height:44px;border-radius:10px}
+.bankwrap{margin-top:14px;background:#fffbe9;border:3px dashed var(--line);border-radius:16px;padding:8px 10px;min-height:96px}
+.bankwrap small{display:block;color:var(--mut);font-size:14px;margin-bottom:6px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;min-height:56px}
+.chip{background:var(--yel);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:800;font-size:18px;line-height:1.25;text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 var(--ink)}
+.slot .chip{box-shadow:none;margin:0}
+.chip.sel{outline:4px solid var(--blue);background:#dbe8ff}
+.chip.lift{opacity:.3}
+.chip.ghost{position:fixed;transform:translate(-50%,-60%);z-index:99;pointer-events:none;opacity:.92;box-shadow:0 8px 16px rgba(0,0,0,.3);margin:0}
+.reveal{font-size:15px;color:var(--bad);font-weight:800;margin:2px 0 6px}
+.fb{display:flex;gap:8px;align-items:flex-start;border:3px solid var(--ink);border-radius:18px;padding:12px;margin:12px 0 0}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.part{background:var(--yel)}
+.fb .mascot{flex:none}.gain{font-weight:800;color:var(--pri-d)}
+.how{margin-top:6px;font-size:17px}
+.stars{font-size:46px;letter-spacing:6px;color:#d8d3c6}.stars .on{color:#FFB400}
+.bigscore{font-size:48px;font-weight:800;color:var(--pri-d)}.bigscore small{font-size:20px;color:var(--mut)}
+.battle{background:var(--yel);border-radius:14px;padding:8px}
+.adm{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.adm select{font:inherit;padding:8px;border:3px solid var(--ink);border-radius:12px}
+.scroll{overflow-x:auto}
+@media (max-width:420px){body{font-size:17px}.prompt{font-size:19px}.slot{min-width:100px}.clock{width:180px;height:180px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.lessons button{font:inherit;text-align:center;padding:10px 6px;border:3px solid var(--ink);border-radius:16px;background:#fff;cursor:pointer;line-height:1.2}
+.lessons button b{display:block;font-size:19px}.lessons button small{font-size:13px;color:var(--mut)}
+.lessons button.on{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--ink)}.lessons button.on small{color:#e9fffb}
+.q .badge.book{background:#DCEBF7;margin-left:6px}
+.clockrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px}.clockrow .clock{width:140px;height:140px}
+.opts.pics{grid-template-columns:1fr 1fr}.opts.pics .opt{flex-direction:column;padding:8px}.opts.pics .clock{width:130px;height:130px}
+.chip .clock{width:96px;height:96px;display:block}.chip:has(.clock){padding:4px}
+.mini{display:flex;align-items:center;gap:8px}.mini .clock{width:84px;height:84px;flex:none}
+.nestlab .clock{width:84px;height:84px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ====== CÀI ĐẶT CỦA CÔ ======
+   Dán đường link /exec của Google Apps Script vào giữa hai dấu nháy.
+   Để trống = chế độ chơi thử (điểm chỉ lưu trên máy). */
+window.CONFIG = { SCRIPT_URL: '' };
+</script>
+<script>/* Ngân hàng câu hỏi tự sinh – Toán 3, Bài 9.2 (thuần JS, không dùng DOM) */
+(function (root) {
+  const pad = n => String(n).padStart(2, '0');
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const uniq = a => [...new Set(a)];
+  const norm = t => ((t % 1440) + 1440) % 1440;
+  const f24 = t => { t = norm(t); return pad(Math.floor(t / 60)) + ':' + pad(t % 60); };
+  const f12 = t => { t = norm(t); const h = Math.floor(t / 60); return (h % 12 || 12) + '.' + pad(t % 60) + (h < 12 ? ' a.m.' : ' p.m.'); };
+  const fs = t => { t = norm(t); const h = Math.floor(t / 60); return (h % 12 || 12) + '.' + pad(t % 60); };
+
+  /* ---------- đồng hồ kim (SVG) ---------- */
+  function clockSVG(h, m, mirror) {
+    const cx = 100, cy = 100;
+    const ha = ((h % 12) + m / 60) * 30, ma = m * 6;
+    const pt = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+    let s = `<svg class="clock${mirror ? ' mirror' : ''}" viewBox="0 0 200 200" role="img" aria-label="đồng hồ">`;
+    s += `<circle cx="100" cy="100" r="92" fill="#fff" stroke="#2B2A33" stroke-width="6"/>`;
+    for (let i = 0; i < 60; i++) {
+      const [x1, y1] = pt(i * 6, 86), [x2, y2] = pt(i * 6, i % 5 ? 81 : 74);
+      s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2B2A33" stroke-width="${i % 5 ? 1.5 : 3}"/>`;
+    }
+    for (let n = 1; n <= 12; n++) {
+      const [x, y] = pt(n * 30, 60);
+      s += `<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="22" font-weight="800" font-family="Arial,sans-serif" fill="#2B2A33">${n}</text>`;
+    }
+    const [hx, hy] = pt(ha, 44), [mx, my] = pt(ma, 70);
+    s += `<line x1="100" y1="100" x2="${hx}" y2="${hy}" stroke="#E5484D" stroke-width="9" stroke-linecap="round"/>`;
+    s += `<line x1="100" y1="100" x2="${mx}" y2="${my}" stroke="#3B82F6" stroke-width="5" stroke-linecap="round"/>`;
+    s += `<circle cx="100" cy="100" r="6" fill="#2B2A33"/></svg>`;
+    return s;
+  }
+
+  /* ---------- giải thích kiểu Cambridge ---------- */
+  function explainDiff(a, b, F) {
+    const d = b - a, am = a % 60, bm = b % 60, ah = Math.floor(a / 60), bh = Math.floor(b / 60);
+    if (d < 60 && ah === bh) return `${bm} − ${am} = ${d} phút`;
+    if (d >= 60) return `${F(a)} → ${F(b)}: ${Math.floor(d / 60)} giờ${d % 60 ? ' ' + (d % 60) + ' phút' : ''} = ${d} phút`;
+    const next = (ah + 1) * 60, x = next - a, y = b - next;
+    return `${F(a)} → ${F(next)}: ${x} phút; ${F(next)} → ${F(b)}: ${y} phút; ${x} + ${y} = ${d} phút`;
+  }
+  function explainAdd(s, d, F) {
+    const e = s + d;
+    if (Math.floor(s / 60) === Math.floor(e / 60)) return `${F(s)} + ${d} phút = ${F(e)}`;
+    const next = (Math.floor(s / 60) + 1) * 60, x = next - s;
+    return `${F(s)} → ${F(next)}: ${x} phút; còn ${d - x} phút; ${F(next)} + ${d - x} phút = ${F(e)}`;
+  }
+
+  /* ---------- bộ dựng câu hỏi ---------- */
+  function numWrong(ans) {
+    const c = [ans - 10, ans - 5, ans - 2, ans - 1, ans + 1, ans + 2, ans + 5, ans + 10, ans + 15, ans - 15, 60 - ans].filter(x => x > 0 && x !== ans);
+    const same = uniq(c.filter(x => String(x).length === String(ans).length));
+    return shuffle(same.length >= 3 ? same : uniq(c)).slice(0, 3);
+  }
+  function timeWrong(t, F) {
+    const c = [5, -5, 10, -10, 15, -15, 20, -20, 60, -60, 45, -45].map(d => F(t + d));
+    return shuffle(uniq(c).filter(x => x !== F(t))).slice(0, 3);
+  }
+  const clean = x => typeof x === 'string' ? x.replace(/\.m\.\./g, '.m.') : x;
+  const mcqQ = o => {
+    const w = uniq(o.wrong.filter(x => x !== o.correct)).slice(0, 3);
+    return { kind: 'mcq', pts: o.pts, prompt: clean(o.prompt), html: o.html || '', options: shuffle([o.correct, ...w]).map(t => ({ t, ok: t === o.correct })), explain: clean(o.explain), gen: o.gen };
+  };
+  const typeQ = o => ({ kind: 'type', pts: o.pts, prompt: clean(o.prompt), html: o.html || '', answer: o.answer, unit: o.unit, explain: clean(o.explain), gen: o.gen });
+  const slotsQ = o => ({ kind: 'slots', pts: o.pts, prompt: clean(o.prompt), html: o.html || '', tpl: o.tpl, chips: o.chips, slots: o.slots, explain: clean(o.explain), gen: o.gen });
+
+  /* ================= TRẠM 1 – BẾN XE BUÝT ================= */
+  function diffSame() {
+    const F = pick([f24, f24, f12]), a = rnd(7, 16) * 60 + rnd(0, 40), d = rnd(5, 19), b = a + d;
+    return typeQ({ pts: 50, prompt: `Từ ${F(a)} đến ${F(b)} mất bao lâu?`, answer: d, unit: 'phút', explain: explainDiff(a, b, F), gen: 'diffSame' });
+  }
+  function diffCross() {
+    const F = pick([f24, f12]), a = rnd(7, 16) * 60 + rnd(35, 55), d = rnd(61 - (a % 60), 45), b = a + d;
+    return typeQ({ pts: 100, prompt: `Từ ${F(a)} đến ${F(b)} mất bao lâu?`, answer: d, unit: 'phút', explain: explainDiff(a, b, F), gen: 'diffCross' });
+  }
+  function minsToHour() {
+    const h = rnd(6, 16), a = h * 60 + rnd(31, 59), r = 60 - (a % 60);
+    return typeQ({ pts: 50, prompt: `Bây giờ là ${f24(a)}. Còn mấy phút nữa là ${f24((h + 1) * 60)}?`, answer: r, unit: 'phút', explain: `60 − ${a % 60} = ${r}. Còn ${r} phút nữa.`, gen: 'minsToHour' });
+  }
+  function busTable() {
+    const st = ['🏠 Phố High', '⛪ Đường Church', '🛍️ Trung tâm mua sắm', '🏊 Bể bơi'];
+    const o1 = pick([5, 10]), o2 = o1 + pick([10, 15, 20]), o3 = o2 + pick([10, 15, 20]), off = [0, o1, o2, o3];
+    const t0 = rnd(8, 15) * 60 + pick([0, 5, 10]), T = [t0, t0 + 60];
+    const i = rnd(0, 2), j = rnd(i + 1, 3), c = rnd(0, 1), name = pick(['Mia', 'Carlos', 'Lan', 'Nam', 'Mai', 'Bảo']);
+    let html = `<table class="tbl"><tr><th>Trạm</th><th>Chuyến 1</th><th>Chuyến 2</th></tr>`;
+    st.forEach((s, k) => { html += `<tr><td>${s}</td><td>${fs(T[0] + off[k])}</td><td>${fs(T[1] + off[k])}</td></tr>`; });
+    html += `</table>`;
+    const a = T[c] + off[i], b = T[c] + off[j];
+    return typeQ({ pts: 50, prompt: `${name} đi xe lúc ${fs(a)} từ ${st[i]} tới ${st[j]}. Chuyến đi dài bao lâu?`, html, answer: b - a, unit: 'phút', explain: `${fs(b)} − ${fs(a)}: ${explainDiff(a, b, fs)}`, gen: 'busTable' });
+  }
+  function ongTo() {
+    let items;
+    for (let tries = 0; tries < 50; tries++) {
+      items = [];
+      for (let k = 0; k < 4; k++) {
+        const cross = Math.random() < 0.5, a = rnd(7, 16) * 60 + (cross ? rnd(35, 55) : rnd(0, 40));
+        const d = cross ? rnd(61 - (a % 60), 45) : rnd(5, 19);
+        items.push({ a, b: a + d, d });
+      }
+      if (uniq(items.map(x => x.d)).length === 4) break;
+    }
+    const chips = items.map((x, i) => ({ id: 'o' + i, html: `🐝 Từ ${f24(x.a)}<br>đến ${f24(x.b)}` }));
+    const order = shuffle([0, 1, 2, 3]);
+    const tpl = order.map(i => `<div class="nest"><span class="nestlab">TỔ <b>${items[i].d} phút</b></span>{{${order.indexOf(i)}}}</div>`).join('');
+    return slotsQ({
+      pts: 100, prompt: 'Ong tìm tổ! Kéo mỗi chú ong vào đúng tổ có đáp án.', tpl, chips,
+      slots: order.map(i => ({ expect: 'o' + i })),
+      explain: items.map(x => `Từ ${f24(x.a)} đến ${f24(x.b)}: ${explainDiff(x.a, x.b, f24)}`).join(' • '), gen: 'ongTo'
+    });
+  }
+
+  /* ================= TRẠM 2 – TRƯỜNG HỌC ================= */
+  const ACT = ['Tập trung', 'Toán', 'Tiếng Việt', 'Khoa học', 'Tiếng Anh', 'Mĩ thuật', 'Âm nhạc', 'Thể dục', 'Ra chơi', 'Ăn trưa', 'Lịch sử'];
+  function sched() {
+    const names = shuffle(ACT).slice(0, 6); let t = 8 * 60 + 5 * rnd(0, 6); const ev = [];
+    names.forEach(n => { ev.push({ n, s: t }); t += pick([15, 20, 30, 35, 40, 45, 50, 60]); });
+    ev.forEach((e, i) => { e.e = i < 5 ? ev[i + 1].s : t; });
+    let html = `<table class="tbl"><tr><th>Hoạt động</th><th>Bắt đầu</th></tr>`;
+    ev.forEach(e => { html += `<tr><td>${e.n}</td><td>${f24(e.s)}</td></tr>`; });
+    html += `<tr><td><b>Tan học</b></td><td>${f24(t)}</td></tr></table>`;
+    return { ev, html };
+  }
+  const dur = e => e.e - e.s;
+  function schedDur() {
+    const { ev, html } = sched(), e = pick(ev);
+    return typeQ({ pts: 50, prompt: `Đọc thời gian biểu. ${e.n} kéo dài bao lâu?`, html, answer: dur(e), unit: 'phút', explain: `${e.n}: ${f24(e.s)} → ${f24(e.e)}. ${explainDiff(e.s, e.e, f24)}`, gen: 'schedDur' });
+  }
+  function schedLongest() {
+    let S; for (let k = 0; k < 50; k++) { S = sched(); const d = S.ev.map(dur).sort((a, b) => b - a); if (d[0] > d[1]) break; }
+    const best = S.ev.reduce((a, b) => dur(b) > dur(a) ? b : a);
+    const others = S.ev.filter(e => e !== best), near = others.filter(e => Math.abs(e.n.length - best.n.length) <= 3);
+    const w = shuffle(near.length >= 3 ? near : others).map(e => e.n);
+    return mcqQ({ pts: 50, prompt: 'Hoạt động nào kéo dài lâu nhất?', html: S.html, correct: best.n, wrong: w, explain: `${best.n} kéo dài ${dur(best)} phút, lâu nhất trong bảng.`, gen: 'schedLongest' });
+  }
+  function schedTotal() {
+    const { ev, html } = sched(), [x, y] = shuffle(ev).slice(0, 2);
+    return typeQ({ pts: 100, prompt: `Tổng thời gian của hai hoạt động ${x.n} và ${y.n} là bao nhiêu phút?`, html, answer: dur(x) + dur(y), unit: 'phút', explain: `${x.n}: ${dur(x)} phút; ${y.n}: ${dur(y)} phút; ${dur(x)} + ${dur(y)} = ${dur(x) + dur(y)} phút`, gen: 'schedTotal' });
+  }
+  function orderQ() {
+    const names = shuffle(ACT).slice(0, 4);
+    const ts = shuffle([rnd(0, 3) * 60 + 450 + 5 * rnd(0, 11), rnd(4, 6) * 60 + 450 + 5 * rnd(0, 11), rnd(7, 9) * 60 + 450 + 5 * rnd(0, 11), rnd(10, 12) * 60 + 450 + 5 * rnd(0, 11)]);
+    const items = names.map((n, i) => ({ n, t: ts[i], id: 'e' + i }));
+    const sorted = items.slice().sort((a, b) => a.t - b.t);
+    const tpl = sorted.map((_, i) => `<div class="ord"><b>${i + 1}</b>{{${i}}}</div>`).join('');
+    return slotsQ({
+      pts: 100, prompt: 'Kéo các hoạt động vào đúng thứ tự, từ sớm nhất đến muộn nhất trong ngày.', tpl,
+      chips: items.map(e => ({ id: e.id, html: `${e.n}<br><b>${f12(e.t)}</b>` })), slots: sorted.map(e => ({ expect: e.id })),
+      explain: 'Thứ tự đúng: ' + sorted.map(e => `${e.n} (${f12(e.t)})`).join(' → '), gen: 'orderQ'
+    });
+  }
+  function nearestHour() {
+    const h = rnd(7, 11), m = pick([5, 10, 15, 20, 25, 35, 40, 45, 50, 55]), near = m < 30 ? h : h + 1;
+    return mcqQ({ pts: 50, prompt: `Bây giờ là ${h}.${pad(m)} a.m. Giờ này gần mốc nào hơn?`, correct: `${near}.00`, wrong: [`${m < 30 ? h + 1 : h}.00`], explain: `${m} phút và ${60 - m} phút: ${m < 30 ? m + ' < ' + (60 - m) : (60 - m) + ' < ' + m}, nên ${h}.${pad(m)} gần ${near}.00 hơn.`, gen: 'nearestHour' });
+  }
+  function classEnd() {
+    const s = rnd(8, 14) * 60 + 5 * rnd(0, 11), d = pick([20, 25, 30, 35, 40, 45, 50, 55]), n = pick(ACT.filter(x => x !== 'Ra chơi' && x !== 'Ăn trưa'));
+    return mcqQ({ pts: 50, prompt: `Tiết ${n} bắt đầu lúc ${f12(s)} và kéo dài ${d} phút. Tiết học kết thúc lúc mấy giờ?`, correct: f12(s + d), wrong: timeWrong(s + d, f12), explain: explainAdd(s, d, f12), gen: 'classEnd' });
+  }
+
+  /* ================= TRẠM 3 – TIỆM XE ĐẠP ================= */
+  function rentEnd() {
+    const s = rnd(9, 16) * 60 + 5 * rnd(0, 11), d = 5 * rnd(4, 11), n = pick(['Vijay', 'Bashir', 'Lan', 'Nam', 'Mai']);
+    return mcqQ({ pts: 50, prompt: `${n} lấy xe đạp lúc ${f12(s)} và thuê trong ${d} phút. ${n} phải trả xe lúc mấy giờ?`, correct: f12(s + d), wrong: timeWrong(s + d, f12), explain: explainAdd(s, d, f12), gen: 'rentEnd' });
+  }
+  function rentRemain() {
+    const D = rnd(10, 17) * 60, r = 5 * rnd(2, 11), now = D - r, n = pick(['Bashir', 'Vijay', 'Lan', 'Nam']);
+    return typeQ({ pts: 50, prompt: `${n} phải trả xe lúc ${f12(D)}. Bây giờ là ${f12(now)}. Bạn ấy còn bao nhiêu phút?`, answer: r, unit: 'phút', explain: explainDiff(now, D, f12), gen: 'rentRemain' });
+  }
+  function walkStart() {
+    const arr = rnd(8, 16) * 60 + 5 * rnd(0, 11), d = 5 * rnd(4, 11), st = arr - d, n = pick(['Tara', 'Mai', 'Hà', 'Bình']);
+    return mcqQ({ pts: 100, prompt: `${n} đi bộ ${d} phút từ nhà tới trường và tới trường lúc ${f12(arr)}. ${n} rời nhà lúc mấy giờ?`, correct: f12(st), wrong: timeWrong(st, f12), explain: `${f12(arr)} − ${d} phút = ${f12(st)}. Kiểm tra: ${explainAdd(st, d, f12)} ✔`, gen: 'walkStart' });
+  }
+  function tripleQ() {
+    const s = rnd(8, 16) * 60 + 5 * rnd(0, 11), d = 5 * rnd(3, 11), e = s + d, miss = rnd(0, 2);
+    const val = [f12(s), d + ' phút', f12(e)], lab = ['Bắt đầu', 'Thời lượng', 'Kết thúc'];
+    const wrongs = miss === 1 ? numWrong(d).map(x => x + ' phút') : timeWrong(miss === 0 ? s : e, f12);
+    const box = k => `<div class="eqbox"><small>${lab[k]}</small>${k === miss ? '{{0}}' : `<b>${val[k]}</b>`}</div>`;
+    const tpl = `<div class="eq">${box(0)}<span class="op">+</span>${box(1)}<span class="op">=</span>${box(2)}</div>`;
+    const ex = miss === 2 ? explainAdd(s, d, f12) : miss === 1 ? explainDiff(s, e, f12) : `${f12(e)} − ${d} phút = ${f12(s)}. Kiểm tra: ${explainAdd(s, d, f12)} ✔`;
+    return slotsQ({
+      pts: 100, prompt: 'Bắt đầu + Thời lượng = Kết thúc. Kéo thẻ đúng vào ô còn thiếu.', tpl,
+      chips: [{ id: 'ok', html: val[miss] }, ...wrongs.map((w, i) => ({ id: 'w' + i, html: w }))], slots: [{ expect: 'ok' }], explain: ex, gen: 'tripleQ'
+    });
+  }
+  function clockWrong(h, m) {
+    const T = (h % 12) * 60 + m, F = t => { t = ((t % 720) + 720) % 720; return (Math.floor(t / 60) || 12) + '.' + pad(t % 60); };
+    const c = [F(T + 5), F(T - 5), F(T + 10), F(T - 10), F(T + 60), F(T - 60)];
+    if (m % 5 === 0 && m / 5 >= 1) c.unshift((m / 5) + '.' + pad(((h % 12) || 12) * 5 % 60));
+    return { F, c };
+  }
+  function clockRead() {
+    const h = rnd(1, 12), m = 5 * rnd(0, 11), { F, c } = clockWrong(h, m), ans = h + '.' + pad(m);
+    return mcqQ({ pts: 50, prompt: 'Đồng hồ chỉ mấy giờ?', html: `<div class="clockwrap">${clockSVG(h, m, false)}</div>`, correct: ans, wrong: uniq(c).filter(x => x !== ans), explain: `Kim ngắn (đỏ) chỉ số ${h}, kim dài (xanh) chỉ ${m / 5 || 12}: ${m} phút. Vậy là ${h} giờ ${m} phút = ${ans}.`, gen: 'clockRead' });
+  }
+  function mirror() {
+    let h, m; do { h = rnd(1, 12); m = 5 * rnd(0, 11); } while (m === 0 && (h === 6 || h === 12));
+    const T = (h % 12) * 60 + m, F = t => { t = ((t % 720) + 720) % 720; return (Math.floor(t / 60) || 12) + '.' + pad(t % 60); };
+    const ans = F(T), direct = F(720 - T), w = uniq([direct, F(T + 5), F(T - 5), F(T + 10), F(720 - T + 5), F(T + 60)]).filter(x => x !== ans);
+    return mcqQ({ pts: 100, prompt: '🪞 Đây là hình đồng hồ trong gương. Đồng hồ thật chỉ mấy giờ?', html: `<div class="clockwrap">${clockSVG(h, m, true)}</div>`, correct: ans, wrong: shuffle(w.filter(x => x !== direct)).slice(0, 2).concat([direct]), explain: `Lật hình lại như lật bánh: 9 ↔ 3, 10 ↔ 2, 11 ↔ 1. Giờ thật là ${ans}. (Đọc thẳng trong gương sẽ ra ${direct} – nhầm rồi nhé!)`, gen: 'mirror' });
+  }
+
+  /* ================= TRẠM 4 – NHÀ GA ================= */
+  function trainData() {
+    const a = pick([10, 15, 20]), b = pick([20, 25, 30]), c = pick([10, 15]), off = [0, a, a + b, a + b + c];
+    const gap = pick([55, 60, 65]), t0 = rnd(7, 9) * 60 + 5 * rnd(0, 11), st = ['Hightown', 'Newbridge', 'Bridgetown', 'Donbury'];
+    const T = [0, 1, 2].map(k => off.map(o => t0 + k * gap + o));
+    let html = `<table class="tbl"><tr><th>Ga</th><th>Tàu 1</th><th>Tàu 2</th><th>Tàu 3</th></tr>`;
+    st.forEach((s, i) => { html += `<tr><td>${s}</td>${T.map(r => `<td>${f12(r[i])}</td>`).join('')}</tr>`; });
+    return { st, T, gap, html: html + '</table>' };
+  }
+  function trainDur() {
+    const { st, T, html } = trainData(), i = rnd(0, 2), j = rnd(i + 1, 3), k = rnd(0, 2);
+    return typeQ({ pts: 50, prompt: `Tàu ${k + 1} đi từ ga ${st[i]} tới ga ${st[j]} mất bao lâu?`, html, answer: T[k][j] - T[k][i], unit: 'phút', explain: explainDiff(T[k][i], T[k][j], f12), gen: 'trainDur' });
+  }
+  function trainWait() {
+    const { st, T, gap, html } = trainData(), s = rnd(0, 3), k = rnd(0, 1), x = T[k][s] + 5 * rnd(1, Math.floor((gap - 10) / 5)), w = T[k + 1][s] - x;
+    return typeQ({ pts: 100, prompt: `Em tới ga ${st[s]} lúc ${f12(x)}. Em phải đợi bao lâu mới có tàu tiếp theo?`, html, answer: w, unit: 'phút', explain: `Tàu tiếp theo tới ga ${st[s]} lúc ${f12(T[k + 1][s])}. ${explainDiff(x, T[k + 1][s], f12)}`, gen: 'trainWait' });
+  }
+  function trainLatest() {
+    const { st, T, gap, html } = trainData(), k = rnd(0, 1), Y = T[k][3] + 5 * rnd(1, Math.floor((gap - 10) / 5));
+    return mcqQ({ pts: 100, prompt: `Em muốn tới ga ${st[3]} trước ${f12(Y)}. Em phải bắt tàu ở ga ${st[0]} muộn nhất lúc mấy giờ?`, html, correct: f12(T[k][0]), wrong: [0, 1, 2].filter(x => x !== k).map(x => f12(T[x][0])), explain: `Tàu ${k + 1} tới ${st[3]} lúc ${f12(T[k][3])}, trước ${f12(Y)}. Tàu ${k + 2} tới lúc ${f12(T[k + 1][3])}, quá muộn. Vậy bắt tàu ${k + 1} lúc ${f12(T[k][0])}.`, gen: 'trainLatest' });
+  }
+  function tableFill() {
+    const o1 = pick([8, 10, 12]), o2 = pick([18, 22, 24]), o3 = pick([14, 16, 18]), off = [0, o1, o1 + o2, o1 + o2 + o3];
+    const t0 = rnd(7, 8) * 60 + rnd(0, 9), T = [0, 1, 2, 3].map(k => off.map(o => t0 + k * 63 + o));
+    const st = ['🚏 Trạm xe buýt', '🛍️ Trung tâm mua sắm', '🌳 Công viên', '🚉 Ga tàu hoả'];
+    const cells = shuffle([[2, 1], [2, 2], [2, 3], [3, 1], [3, 2], [3, 3]]).slice(0, 4);
+    let html = `<table class="tbl"><tr><th>Trạm</th><th>Xe 1</th><th>Xe 2</th><th>Xe 3</th><th>Xe 4</th></tr>`; const chips = [], slots = [];
+    st.forEach((s, i) => {
+      html += `<tr><td>${s}</td>`;
+      for (let k = 0; k < 4; k++) {
+        const idx = cells.findIndex(c => c[0] === k && c[1] === i);
+        if (idx >= 0) { html += `<td>{{${slots.length}}}</td>`; chips.push({ id: 'c' + slots.length, html: fs(T[k][i]) }); slots.push({ expect: 'c' + slots.length }); } else html += `<td>${fs(T[k][i])}</td>`;
+      }
+      html += '</tr>';
+    });
+    html += '</table>';
+    const have = chips.map(c => c.html);
+    const dis = shuffle([T[1][1] + 3, T[0][2] + 4, T[2][0] + 7, T[3][0] + 2].map(fs)).filter(x => !have.includes(x)).slice(0, 1);
+    dis.forEach((d, i) => chips.push({ id: 'w' + i, html: d }));
+    return slotsQ({ pts: 100, prompt: 'Các xe đi mỗi đoạn đường mất số phút như nhau. Kéo giờ đúng vào ô trống. (Gợi ý: xe 1 đi mỗi đoạn mất bao nhiêu phút?)', tpl: html, chips, slots, explain: `Mỗi đoạn xe mất: ${o1} phút, ${o2} phút, ${o3} phút. Lấy giờ ở ga trước cộng thêm số phút của đoạn đó.`, gen: 'tableFill' });
+  }
+
+  /* ================= TRẠM 5 – CỖ MÁY LỊCH ================= */
+  const WD = ['Chủ Nhật', 'thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy'];
+  const DIM = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const dstr = d => d.getDate() + '/' + (d.getMonth() + 1);
+  function buildingAge() {
+    const y = rnd(1900, 1999), n = rnd(20, 90), y2 = y + n, what = pick(['Cây cầu', 'Toà nhà', 'Ngôi trường', 'Con đường']);
+    return typeQ({ pts: 50, prompt: `${what} này được xây năm ${y}. Đến năm ${y2}, ${what.toLowerCase()} đã được bao nhiêu năm?`, answer: n, unit: 'năm', explain: `${y2} − ${y} = ${n}. Lấy năm sau trừ năm trước.`, gen: 'buildingAge' });
+  }
+  function ageNow() {
+    const b = rnd(2012, 2019), n = pick(['Minh Khôi', 'Bảo An', 'Gia Hân', 'Tuệ Lâm']);
+    return typeQ({ pts: 50, prompt: `${n} sinh năm ${b}. Năm 2026, bạn ấy bao nhiêu tuổi?`, answer: 2026 - b, unit: 'tuổi', explain: `2026 − ${b} = ${2026 - b}. Bạn ấy ${2026 - b} tuổi.`, gen: 'ageNow' });
+  }
+  function convert() {
+    const t = pick([['tuần', 'ngày', 7, 'Mỗi tuần có 7 ngày'], ['năm', 'tháng', 12, 'Mỗi năm có 12 tháng']]), n = rnd(2, 9);
+    return typeQ({ pts: 50, prompt: `${n} ${t[0]} bằng bao nhiêu ${t[1]}?`, answer: n * t[2], unit: t[1], explain: `${t[3]}: ${n} × ${t[2]} = ${n * t[2]}.`, gen: 'convert' });
+  }
+  function dayCount() {
+    const n = rnd(3, 6), d0 = new Date(2026, rnd(2, 9), rnd(1, 20)), d1 = new Date(d0.getTime() + (n - 1) * 86400000), who = pick(['Leila', 'Minh', 'Lan', 'Nam', 'Mai']), act = pick(['đi bơi', 'tập vẽ', 'học đàn', 'đá bóng']);
+    return typeQ({ pts: 100, prompt: `${who} ${act} mỗi ngày từ ${WD[d0.getDay()]} ${dstr(d0)} tới ${WD[d1.getDay()]} ${dstr(d1)}. ${who} ${act} bao nhiêu ngày?`, answer: n, unit: 'ngày', explain: `Đếm từng ngày từ ${dstr(d0)} đến ${dstr(d1)}: ${n} ngày (tính cả ngày đầu và ngày cuối).`, gen: 'dayCount' });
+  }
+  function monthCount() {
+    const k = rnd(2, 5), m0 = rnd(1, 12 - k + 1), m1 = m0 + k - 1, who = pick(['Ahmed', 'Hà', 'Quân', 'Linh']);
+    return typeQ({ pts: 100, prompt: `${who} tham gia câu lạc bộ thể thao từ ngày 1/${m0} tới ngày ${DIM[m1 - 1]}/${m1}. Bạn ấy tham gia bao nhiêu tháng?`, answer: k, unit: 'tháng', explain: `Từ tháng ${m0} tới hết tháng ${m1}: ${k} tháng.`, gen: 'monthCount' });
+  }
+  function weekCount() {
+    const k = rnd(2, 5), d0 = new Date(2026, rnd(2, 8), rnd(1, 25)), d1 = new Date(d0.getTime() + (7 * k - 1) * 86400000), who = pick(['Ros', 'Nga', 'Tuấn', 'Phúc']);
+    return typeQ({ pts: 100, prompt: `${who} làm dự án từ ${WD[d0.getDay()]} ${dstr(d0)} tới ${WD[d1.getDay()]} ${dstr(d1)}. Dự án kéo dài bao nhiêu tuần?`, answer: k, unit: 'tuần', explain: `Từ ${dstr(d0)} tới ${dstr(d1)} có ${7 * k} ngày. ${7 * k} : 7 = ${k} tuần.`, gen: 'weekCount' });
+  }
+  function unitMatch() {
+    const pool = [['Thời gian đánh răng', 'phút'], ['Thời gian xem một bộ phim', 'giờ'], ['Thời gian đi bơi mỗi ngày từ thứ Hai tới thứ Sáu', 'ngày'], ['Thời gian làm một dự án từ 11/9 tới 8/10', 'tuần'], ['Thời gian một câu lạc bộ họp từ 1/4 tới 30/6', 'tháng'], ['Tuổi của một cây cầu xây năm 1937', 'năm']];
+    const set = shuffle(pool).slice(0, 4), chips = set.map((x, i) => ({ id: 'u' + i, html: x[1] }));
+    const tpl = set.map((x, i) => `<div class="nest"><span class="nestlab">${x[0]}</span>{{${i}}}</div>`).join('');
+    return slotsQ({ pts: 100, prompt: 'Kéo đơn vị đo thời gian phù hợp nhất vào từng tình huống.', tpl, chips, slots: set.map((_, i) => ({ expect: 'u' + i })), explain: set.map(x => `${x[0]}: ${x[1]}`).join(' • '), gen: 'unitMatch' });
+  }
+
+  /* ================= DANH SÁCH TRẠM ================= */
+  const TRAMS = [
+    { id: 't1', lesson: '9.2', lbl: '9.2·T1', icon: '🚌', name: 'Trạm 1 · Bến xe buýt', topic: 'Tính khoảng thời gian giữa hai mốc', plan: ['ongTo', 'busTable', 'busTable', 'diffSame', 'diffSame', 'diffCross', 'diffCross', 'minsToHour'] },
+    { id: 't2', lesson: '9.2', lbl: '9.2·T2', icon: '🏫', name: 'Trạm 2 · Trường học', topic: 'Đọc thời gian biểu', plan: ['orderQ', 'schedDur', 'schedDur', 'schedLongest', 'schedTotal', 'nearestHour', 'classEnd', 'schedDur'] },
+    { id: 't3', lesson: '9.2', lbl: '9.2·T3', icon: '🚲', name: 'Trạm 3 · Tiệm xe đạp', topic: 'Tìm giờ trả xe, giờ đi; đồng hồ trong gương', plan: ['tripleQ', 'rentEnd', 'rentRemain', 'walkStart', 'clockRead', 'mirror', 'tripleQ', 'rentEnd'] },
+    { id: 't4', lesson: '9.2', lbl: '9.2·T4', icon: '🚆', name: 'Trạm 4 · Nhà ga', topic: 'Đọc bảng lịch trình tàu, xe buýt', plan: ['tableFill', 'trainDur', 'trainDur', 'trainWait', 'trainWait', 'trainLatest', 'trainLatest', 'tableFill'] },
+    { id: 't5', lesson: '9.2', lbl: '9.2·T5', icon: '📅', name: 'Trạm 5 · Cỗ máy lịch', topic: 'Ngày, tuần, tháng, năm', plan: ['unitMatch', 'convert', 'ageNow', 'buildingAge', 'dayCount', 'weekCount', 'monthCount', 'convert'] }
+  ];
+  const G = { diffSame, diffCross, minsToHour, busTable, ongTo, schedDur, schedLongest, schedTotal, orderQ, nearestHour, classEnd, rentEnd, rentRemain, walkStart, tripleQ, clockRead, mirror, trainDur, trainWait, trainLatest, tableFill, buildingAge, ageNow, convert, dayCount, monthCount, weekCount, unitMatch };
+
+  function makeRound(id, team) {
+    const t = TRAMS.find(x => x.id === id);
+    if (t.bank) {
+      const items = t.bank.map(f => f());
+      if (!team) return shuffle(items).slice(0, 8);
+      const by = {}; items.forEach(q => (by[q.pts] = by[q.pts] || []).push(q));
+      Object.keys(by).forEach(k => by[k] = shuffle(by[k]));
+      const out = [];
+      while (out.length < 8) {
+        const ok = Object.keys(by).filter(k => by[k].length >= 2);
+        if (!ok.length) break;
+        const k = pick(ok); out.push(by[k].pop(), by[k].pop());
+      }
+      return out;
+    }
+    if (!team) return shuffle(t.plan).map(k => G[k]());
+    const four = shuffle(t.plan).slice(0, 4), qs = [];
+    four.forEach(k => { qs.push(G[k](), G[k]()); });
+    return qs;
+  }
+  const H = { pad, rnd, pick, shuffle, uniq, f12, f24, fs, clockSVG, explainDiff, explainAdd, mcqQ, typeQ, slotsQ, numWrong, timeWrong };
+  root.GEN = { TRAMS, makeRound, G, H };
+  if (typeof module !== 'undefined') module.exports = root.GEN;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* Bài tập trong sách – Bài 8.2 (SHS tr.110–113, SBT tr.102–105) */
+(function () {
+  const { mcqQ, typeQ, slotsQ, clockSVG } = GEN.H;
+  const tag = (q, id, src) => { q.id = id; q.src = src; q.gen = 'bk'; return q; };
+  const tbl = (head, rows) => `<table class="tbl"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  const museum = tbl(['Ngày', 'Giờ mở cửa'], [['Thứ Hai', 'Đóng cửa'], ['Thứ Ba tới thứ Sáu', '10.30 a.m. tới 5.30 p.m.'], ['Thứ Bảy', '9.00 a.m. tới 6.00 p.m.'], ['Chủ Nhật', '11.00 a.m. tới 4.00 p.m.']]);
+  const dondale = tbl(['Trạm', 'Xe 1', 'Xe 2', 'Xe 3', 'Xe 4'], [['Dondale', '12:12', '12:31', '12:48', '13:02'], ['Knightsbridge', '12:21', '12:38', '12:55', '13:11'], ['Bridgetown', '12:38', '12:52', '13:11', '13:28'], ['Treham', '12:44', '13:00', '13:17', '13:36'], ['Bodmin', '13:01', '13:17', '13:34', '13:53']]);
+  const train = tbl(['Ga', 'Tàu 1', 'Tàu 2', 'Tàu 3'], [['Hightown', '9.10 a.m.', '10.05 a.m.', '11.00 a.m.'], ['Newbridge', '9.25 a.m.', '10.20 a.m.', '11.15 a.m.'], ['Bridgetown', '9.50 a.m.', '10.45 a.m.', '11.40 a.m.'], ['Donbury', '10.00 a.m.', '10.55 a.m.', '11.50 a.m.']]);
+  const paris = tbl(['Paris (nơi đi)', '12:13', '13:13', '14:43', '15:13', '16:13'], [['London (nơi đến)', '14:30', '15:39', '17:02', '17:39', '18:39']]);
+  const ollie = tbl(['Giờ', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu'], [['9.00–10.30', 'Tiếng Anh', 'Toán', 'Tiếng Anh', 'Toán', 'Tiếng Anh'], ['10.30–11.00', 'Ra chơi', 'Ra chơi', 'Ra chơi', 'Ra chơi', 'Ra chơi'], ['11.00–12.00', 'Toán', 'Khoa học', 'Toán', 'Khoa học', 'Toán']]);
+  const class4 = tbl(['Hoạt động', 'Bắt đầu'], [['Đến trường', '09:00'], ['Tập trung', '09:15'], ['Tiếng Tây Ban Nha', '09:35'], ['Ra chơi', '10:35'], ['Toán', '10:50'], ['Lịch sử', '11:50'], ['Ăn trưa', '12:35'], ['Khoa học', '13:30'], ['Ra chơi', '14:30'], ['Mĩ thuật', '14:45'], ['<b>Tan học</b>', '15:30']]);
+  const A = 'SHS tr.111', B = 'SHS tr.112', C = 'SBT tr.102', D = 'SBT tr.103', E = 'SBT tr.104', F = 'SBT tr.105';
+  const ty = (id, src, pts, prompt, answer, unit, explain, html) => () => tag(typeQ({ pts, prompt, html, answer, unit, explain }), id, src);
+  const mc = (id, src, pts, prompt, correct, wrong, explain, html) => () => tag(mcqQ({ pts, prompt, html, correct, wrong, explain }), id, src);
+
+  const bank = [
+    ty('L1', A + ' · Bài 1', 50, 'Heidi đi tới nhà bạn. Bạn ấy tới lúc 2.00 p.m. và ra về lúc 2.45 p.m. Heidi ở nhà bạn bao lâu?', 45, 'phút', '2.45 − 2.00 = 45 phút.'),
+    ty('L2', A + ' · Bài 2', 50, 'Bể bơi mở cửa lúc 8.00 a.m. và đóng cửa lúc 6.00 p.m. Bể bơi mở cửa trong bao nhiêu giờ?', 10, 'giờ', '8 a.m. → 12 giờ trưa: 4 giờ; 12 giờ trưa → 6 p.m.: 6 giờ; 4 + 6 = 10 giờ.'),
+    mc('L3', A + ' · Bài 3', 100, 'Bây giờ là 9.25 a.m. Haibo nói: “Giờ này gần 9.00 hơn 10.00.” Vì sao Haibo nói đúng?', 'Vì 9.25 cách 9.00 có 25 phút, cách 10.00 có 35 phút', ['Vì 9.25 cách 9.00 có 35 phút, cách 10.00 có 25 phút', 'Vì 9.25 cách 9.00 có 25 phút, cách 10.00 có 25 phút', 'Vì 9.25 cách 9.00 có 45 phút, cách 10.00 có 15 phút'], '25 phút < 35 phút nên 9.25 gần 9.00 hơn. Haibo nói đúng!'),
+    ty('L4a', A + ' · Bài 4a', 50, 'Giờ mở cửa của một viện bảo tàng. Thứ Tư, bảo tàng mở cửa trong bao nhiêu giờ?', 7, 'giờ', '10.30 a.m. → 5.30 p.m.: 10.30 → 12.30 là 2 giờ; 12.30 → 5.30 là 5 giờ; 2 + 5 = 7 giờ.', museum),
+    ty('L4b', A + ' · Bài 4b', 50, 'Chủ Nhật, Zina tới bảo tàng lúc 3.15 p.m. Zina có thể ở đó bao lâu trước khi đóng cửa?', 45, 'phút', 'Chủ Nhật đóng cửa lúc 4.00 p.m. 4.00 − 3.15 = 45 phút.', museum),
+    ty('L5a', A + ' · Bài 5a', 100, 'Xe buýt chuyến 13:02 mất bao nhiêu phút để đi từ Dondale tới Bodmin?', 51, 'phút', 'Xe 4 đi 13:02 → 13:53: 13:02 → 13:30 là 28 phút; 13:30 → 13:53 là 23 phút; 28 + 23 = 51 phút.', dondale),
+    mc('L5b', A + ' · Bài 5b', 100, 'Magda đang ở Bridgetown lúc 1 p.m. (13:00). Sớm nhất bạn ấy có thể tới Treham lúc mấy giờ?', '13:17', ['13:00', '13:11', '13:36'], 'Sau 13:00, xe sớm nhất tới Bridgetown là xe lúc 13:11. Xe đó tới Treham lúc 13:17.', dondale),
+    ty('L6', B + ' · Bài 6', 50, 'Cầu Cổng Vàng ở San Francisco đi vào hoạt động ngày 27/5/1937. Jyoti tới thăm cầu ngày 27/5/2020. Khi đó cây cầu đã hoạt động bao nhiêu năm?', 83, 'năm', '2020 − 1937 = 83 năm.'),
+    ty('L7a', B + ' · Bài 7a', 50, 'Thời gian biểu thứ Ba của Lớp 4. Buổi tập trung kéo dài bao lâu?', 20, 'phút', '09:15 → 09:35: 35 − 15 = 20 phút.', class4),
+    ty('L7b', B + ' · Bài 7b', 50, 'Thời gian biểu thứ Ba của Lớp 4. Giờ ra chơi buổi sáng kéo dài bao lâu?', 15, 'phút', '10:35 → 10:50: 50 − 35 = 15 phút.', class4),
+    ty('L7c', B + ' · Bài 7c', 100, 'Hassa thích Toán và Khoa học. Tổng thời gian của hai tiết đó là bao nhiêu phút?', 120, 'phút', 'Toán 10:50 → 11:50: 60 phút. Khoa học 13:30 → 14:30: 60 phút. 60 + 60 = 120 phút = 2 giờ.', class4),
+    ty('Lm1', 'SHS tr.113 · Tư duy Toán học a', 100, 'Leila đi bơi mỗi ngày từ thứ Hai ngày 2/12 tới thứ Sáu ngày 6/12. Bạn ấy đi bơi bao nhiêu ngày?', 5, 'ngày', 'Các ngày 2, 3, 4, 5, 6 tháng 12: 5 ngày.'),
+    ty('Lm2', 'SHS tr.113 · Tư duy Toán học b', 100, 'Ahmed tham gia câu lạc bộ thể hình từ ngày 1/4 tới ngày 30/6. Bạn ấy tham gia bao nhiêu tháng?', 3, 'tháng', 'Từ tháng 4 tới hết tháng 6: tháng 4, 5, 6 = 3 tháng.'),
+    ty('Lm3', 'SHS tr.113 · Tư duy Toán học c', 100, 'Ros làm dự án từ thứ Tư ngày 11/9 tới thứ Ba ngày 8/10. Bạn ấy làm dự án trong bao nhiêu tuần?', 4, 'tuần', 'Từ 11/9 tới 8/10 có 20 + 8 = 28 ngày. 28 : 7 = 4 tuần.'),
+    ty('W1a', C + ' · Bài 1a', 50, 'Có bao nhiêu phút giữa 08:15 và 08:40?', 25, 'phút', '40 − 15 = 25 phút.'),
+    ty('W1b', C + ' · Bài 1b', 50, 'Có bao nhiêu phút giữa 10:05 và 10:55?', 50, 'phút', '55 − 5 = 50 phút.'),
+    ty('W1c', C + ' · Bài 1c', 50, 'Có bao nhiêu phút giữa 16:20 và 16:55?', 35, 'phút', '55 − 20 = 35 phút.'),
+    ty('W2a', D + ' · Bài 2a', 50, 'Nhìn hai đồng hồ. Có bao nhiêu phút từ đồng hồ thứ nhất tới đồng hồ thứ hai?', 20, 'phút', '8.45 → 9.00: 15 phút; 9.00 → 9.05: 5 phút; 15 + 5 = 20 phút.', `<div class="clockrow">${clockSVG(8, 45, false)}<b>→</b>${clockSVG(9, 5, false)}</div>`),
+    ty('W2b', D + ' · Bài 2b', 50, 'Có bao nhiêu phút từ 8:08 AM tới “tám giờ hai mươi lăm phút sáng”?', 17, 'phút', '8 giờ 25 phút = 8:25. 25 − 8 = 17 phút.'),
+    ty('W3a', D + ' · Bài 3a', 50, 'Tàu mất bao lâu để đi từ Bridgetown tới Donbury?', 10, 'phút', 'Tàu 1: 9.50 → 10.00 = 10 phút.', train),
+    ty('W3b', D + ' · Bài 3b', 100, 'Em tới ga Hightown lúc 10.30 a.m. Em phải đợi bao lâu mới có tàu tiếp theo?', 30, 'phút', 'Tàu tiếp theo tới Hightown lúc 11.00 a.m. 11.00 − 10.30 = 30 phút.', train),
+    mc('W3c', D + ' · Bài 3c', 100, 'Em muốn tới Bridgetown trước 11.20. Chuyến tàu muộn nhất em có thể bắt ở Newbridge là lúc mấy giờ?', '10.20 a.m.', ['9.25 a.m.', '11.15 a.m.', '10.45 a.m.'], 'Tàu 2 tới Bridgetown lúc 10.45, trước 11.20. Tàu 3 tới lúc 11.40, quá muộn. Vậy bắt tàu 2 ở Newbridge lúc 10.20 a.m.', train),
+    ty('W4a', E + ' · Bài 4a', 50, 'Có bao nhiêu phút giữa 11:05 và 11:20?', 15, 'phút', '20 − 5 = 15 phút.'),
+    ty('W4b', E + ' · Bài 4b', 50, 'Có bao nhiêu phút giữa 13:08 và 13:28?', 20, 'phút', '28 − 8 = 20 phút.'),
+    ty('W4c', E + ' · Bài 4c', 50, 'Có bao nhiêu phút giữa 14:08 và 14:40?', 32, 'phút', '40 − 8 = 32 phút.'),
+    ty('W5a', E + ' · Bài 5a', 50, 'Bashir thuê xe đạp và phải trả xe lúc 4 p.m. Bây giờ là 3.25 p.m. Cậu ấy còn bao nhiêu phút?', 35, 'phút', '3.25 → 3.30: 5 phút; 3.30 → 4.00: 30 phút; 5 + 30 = 35 phút.'),
+    mc('W5b', E + ' · Bài 5b', 50, 'Vijay thuê xe đạp trong 45 phút. Cậu ấy lấy xe lúc 3.10 p.m. Vijay phải trả xe lúc mấy giờ?', '3.55 p.m.', ['3.45 p.m.', '4.05 p.m.', '3.35 p.m.'], '3.10 + 45 phút = 3.55 p.m.'),
+    mc('W6', E + ' · Bài 6', 100, 'Alana muốn tới London không trễ hơn 5.30 p.m. (17:30). Chuyến tàu muộn nhất Alana có thể bắt ở Paris là lúc mấy giờ?', '14:43', ['12:13', '13:13', '15:13'], 'Chuyến 15:13 tới London lúc 17:39, trễ hơn 17:30. Chuyến 14:43 tới lúc 17:02, kịp. Vậy muộn nhất là 14:43.', paris),
+    ty('W7', E + ' · Bài 7', 100, 'Thời khoá biểu buổi sáng của lớp Ollie. Một tuần, lớp học Khoa học tất cả bao nhiêu giờ?', 2, 'giờ', 'Thứ Ba 11.00–12.00: 1 giờ; Thứ Năm 11.00–12.00: 1 giờ; 1 + 1 = 2 giờ.', ollie),
+    mc('W8', F + ' · Bài 8', 100, 'Tara đi bộ 25 phút từ nhà tới trường và tới trường lúc 9.00 a.m. Tara rời nhà lúc mấy giờ?', '8.35 a.m.', ['8.25 a.m.', '8.45 a.m.', '9.25 a.m.'], '9.00 − 25 phút = 8.35. Kiểm tra: 8.35 + 25 phút = 9.00 ✔'),
+    mc('W9a', F + ' · Bài 9a', 100, '🪞 Đây là hình đồng hồ trong gương. Đồng hồ thật chỉ mấy giờ?', '12.45', ['11.15', '12.15', '1.45'], 'Lật hình lại như lật bánh. Đồng hồ thật chỉ 12.45. (Đọc thẳng trong gương sẽ ra 11.15 – nhầm rồi nhé!)', `<div class="clockwrap">${clockSVG(12, 45, true)}</div>`),
+    ty('W9b', F + ' · Bài 9b', 100, 'Đồng hồ thật chỉ 12.45. Bruno nhìn đồng hồ rồi đi bộ tới gặp Leroy lúc 1.00 p.m. Bruno đi bộ bao lâu?', 15, 'phút', '12.45 → 1.00: 15 phút.'),
+    ty('W10', F + ' · Bài 10', 100, 'Heidi đi bơi vào mỗi thứ Bảy. Bạn ấy đi bơi vào thứ Bảy ngày 1/12. Tất cả bao nhiêu lần Heidi đi bơi trong tháng 12?', 5, 'lần', 'Các thứ Bảy: 1, 8, 15, 22, 29 tháng 12. Vậy có 5 lần.'),
+    () => {
+      const t = tbl(['Trạm', 'Xe 1', 'Xe 2', 'Xe 3', 'Xe 4'], [['Trạm xe buýt', '8.02', '9.05', '10.01', '11.03'], ['Trung tâm mua sắm', '8.12', '9.15', '10.11', '{{0}}'], ['Công viên', '8.36', '9.39', '{{1}}', '{{2}}'], ['Ga tàu hoả', '8.54', '9.57', '{{3}}', '{{4}}']]);
+      const v = ['11.13', '10.35', '11.37', '10.53', '11.55'];
+      return tag(slotsQ({
+        pts: 100, prompt: 'Tất cả xe buýt đi từ trạm xe buýt tới ga tàu hoả với thời gian như nhau. Kéo giờ vào ô trống (đều là buổi sáng).', tpl: t,
+        chips: [...v.map((x, i) => ({ id: 'k' + i, html: x })), { id: 'w0', html: '10.45' }], slots: v.map((_, i) => ({ expect: 'k' + i })),
+        explain: 'Xe 1 đi mỗi đoạn mất 10 phút, 24 phút, 18 phút. Xe 3: 10.01 + 10 = 10.11; 10.11 + 24 = 10.35; 10.35 + 18 = 10.53. Xe 4: 11.03 + 10 = 11.13; 11.13 + 24 = 11.37; 11.37 + 18 = 11.55.'
+      }), 'W11', F + ' · Bài 11');
+    }
+  ];
+  GEN.TRAMS.push({ id: 't6', lesson: '9.2', lbl: '9.2·Sách', icon: '📘', name: 'Bài tập trong sách', topic: 'Bài 8.2 (SHS tr.110–113 và SBT tr.102–105)', bank });
+})();
+
+/* Bài 9.1 – Thời gian (tiết 1–5) + bài tập trong sách (SHS tr.106–109, SBT tr.96–101) */
+(function () {
+  const { pad, rnd, pick, shuffle, uniq, mcqQ, typeQ, slotsQ, clockSVG } = GEN.H;
+  const clean = x => typeof x === 'string' ? x.replace(/\.m\.\./g, '.m.') : x;
+
+  /* ---------- định dạng giờ ---------- */
+  const h12of = h => h % 12 || 12;
+  const d24 = (h, m) => pad(h) + ':' + pad(m);
+  const d12 = (h, m) => h12of(h) + '.' + pad(m) + (h < 12 ? ' a.m.' : ' p.m.');
+  const period = h => h < 5 ? 'đêm' : h < 11 ? 'sáng' : h < 13 ? 'trưa' : h < 18 ? 'chiều' : h < 22 ? 'tối' : 'đêm';
+  const spoken = (h, m, per = true, kem = false) => {
+    let s;
+    if (kem && m >= 40) s = `${h12of(h + 1)} giờ kém ${60 - m} phút`;
+    else s = m === 0 ? `${h12of(h)} giờ đúng` : `${h12of(h)} giờ ${m} phút`;
+    return per ? s + ' ' + period(h) : s;
+  };
+  const clockHtml = (h, m) => `<div class="clockwrap">${clockSVG(h12of(h), m, false)}</div>`;
+  const rt = (lo, hi, step = 5) => ({ h: rnd(lo, hi), m: step * rnd(0, Math.floor(59 / step)) });
+
+  /* câu chọn hình (đáp án là đồng hồ kim) */
+  function picQ(o) {
+    const opts = o.clocks.map((c, i) => ({ t: clockSVG(c[0], c[1], false), ok: i === o.ok }));
+    const order = o.keep ? opts : shuffle(opts);
+    return { kind: 'mcq', optHtml: true, pts: o.pts, prompt: clean(o.prompt), html: o.html || '', options: order, explain: clean(o.explain), gen: o.gen || 'pic' };
+  }
+  const tag = (q, id, src) => { q.id = id; q.src = src; q.gen = 'bk'; return q; };
+
+  /* ================= TRẠM 1 – ĐƠN VỊ ĐO THỜI GIAN ================= */
+  function convSmall() {
+    const t = pick([
+      () => { const k = rnd(2, 9); return [`${k} phút = ? giây`, k * 60, 'giây', `1 phút = 60 giây. ${k} × 60 = ${k * 60}.`]; },
+      () => { const k = rnd(2, 9); return [`${k * 60} giây = ? phút`, k, 'phút', `60 giây = 1 phút. ${k * 60} : 60 = ${k}.`]; },
+      () => { const k = rnd(2, 9); return [`${k} giờ = ? phút`, k * 60, 'phút', `1 giờ = 60 phút. ${k} × 60 = ${k * 60}.`]; },
+      () => { const k = rnd(2, 5); return [`${k} ngày = ? giờ`, k * 24, 'giờ', `1 ngày = 24 giờ. ${k} × 24 = ${k * 24}.`]; },
+      () => { const k = rnd(2, 9); return [`${k} tuần = ? ngày`, k * 7, 'ngày', `1 tuần = 7 ngày. ${k} × 7 = ${k * 7}.`]; },
+      () => { const k = rnd(2, 6); return [`${k} năm = ? tháng`, k * 12, 'tháng', `1 năm = 12 tháng. ${k} × 12 = ${k * 12}.`]; },
+      () => { const k = rnd(2, 9); return [`${k * 60} phút = ? giờ`, k, 'giờ', `60 phút = 1 giờ. ${k * 60} : 60 = ${k}.`]; }
+    ])();
+    return typeQ({ pts: 50, prompt: t[0], answer: t[1], unit: t[2], explain: t[3], gen: 'convSmall' });
+  }
+  function convMixed() {
+    const t = pick([
+      () => { const h = rnd(2, 8), m = pick([15, 30, 45]); return [`${h} giờ ${m} phút = ? phút`, h * 60 + m, 'phút', `${h} giờ = ${h * 60} phút; ${h * 60} + ${m} = ${h * 60 + m} phút.`]; },
+      () => { const d = rnd(1, 3), h = rnd(2, 10); return [`${d} ngày ${h} giờ = ? giờ`, d * 24 + h, 'giờ', `${d} ngày = ${d * 24} giờ; ${d * 24} + ${h} = ${d * 24 + h} giờ.`]; },
+      () => { const y = rnd(2, 6); return [`? tháng = ${y} năm`, y * 12, 'tháng', `1 năm = 12 tháng. ${y} × 12 = ${y * 12}.`]; },
+      () => { const h = rnd(2, 9); return [`${h} giờ rưỡi = ? phút`, h * 60 + 30, 'phút', `${h} giờ = ${h * 60} phút; rưỡi giờ = 30 phút; ${h * 60} + 30 = ${h * 60 + 30} phút.`]; },
+      () => { const m = rnd(2, 6); return [`${m * 60 + 30} giây = ? phút ? giây (số phút)`, m, 'phút', `${m * 60 + 30} giây = ${m} phút 30 giây. Số phút là ${m}.`]; }
+    ])();
+    return typeQ({ pts: 100, prompt: t[0], answer: t[1], unit: t[2], explain: t[3], gen: 'convMixed' });
+  }
+  function daysInMonth() {
+    const m = rnd(1, 12), d = [4, 6, 9, 11].includes(m) ? 30 : m === 2 ? 28 : 31;
+    return mcqQ({ pts: 50, prompt: `Tháng ${m} có bao nhiêu ngày? (năm không nhuận)`, correct: d + ' ngày', wrong: [30, 31, 28, 29, 32].filter(x => x !== d).map(x => x + ' ngày'), explain: `Tháng ${m} có ${d} ngày.`, gen: 'daysInMonth' });
+  }
+  function claim() {
+    const h = rnd(2, 5);
+    return mcqQ({ pts: 100, prompt: `Chương trình dài ${h} giờ. Nam nói đó là ${h * 100} phút. Nam đúng không? Vì sao?`, correct: `Nam sai, vì ${h} × 60 = ${h * 60} phút`, wrong: [`Nam đúng, vì ${h} × 100 = ${h * 100} phút`, `Nam sai, vì ${h} × 24 = ${h * 24} phút`, `Nam đúng, vì ${h} giờ có ${h * 100} phút`], explain: `1 giờ = 60 phút nên ${h} giờ = ${h} × 60 = ${h * 60} phút. Nam sai.`, gen: 'claim' });
+  }
+  function unitOrder() {
+    const U = ['giây', 'phút', 'giờ', 'ngày', 'tuần', 'tháng', 'năm'], pickU = shuffle(U).slice(0, 4), sorted = pickU.slice().sort((a, b) => U.indexOf(a) - U.indexOf(b));
+    return slotsQ({
+      pts: 50, prompt: 'Xếp các đơn vị đo thời gian từ bé đến lớn.', tpl: sorted.map((_, i) => `<div class="ord"><b>${i + 1}</b>{{${i}}}</div>`).join(''),
+      chips: pickU.map(u => ({ id: u, html: u })), slots: sorted.map(u => ({ expect: u })), explain: 'Thứ tự từ bé đến lớn: ' + sorted.join(' < '), gen: 'unitOrder'
+    });
+  }
+
+  /* ================= TRẠM 2 – ĐỒNG HỒ KIM ================= */
+  function readClock() {
+    const { h, m } = rt(1, 12), ok = spoken(h, m, false), swap = m / 5 >= 1 ? spoken(m / 5, (h % 12) * 5, false) : null;
+    const wrong = uniq([swap, spoken(h, (m + 5) % 60, false), spoken(h, (m + 55) % 60, false), spoken(h % 12 + 1, m, false), spoken((h + 10) % 12 + 1, m, false)].filter(x => x && x !== ok));
+    return mcqQ({ pts: 50, prompt: 'Đồng hồ chỉ mấy giờ?', html: clockHtml(h, m), correct: ok, wrong, explain: `Kim ngắn (đỏ) chỉ số ${h}; kim dài (xanh) chỉ số ${m / 5 || 12} tức ${m} phút. Đồng hồ chỉ ${ok}.`, gen: 'readClock' });
+  }
+  function clockAmPm() {
+    const h = pick([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21]), m = 5 * rnd(0, 11), ok = d12(h, m);
+    const wrong = uniq([d12((h + 12) % 24, m), d12(h, (m + 5) % 60), d12(h, (m + 55) % 60), d12((h + 12) % 24, (m + 5) % 60)].filter(x => x !== ok));
+    return mcqQ({ pts: 50, prompt: `Đồng hồ chỉ giờ buổi ${period(h)}. Viết giờ đó theo hệ 12 giờ (a.m. hoặc p.m.).`, html: clockHtml(h, m), correct: ok, wrong, explain: `Đồng hồ chỉ ${spoken(h, m, false)}. Buổi ${period(h)} là ${h < 12 ? 'a.m. (sáng)' : 'p.m. (từ trưa tới tối)'}. Vậy là ${ok}.`, gen: 'clockAmPm' });
+  }
+  function pickClock() {
+    const h = rnd(1, 12), m = pick([5, 10, 15, 20, 25, 35, 40, 45, 50]), key = c => c[0] + ':' + c[1], seen = new Set([key([h, m])]), w = [];
+    const cand = shuffle([[h, (m + 15) % 60], [(h % 12) + 1, m], [m / 5 || 12, (h % 12) * 5], [h, (m + 30) % 60], [(h + 10) % 12 + 1, m], [h, (m + 45) % 60]]);
+    cand.forEach(c => { if (w.length < 3 && !seen.has(key(c))) { seen.add(key(c)); w.push(c); } });
+    return picQ({ pts: 50, prompt: `Đồng hồ nào chỉ ${spoken(h, m, false)}?`, clocks: [[h, m], ...w], ok: 0, explain: `${spoken(h, m, false)}: kim dài chỉ số ${m / 5} (${m} phút), kim ngắn ở gần số ${h}.`, gen: 'pickClock' });
+  }
+  function kemQ() {
+    const h = rnd(6, 11) + pick([0, 12]), m = pick([40, 45, 50, 55]), ok = d12(h, m);
+    const wrong = [d12(h + 1, 60 - m), d12(h, 60 - m), d12(h + 1, m), d12((h + 12) % 24, m)].filter(x => x !== ok);
+    return mcqQ({ pts: 100, prompt: `“${spoken(h, m, true, true)}” là mấy giờ? (viết theo a.m. / p.m.)`, correct: ok, wrong: uniq(wrong), explain: `${h12of(h + 1)} giờ kém ${60 - m} phút nghĩa là còn ${60 - m} phút nữa tới ${h12of(h + 1)} giờ, tức ${h12of(h)} giờ ${m} phút. ${period(h)} → ${ok}.`, gen: 'kemQ' });
+  }
+  function clockMatch() {
+    const hs = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, 4), ms = hs.map(() => pick([0, 15, 30, 45, 10, 20, 50]));
+    const rows = [0, 1, 2], tpl = rows.map(i => `<div class="nest"><span class="nestlab">${spoken(hs[i], ms[i], false, true)}</span>{{${i}}}</div>`).join('');
+    return slotsQ({
+      pts: 100, prompt: 'Kéo đồng hồ đúng vào từng giờ.', tpl,
+      chips: hs.map((h, i) => ({ id: 'c' + i, html: clockSVG(h, ms[i], false) })), slots: rows.map(i => ({ expect: 'c' + i })),
+      explain: rows.map(i => `${spoken(hs[i], ms[i], false, true)} = ${hs[i]}.${pad(ms[i])}`).join(' • '), gen: 'clockMatch'
+    });
+  }
+
+  /* ================= TRẠM 3 – ĐỒNG HỒ ĐIỆN TỬ: 12 GIỜ VÀ 24 GIỜ ================= */
+  function to24am() {
+    const h = rnd(1, 11), m = 5 * rnd(0, 11), ok = d24(h, m);
+    return mcqQ({ pts: 50, prompt: `Viết ${d12(h, m)} theo hệ 24 giờ.`, correct: ok, wrong: uniq([d24(h + 12, m), d24((h + 10) % 24, m), d24((h + 2) % 24, m), d24((h + 14) % 24, m)]).filter(x => x !== ok), explain: `Giờ a.m. (buổi sáng) giữ nguyên số giờ, viết đủ 4 chữ số: ${ok}.`, gen: 'to24am' });
+  }
+  function to24pm() {
+    const h = rnd(1, 11), m = 5 * rnd(0, 11), ok = d24(h + 12, m);
+    return mcqQ({ pts: 100, prompt: `Viết ${d12(h + 12, m)} theo hệ 24 giờ.`, correct: ok, wrong: uniq([d24(h + 10, m), d24(h + 2, m), d24(h, m), d24(h + 12, (m + 12) % 60)]).filter(x => x !== ok), explain: `Giờ p.m. phải cộng 12 vào số giờ: ${h} + 12 = ${h + 12}. Vậy là ${ok}.`, gen: 'to24pm' });
+  }
+  function from24() {
+    const h = rnd(13, 23), m = 5 * rnd(0, 11), x = h - 12, mm = pad(m), ok = `${x}.${mm} p.m.`;
+    const wrong = [`${x}.${mm} a.m.`, `${x % 12 + 1}.${mm} p.m.`, `${x > 1 ? x - 1 : 12}.${mm} p.m.`, `${(x + 1) % 12 + 1}.${mm} p.m.`].filter(v => v !== ok);
+    return mcqQ({ pts: 100, prompt: `Viết ${d24(h, m)} theo hệ 12 giờ (a.m. hoặc p.m.).`, correct: ok, wrong, explain: `${h} lớn hơn 12 nên là p.m. Lấy trừ 12: ${h} − 12 = ${x}. Vậy là ${ok}.`, gen: 'from24' });
+  }
+  function spoken24() {
+    const h = rnd(13, 21), m = pick([40, 45, 50, 55]), ok = d24(h, m);
+    return mcqQ({ pts: 100, prompt: `“${spoken(h, m, true, true)}” viết theo hệ 24 giờ là?`, correct: ok, wrong: uniq([d24(h + 1, 60 - m), d24(h, 60 - m), d24(h - 12, m), d24(h + 1, m)]).filter(x => x !== ok), explain: `${h12of(h + 1)} giờ kém ${60 - m} phút = ${h12of(h)} giờ ${m} phút. Buổi ${period(h)} nên cộng 12: ${h12of(h)} + 12 = ${h}. Vậy là ${ok}.`, gen: 'spoken24' });
+  }
+  function to24slots() {
+    const items = shuffle([[10, 'a.m.'], [8, 'a.m.'], [6, 'p.m.'], [11, 'p.m.'], [7, 'p.m.'], [9, 'a.m.']]).slice(0, 4);
+    const val = it => it[1] === 'a.m.' ? d24(it[0], 0) : d24(it[0] + 12, 0);
+    const chips = items.map((it, i) => ({ id: 'v' + i, html: val(it) }));
+    ['05:00', '12:00', '22:00'].filter(x => !chips.some(c => c.html === x)).slice(0, 2).forEach((x, i) => chips.push({ id: 'w' + i, html: x }));
+    return slotsQ({
+      pts: 100, prompt: 'Viết những giờ sau theo hệ 24 giờ: kéo thẻ vào đúng chỗ.', tpl: items.map((it, i) => `<div class="nest"><span class="nestlab">${it[0]} ${it[1]}</span>{{${i}}}</div>`).join(''),
+      chips, slots: items.map((_, i) => ({ expect: 'v' + i })), explain: items.map(it => `${it[0]} ${it[1]} = ${val(it)}`).join(' • ') + '. Giờ p.m. cộng 12.', gen: 'to24slots'
+    });
+  }
+  const SEG = { 0: 0, 1: 1, 2: 2, 5: 5, 8: 8, 6: 9, 9: 6 };
+  const looksSame = t => { const ds = t.replace(':', '').split(''); if (ds.some(d => !(d in SEG))) return false; const r = ds.slice().reverse().map(d => String(SEG[d])).join(''); return r === ds.join(''); };
+  function flipTime() {
+    const ok = [], bad = [];
+    for (let h = 0; h < 24; h++) for (let m = 0; m < 60; m++) { const t = d24(h, m); (looksSame(t) ? ok : bad).push(t); }
+    const c = pick(ok);
+    return mcqQ({ pts: 100, prompt: 'Milly làm rơi đồng hồ điện tử, không biết mặt nào hướng lên. Giờ nào nhìn xuôi hay ngược đều như nhau?', correct: c, wrong: shuffle(bad.filter(t => !t.includes('3') && !t.includes('4') && !t.includes('7'))).slice(0, 3), explain: `Lật ngược đồng hồ điện tử: số 0, 1, 2, 5, 8 vẫn giữ nguyên, 6 và 9 đổi chỗ cho nhau. Lật ngược ${c} vẫn ra ${c}.`, gen: 'flipTime' });
+  }
+  function sameTime() {
+    const h = rnd(1, 5), m = pick([10, 15, 20, 30, 40]), forms = shuffle([['p', d24(h + 12, m)], ['p', spoken(h + 12, m, true)], ['a', d12(h, m)]]), names = shuffle(['Mia', 'Amy', 'Tara']);
+    const odd = names[forms.findIndex(f => f[0] === 'a')], same = names.filter(n => n !== odd);
+    return mcqQ({ pts: 100, prompt: `${names[0]} hẹn gặp lúc “${forms[0][1]}”, ${names[1]} hẹn lúc “${forms[1][1]}”, ${names[2]} hẹn lúc “${forms[2][1]}”. Hai bạn nào đến cùng lúc?`, correct: same.slice().sort().join(' và '), wrong: [[odd, same[0]], [odd, same[1]]].map(a => a.sort().join(' và ')).concat(['Cả ba bạn đến cùng lúc']), explain: `${d24(h + 12, m)} và “${spoken(h + 12, m, true)}” đều là ${d12(h + 12, m)}. Còn ${d12(h, m)} là buổi sáng, sớm hơn nhiều.`, gen: 'sameTime' });
+  }
+
+  /* ================= TRẠM 4 – ĐÚNG GIỜ / SAI GIỜ ================= */
+  function dungSai() {
+    const h = rnd(13, 21), m = pick([10, 15, 20, 30, 40, 45, 50]), kem = m >= 40 && Math.random() < .6, right = Math.random() < .5, say = spoken(h, m, true, kem);
+    let write = d24(h, m), why = `${say} = ${d24(h, m)}. Ghi đúng.`;
+    if (!right) {
+      const e = pick([0, 1, 2]);
+      if (e === 0) { write = d24(h - 12, m); why = `${say} thuộc buổi ${period(h)} nên phải cộng 12: ${d24(h, m)}. Bạn quên cộng 12.`; }
+      else if (e === 1) { write = d24(h, (m + 30) % 60 || 10); why = `${say} = ${d24(h, m)}. Số phút bị ghi sai.`; }
+      else { write = d24(h + 1, m); why = `${say} = ${d24(h, m)}. Số giờ bị ghi sai.`; }
+      if (write === d24(h, m)) { write = d24(h - 12, m); why = `Phải cộng 12 cho giờ ${period(h)}: ${d24(h, m)}.`; }
+    }
+    return mcqQ({ pts: 50, prompt: `Cô đọc: “${say}”. Bạn ghi theo hệ 24 giờ: ${write}. Đúng giờ hay Sai giờ?`, correct: right ? 'ĐÚNG GIỜ' : 'SAI GIỜ', wrong: [right ? 'SAI GIỜ' : 'ĐÚNG GIỜ'], explain: why, gen: 'dungSai' });
+  }
+  function errorSpot() {
+    const h = rnd(1, 9);
+    return mcqQ({ pts: 100, prompt: `Ava đổi ${h} p.m. sang hệ 24 giờ và ghi ${d24(h + 10, 0)}. Ava sai ở đâu?`, correct: 'Ava cộng thêm 10, phải cộng thêm 12', wrong: ['Ava cộng thêm 12, phải cộng thêm 10', 'Ava trừ đi 12, phải cộng thêm 12', 'Ava giữ nguyên số giờ, phải cộng 12'], explain: `${h} p.m. phải cộng 12: ${h} + 12 = ${h + 12}, viết ${d24(h + 12, 0)}. Ava đã cộng 10 nên ra ${d24(h + 10, 0)}.`, gen: 'errorSpot' });
+  }
+  function fixIt() {
+    const h = rnd(1, 9), ok = d24(h + 12, 0);
+    return mcqQ({ pts: 50, prompt: `Ava đổi ${h} p.m. ra giờ 24 và ghi ${d24(h + 10, 0)}. Sửa lại cho đúng.`, correct: ok, wrong: uniq([d24(h, 0), d24(h + 10, 0).replace(/^\d\d/, pad(h + 11)), d24(h + 14, 0)]).filter(x => x !== ok), explain: `${h} + 12 = ${h + 12}. Đáp án đúng là ${ok}.`, gen: 'fixIt' });
+  }
+
+  /* ================= TRẠM 5 – BÀI TẬP TRONG SÁCH (8.1) ================= */
+  const SA = 'SHS tr.107', SB = 'SHS tr.108', SC = 'SHS tr.109', W97 = 'SBT tr.97', W98 = 'SBT tr.98', W99 = 'SBT tr.99', W100 = 'SBT tr.100', W101 = 'SBT tr.101';
+  const ty = (id, src, pts, prompt, answer, unit, explain, html) => () => tag(typeQ({ pts, prompt, html, answer, unit, explain }), id, src);
+  const mc = (id, src, pts, prompt, correct, wrong, explain, html) => () => tag(mcqQ({ pts, prompt, html, correct, wrong, explain }), id, src);
+  const sl = (id, src, pts, prompt, rows, chips, extra, explain) => () => tag(slotsQ({
+    pts, prompt, tpl: rows.map((r, i) => `<div class="nest"><span class="nestlab">${r[0]}</span>{{${i}}}</div>`).join(''),
+    chips: chips.map((c, i) => ({ id: 'k' + i, html: c })), slots: rows.map(r => ({ expect: 'k' + chips.indexOf(r[1]) })), explain
+  }), id, src);
+
+  const book = [
+    ty('S1a', SA + ' · Bài 1a', 50, 'Có bao nhiêu ngày trong tháng 9?', 30, 'ngày', 'Tháng 9 có 30 ngày.'),
+    ty('S1b', SA + ' · Bài 1b', 50, 'Có bao nhiêu phút trong 1 giờ?', 60, 'phút', '1 giờ = 60 phút.'),
+    ty('S1c', SA + ' · Bài 1c', 50, 'Có bao nhiêu tháng trong một năm?', 12, 'tháng', '1 năm = 12 tháng.'),
+    ty('S1d', SA + ' · Bài 1d', 50, 'Có bao nhiêu giây trong 1 phút?', 60, 'giây', '1 phút = 60 giây.'),
+    ty('S2a', SA + ' · Bài 2a', 50, '3 phút = ? giây', 180, 'giây', '3 × 60 = 180 giây.'),
+    ty('S2b', SA + ' · Bài 2b', 100, '5 giờ 30 phút = ? phút', 330, 'phút', '5 giờ = 300 phút; 300 + 30 = 330 phút.'),
+    ty('S2c', SA + ' · Bài 2c', 50, '7 tuần = ? ngày', 49, 'ngày', '7 × 7 = 49 ngày.'),
+    ty('S2d', SA + ' · Bài 2d', 100, '? tháng = 3 năm', 36, 'tháng', '3 × 12 = 36 tháng.'),
+    ty('S2e', SA + ' · Bài 2e', 100, '? giờ = 2 ngày 6 giờ', 54, 'giờ', '2 ngày = 48 giờ; 48 + 6 = 54 giờ.'),
+    ty('S2f', SA + ' · Bài 2f', 100, '? phút = 7 ½ giờ', 450, 'phút', '7 giờ = 420 phút; ½ giờ = 30 phút; 420 + 30 = 450 phút.'),
+    ty('S2g', SA + ' · Bài 2g', 50, '300 giây = ? phút', 5, 'phút', '300 : 60 = 5 phút.'),
+    () => tag(picQ({ pts: 100, keep: true, prompt: 'Ali đi bơi lúc 5.15 p.m. Đồng hồ nào chỉ lúc Ali đi bơi?', clocks: [[5, 30], [3, 25], [5, 15], [6, 15]], ok: 2, explain: '5.15: kim dài chỉ số 3 (15 phút), kim ngắn ở gần số 5. Đó là đồng hồ C.' }), 'S3', SA + ' · Bài 3'),
+    sl('S4', SB + ' · Bài 4', 50, 'Viết các giờ sau bằng a.m. hoặc p.m. (ví dụ: bốn giờ mười phút chiều = 4.10 p.m.)', [['bảy giờ mười lăm phút sáng', '7.15 a.m.'], ['mười giờ kém mười lăm phút tối', '9.45 p.m.'], ['ba giờ hai mươi phút chiều', '3.20 p.m.']], ['7.15 a.m.', '9.45 p.m.', '3.20 p.m.', '7.15 p.m.', '10.15 p.m.'], 0, 'Mười giờ kém mười lăm phút tối = 9 giờ 45 phút tối = 9.45 p.m.'),
+    mc('S5', SB + ' · Bài 5', 100, 'Petra nhìn đồng hồ trong lớp và nói: “Gần tới giờ ăn trưa rồi.” Viết giờ trên đồng hồ bằng a.m. hoặc p.m.', '11.45 a.m.', ['11.45 p.m.', '9.55 a.m.', '12.45 a.m.'], 'Kim ngắn gần số 12, kim dài chỉ số 9 (45 phút): 11.45. Gần giờ ăn trưa nên là buổi sáng: 11.45 a.m.', `<div class="clockwrap">${clockSVG(11, 45, false)}</div>`),
+    mc('S6', SB + ' · Bài 6', 50, 'Chen đi bơi lúc năm giờ mười phút vào buổi chiều. Đồng hồ điện tử nào chỉ lúc Chen đi bơi?', '17:10', ['05:10', '10:05', '15:10'], 'Năm giờ mười phút chiều = 5.10 p.m. Cộng 12: 5 + 12 = 17. Vậy là 17:10.'),
+    mc('S7', SB + ' · Bài 7', 100, 'Đồng hồ treo tường chỉ như hình. Hai đồng hồ điện tử nào chỉ cùng giờ với đồng hồ này?', '06:00 và 18:00', ['12:00 và 16:00', '06:00 và 12:30', '12:30 và 18:00'], 'Đồng hồ chỉ 6 giờ đúng. Có thể là 06:00 (sáng) hoặc 18:00 (chiều, 6 + 12).', `<div class="clockwrap">${clockSVG(6, 0, false)}</div>`),
+    mc('S8', SC + ' · Bài 8', 100, 'Ava đổi 9 p.m. sang hệ 24 giờ và ghi 19:00. Đáp án nào mới đúng?', '21:00', ['09:00', '19:00', '20:00'], '9 p.m. cộng 12: 9 + 12 = 21, viết 21:00. Ava đã cộng 10 nên sai.'),
+    () => { const q = flipTime(); return tag(q, 'SM', SC + ' · Tư duy Toán học'); },
+    ty('B1a', W97 + ' · Bài 1a', 50, '5 phút = ? giây', 300, 'giây', '5 × 60 = 300 giây.'),
+    ty('B1b', W97 + ' · Bài 1b', 50, '4 giờ = ? phút', 240, 'phút', '4 × 60 = 240 phút.'),
+    ty('B1c', W97 + ' · Bài 1c', 50, '3 tuần = ? ngày', 21, 'ngày', '3 × 7 = 21 ngày.'),
+    ty('B1d', W97 + ' · Bài 1d', 50, '? tháng = 2 năm', 24, 'tháng', '2 × 12 = 24 tháng.'),
+    ty('B1e', W97 + ' · Bài 1e', 50, '120 giây = ? phút', 2, 'phút', '120 : 60 = 2 phút.'),
+    ty('B1f', W97 + ' · Bài 1f', 50, '600 phút = ? giờ', 10, 'giờ', '600 : 60 = 10 giờ.'),
+    sl('B2', W97 + ' · Bài 2', 50, 'Ghép mỗi giờ với đồng hồ điện tử đúng.', [['bốn giờ rưỡi', '04:30'], ['4 giờ đúng', '04:00'], ['ba giờ rưỡi', '03:30']], ['04:30', '04:00', '03:30', '03:15', '03:45'], 0, 'Bốn giờ rưỡi = 04:30; 4 giờ đúng = 04:00; ba giờ rưỡi = 03:30.'),
+    ty('B3a', W97 + ' · Bài 3a', 100, 'Từ ngày 2 tháng 2 năm 2020 tới ngày 23 tháng 2 năm 2020 là bao nhiêu tuần?', 3, 'tuần', 'Từ 2/2 tới 23/2 có 21 ngày. 21 : 7 = 3 tuần.'),
+    ty('B3b', W97 + ' · Bài 3b', 100, 'Từ ngày 1 tháng 1 năm 2001 tới ngày 31 tháng 12 năm 2008 là bao nhiêu năm?', 8, 'năm', 'Từ đầu năm 2001 tới hết năm 2008: 2008 − 2001 + 1 = 8 năm.'),
+    ty('B3c', W97 + ' · Bài 3c', 100, 'Từ ngày 1 tháng 3 năm 2009 tới ngày 30 tháng 11 năm 2010 là bao nhiêu tháng?', 21, 'tháng', 'Từ 1/3/2009 tới 28/2/2010 là 12 tháng; từ 1/3/2010 tới 30/11/2010 là 9 tháng; 12 + 9 = 21 tháng.'),
+    mc('B4', W98 + ' · Bài 4', 50, 'Chọn giờ điện tử giống giờ trên đồng hồ kim.', '9:15', ['3:15', '3:45', '9:45'], 'Kim dài chỉ số 3 (15 phút), kim ngắn ở ngay sau số 9. Vậy là 9:15.', `<div class="clockwrap">${clockSVG(9, 15, false)}</div>`),
+    mc('B6', W99 + ' · Bài 6', 100, 'Joe nói: “Để đổi giờ sau giữa trưa từ hệ 12 giờ sang hệ 24 giờ, chỉ cần lấy số phút cộng với 12.” Joe nói đúng hay sai?', 'Sai, phải cộng 12 vào số giờ', ['Đúng, vì số phút cũng cộng 12', 'Sai, phải trừ 12 vào số giờ', 'Đúng, vì phút và giờ đều cộng 12'], 'Chỉ cộng 12 vào số giờ, số phút giữ nguyên. Ví dụ 3.40 p.m. = 15:40.'),
+    ty('B7a', W99 + ' · Bài 7a', 100, '2 năm = ? tuần', 104, 'tuần', '1 năm có 52 tuần. 2 × 52 = 104 tuần.'),
+    ty('B7b', W99 + ' · Bài 7b', 50, '10 giờ 30 phút = ? phút', 630, 'phút', '10 giờ = 600 phút; 600 + 30 = 630 phút.'),
+    ty('B7c', W99 + ' · Bài 7c', 100, '? giờ = 2 ngày 14 giờ', 62, 'giờ', '2 ngày = 48 giờ; 48 + 14 = 62 giờ.'),
+    ty('B7d', W99 + ' · Bài 7d', 50, '? tháng = 6 năm', 72, 'tháng', '6 × 12 = 72 tháng.'),
+    sl('B8', W99 + ' · Bài 8', 100, 'Viết giờ trên mỗi đồng hồ theo hệ 12 giờ (a.m. hoặc p.m.). Kéo thẻ vào đúng đồng hồ.', [[`<span class="mini">${clockSVG(5, 30, false)}A · buổi tối</span>`, '5.30 p.m.'], [`<span class="mini">${clockSVG(3, 25, false)}B · buổi đêm</span>`, '3.25 a.m.'], [`<span class="mini">${clockSVG(5, 15, false)}C · buổi tối</span>`, '5.15 p.m.'], [`<span class="mini">${clockSVG(10, 20, false)}D · buổi sáng</span>`, '10.20 a.m.']], ['5.30 p.m.', '3.25 a.m.', '5.15 p.m.', '10.20 a.m.', '6.15 p.m.'], 0, 'A: 5.30 p.m. (tối) • B: 3.25 a.m. (đêm) • C: 5.15 p.m. (tối) • D: 10.20 a.m. (sáng).'),
+    sl('B9', W100 + ' · Bài 9', 100, 'Ghép giờ với đồng hồ điện tử tương ứng.', [['bảy giờ mười lăm phút tối', '19:15'], ['mười giờ hai mươi phút sáng', '10:20'], ['hai giờ rưỡi chiều', '14:30'], ['mười một giờ kém mười lăm phút sáng', '10:45']], ['10:20', '07:15', '14:30', '19:15', '02:30', '10:45'], 0, '7 giờ 15 tối = 19:15 • 10 giờ 20 sáng = 10:20 • 2 giờ rưỡi chiều = 14:30 • 11 giờ kém 15 sáng = 10:45.'),
+    sl('B10', W100 + ' · Bài 10', 50, 'Viết những giờ sau theo hệ 24 giờ.', [['10 a.m.', '10:00'], ['6 p.m.', '18:00'], ['11 p.m.', '23:00'], ['8 a.m.', '08:00']], ['10:00', '18:00', '23:00', '08:00', '22:00', '06:00'], 0, '10 a.m. = 10:00 • 6 p.m. = 6 + 12 = 18:00 • 11 p.m. = 11 + 12 = 23:00 • 8 a.m. = 08:00.'),
+    mc('B11', W100 + ' · Bài 11', 100, 'Đổi thời gian trong dãy sau sang giờ điện tử 24 giờ: ba giờ bốn mươi lăm phút chiều → 4.45 p.m. → 17:45 → bảy giờ kém mười lăm phút tối → ? Số hạng tiếp theo là gì?', '19:45', ['18:45', '20:45', '19:15'], 'Các số hạng: 15:45 → 16:45 → 17:45 → 18:45. Mỗi số hạng hơn số hạng trước 1 giờ. Số tiếp theo: 18:45 + 1 giờ = 19:45.'),
+    sl('B12', W100 + ' · Bài 12', 100, 'Viết các giờ sau theo hệ điện tử 24 giờ.', [['bốn giờ mười phút chiều', '16:10'], ['bảy giờ mười lăm phút sáng', '07:15'], ['mười giờ kém mười lăm phút tối', '21:45']], ['16:10', '07:15', '21:45', '04:10', '19:15', '09:45'], 0, '4.10 p.m. = 16:10 • 7.15 a.m. = 07:15 • 9.45 p.m. = 21:45.'),
+    sl('B13', W101 + ' · Bài 13', 50, 'Viết các giờ sau theo hệ 12 giờ (a.m. hoặc p.m.).', [['15:10', '3.10 p.m.'], ['23:55', '11.55 p.m.'], ['11:10', '11.10 a.m.'], ['03:05', '3.05 a.m.']], ['3.10 p.m.', '11.55 p.m.', '11.10 a.m.', '3.05 a.m.', '3.10 a.m.', '11.55 a.m.'], 0, '15:10 = 3.10 p.m. • 23:55 = 11.55 p.m. • 11:10 = 11.10 a.m. • 03:05 = 3.05 a.m.'),
+    mc('B14', W101 + ' · Bài 14', 100, 'Pierre rời nhà vào giờ trên đồng hồ kim. Cậu ấy tới trường 20 phút sau. Viết giờ Pierre tới trường theo hệ 24 giờ.', '08:10', ['08:20', '07:30', '20:10'], 'Đồng hồ chỉ 7 giờ 50 phút. 7.50 → 8.00: 10 phút; còn 10 phút; 8.00 + 10 phút = 8.10. Viết 08:10.', `<div class="clockwrap">${clockSVG(7, 50, false)}</div>`),
+    mc('B15', W101 + ' · Bài 15', 100, 'Chọn thời gian gần nhất với 3 giờ chiều.', '15:25', ['3.35 p.m.', '13:05', '03:15'], '3 giờ chiều = 15:00. 15:25 cách 25 phút; 3.35 p.m. = 15:35 cách 35 phút; 13:05 cách 115 phút; 03:15 là buổi sáng.'),
+    sl('B16', W101 + ' · Bài 16', 100, 'Năm bạn chạy đua: Sara 85 giây, Milly 1 phút 34 giây, Ingrid 91 giây, Petra 1 phút 28 giây, Neve 100 giây. Xếp thứ tự về đích.', [['Nhất', 'Sara'], ['Nhì', 'Petra'], ['Ba', 'Ingrid'], ['Tư', 'Milly'], ['Năm', 'Neve']], ['Sara', 'Milly', 'Ingrid', 'Petra', 'Neve'], 0, 'Đổi ra giây: Sara 85, Petra 88, Ingrid 91, Milly 94, Neve 100. Thời gian càng ít thì về đích càng sớm.')
+  ];
+
+  /* ---------- đăng ký ---------- */
+  Object.assign(GEN.G, { convSmall, convMixed, daysInMonth, claim, unitOrder, readClock, clockAmPm, pickClock, kemQ, clockMatch, to24am, to24pm, from24, spoken24, to24slots, flipTime, sameTime, dungSai, errorSpot, fixIt });
+  GEN.TRAMS.push(
+    { id: 'u1', lesson: '9.1', lbl: '9.1·T1', icon: '⏳', name: 'Trạm 1 · Đơn vị đo thời gian', topic: 'Giây, phút, giờ, ngày, tuần, tháng, năm', plan: ['unitOrder', 'convSmall', 'convSmall', 'convSmall', 'daysInMonth', 'convMixed', 'convMixed', 'claim'] },
+    { id: 'u2', lesson: '9.1', lbl: '9.1·T2', icon: '🕰️', name: 'Trạm 2 · Đồng hồ kim', topic: 'Đọc giờ, giờ hơn, giờ kém, chọn đồng hồ', plan: ['clockMatch', 'readClock', 'readClock', 'pickClock', 'pickClock', 'clockAmPm', 'kemQ', 'kemQ'] },
+    { id: 'u3', lesson: '9.1', lbl: '9.1·T3', icon: '⌚', name: 'Trạm 3 · Giờ 12 và giờ 24', topic: 'a.m., p.m. và đồng hồ điện tử 24 giờ', plan: ['to24slots', 'to24am', 'to24pm', 'to24pm', 'from24', 'spoken24', 'flipTime', 'sameTime'] },
+    { id: 'u4', lesson: '9.1', lbl: '9.1·T4', icon: '🕵️', name: 'Trạm 4 · Đúng giờ – Sai giờ', topic: 'Tìm lỗi sai khi đọc, ghi giờ', plan: ['dungSai', 'dungSai', 'dungSai', 'dungSai', 'errorSpot', 'errorSpot', 'fixIt', 'fixIt'] },
+    { id: 'u5', lesson: '9.1', lbl: '9.1·Sách', icon: '📗', name: 'Bài tập trong sách', topic: 'Bài 8.1 (SHS tr.106–109 và SBT tr.96–101)', bank: book }
+  );
+})();
+
+</script>
+<script>(function () {
+  const CFG = window.CONFIG || {};
+  const $ = s => document.querySelector(s);
+  const app = $('#app');
+  const DEMO = !CFG.SCRIPT_URL;
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const TRAMS = GEN.TRAMS;
+  let user = null, mode = 'solo', R = null, lesson = LS.get('tt_lesson', '9.1');
+  const LESSONS = [['9.1', 'Bài 9.1', 'Thời gian'], ['9.2', 'Bài 9.2', 'Thời gian biểu, cộng trừ số đo thời gian']];
+
+  /* ---------- gọi Google Apps Script ---------- */
+  async function api(action, params) {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(CFG.SCRIPT_URL + '?' + new URLSearchParams({ action, ...params }), { signal: ctl.signal });
+      return await r.json();
+    } finally { clearTimeout(to); }
+  }
+  async function flush() {
+    if (DEMO) return;
+    let q = LS.get('tt_pending', []); if (!q.length) return;
+    const left = [];
+    for (const p of q) { try { const r = await api('save', p); if (!r.ok) left.push(p); } catch (e) { left.push(p); } }
+    LS.set('tt_pending', left);
+  }
+
+  const mascot = (cls = '') => `<svg class="mascot ${cls}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="44" fill="#FFD84D" stroke="#2B2A33" stroke-width="5"/><circle cx="60" cy="64" r="34" fill="#FFF7E3"/><rect x="38" y="8" width="44" height="14" rx="7" fill="#FF8A3D" stroke="#2B2A33" stroke-width="4"/><circle cx="49" cy="58" r="5" fill="#2B2A33"/><circle cx="71" cy="58" r="5" fill="#2B2A33"/><path d="M48 74 Q60 86 72 74" fill="none" stroke="#2B2A33" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="70" r="5" fill="#FF9AA2" opacity=".7"/><circle cx="78" cy="70" r="5" fill="#FF9AA2" opacity=".7"/><path d="M60 64 L60 46 M60 64 L72 70" stroke="#E5484D" stroke-width="4" stroke-linecap="round"/></svg>`;
+  const view = h => { app.innerHTML = h; window.scrollTo(0, 0); };
+
+  /* ================= ĐĂNG NHẬP ================= */
+  function showLogin(msg) {
+    const last = LS.get('tt_last', '');
+    view(`<div class="card center login">${mascot('big')}
+      <h1>Nhà Thám Hiểm Thời Gian</h1>
+      <p class="sub">Cùng Tích Tắc đi 5 trạm ôn bài <b>Thời gian biểu và cộng trừ số đo thời gian</b>!</p>
+      ${DEMO ? '<div class="note">Chế độ chơi thử: chưa nối Google Sheets, điểm chỉ lưu trên máy này.</div>' : ''}
+      <label for="code">Nhập mã học sinh của em</label>
+      <input id="code" class="inp" autocomplete="off" autocapitalize="characters" placeholder="Ví dụ: VS12345" value="${esc(last)}">
+      <div class="err" id="err">${msg ? esc(msg) : ''}</div>
+      <button class="btn big" id="go">Vào chơi ▶</button></div>`);
+    const go = async () => {
+      const code = $('#code').value.trim().toUpperCase().replace(/\s+/g, '');
+      if (!code) { $('#err').textContent = 'Em hãy nhập mã học sinh nhé!'; return; }
+      $('#go').disabled = true; $('#go').textContent = 'Đang vào…';
+      try {
+        if (DEMO) { const st = LS.get('tt_demo_' + code, { plays: 0, total: 0, best: {} }); user = { code, name: 'Bạn nhỏ', ...st }; }
+        else {
+          const r = await api('login', { code });
+          if (!r.ok) { showLogin(r.msg || 'Không tìm thấy mã này. Em kiểm tra lại với cô nhé!'); return; }
+          user = { code, name: r.name, cls: r.cls, plays: r.plays || 0, total: r.total || 0, best: r.best || {} };
+        }
+        LS.set('tt_last', code); flush(); showHome();
+      } catch (e) { showLogin('Không kết nối được mạng. Em thử lại nhé!'); }
+    };
+    $('#go').onclick = go; $('#code').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+
+  /* ================= TRANG CHỦ ================= */
+  function showHome() {
+    view(`<div class="top"><div>${mascot('sm')}<b>Chào ${esc(user.name)}!</b></div><button class="link" id="out">Đổi bạn</button></div>
+      <div class="stats"><div><b>${user.total}</b><span>điểm tích lũy</span></div><div><b>${user.plays}</b><span>lần chơi</span></div></div>
+      <div class="card"><div class="h">Em chơi thế nào?</div>
+        <div class="seg"><button data-m="solo" class="${mode === 'solo' ? 'on' : ''}">🙋 Một mình</button><button data-m="team" class="${mode === 'team' ? 'on' : ''}">👨‍👩‍👧 Đấu với người nhà</button></div>
+        <p class="hint">${mode === 'team' ? 'Hai đội thay phiên nhau trên cùng một máy: em trả lời câu lẻ, người nhà trả lời câu chẵn. Hai câu liền nhau luôn cùng dạng và cùng điểm cho công bằng.' : 'Mỗi lần chơi có 8 câu mới, xáo trộn khác nhau.'}</p></div>
+      <div class="lessons">${LESSONS.map(l => `<button data-l="${l[0]}" class="${lesson === l[0] ? 'on' : ''}"><b>${l[1]}</b><small>${l[2]}</small></button>`).join('')}</div>
+      ${TRAMS.filter(t => t.lesson === lesson).map(t => `<button class="tram" data-t="${t.id}"><span class="ic">${t.icon}</span><span class="tx"><b>${t.name}</b><small>${t.topic}</small></span><span class="bs">${user.best[t.id] ? '⭐ ' + user.best[t.id] : 'Chưa chơi'}</span></button>`).join('')}
+      <p class="legend">Câu dễ: <b>50 điểm</b> · Câu khó: <b>100 điểm</b></p>`);
+    document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { mode = b.dataset.m; showHome(); });
+    document.querySelectorAll('.lessons button').forEach(b => b.onclick = () => { lesson = b.dataset.l; LS.set('tt_lesson', lesson); showHome(); });
+    document.querySelectorAll('.tram').forEach(b => b.onclick = () => startRound(b.dataset.t));
+    $('#out').onclick = () => { user = null; showLogin(); };
+  }
+
+  /* ================= VÒNG CHƠI ================= */
+  function startRound(id) {
+    const team = mode === 'team';
+    R = { id, team, qs: GEN.makeRound(id, team), i: 0, sc: [0, 0], ok: [0, 0], max: [0, 0], rid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+    showQuestion();
+  }
+  const who = () => R.team ? (R.i % 2 === 0 ? 0 : 1) : 0;
+  const whoName = p => p === 0 ? user.name : 'Người nhà';
+
+  function showQuestion() {
+    const q = R.qs[R.i], p = who(), t = TRAMS.find(x => x.id === R.id);
+    view(`<div class="top"><button class="link" id="quit">✕ Thoát</button><div class="prog"><i style="width:${R.i / R.qs.length * 100}%"></i></div><span>${R.i + 1}/${R.qs.length}</span></div>
+      <div class="score ${R.team ? 'two' : ''}"><div class="${p === 0 ? 'turn' : ''}"><small>${esc(R.team ? user.name : 'Điểm')}</small><b>${R.sc[0]}</b></div>${R.team ? `<div class="${p === 1 ? 'turn' : ''}"><small>Người nhà</small><b>${R.sc[1]}</b></div>` : ''}</div>
+      ${R.team ? `<div class="turnbar p${p}">Lượt của <b>${esc(whoName(p))}</b></div>` : ''}
+      <div class="card q"><div class="badge ${q.pts === 100 ? 'hard' : ''}">${q.pts === 100 ? '🔥 Câu khó' : '🌱 Câu dễ'} · ${q.pts} điểm</div>${q.src ? `<div class="badge book">📘 ${esc(q.src)}</div>` : ''}
+        <div class="prompt">${q.prompt}</div>${q.html ? `<div class="vis">${q.html}</div>` : ''}<div id="ans"></div></div>
+      <div id="fb"></div>`);
+    $('#quit').onclick = () => { if (confirm('Thoát vòng chơi này? Điểm chưa được lưu.')) showHome(); };
+    const done = (frac, detail) => finishQ(q, p, frac, detail);
+    if (q.kind === 'mcq') mountMcq(q, done); else if (q.kind === 'type') mountType(q, done); else mountSlots(q, done);
+  }
+
+  function mountMcq(q, done) {
+    const L = 'ABCD';
+    $('#ans').innerHTML = `<div class="opts${q.optHtml ? ' pics' : ''}">${q.options.map((o, i) => `<button class="opt" data-i="${i}"><b>${L[i]}</b><span>${q.optHtml ? o.t : esc(o.t)}</span></button>`).join('')}</div>`;
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, ok = q.options[i].ok;
+      document.querySelectorAll('.opt').forEach((x, k) => { x.disabled = true; if (q.options[k].ok) x.classList.add('good'); });
+      if (!ok) b.classList.add('bad');
+      done(ok ? 1 : 0, ok ? '' : 'Đáp án đúng: <b>' + (q.optHtml ? 'đồng hồ ' + 'ABCD'[q.options.findIndex(o => o.ok)] : esc(q.options.find(o => o.ok).t)) + '</b>');
+    });
+  }
+  function mountType(q, done) {
+    $('#ans').innerHTML = `<div class="typebox"><input id="tin" class="inp num" inputmode="numeric" autocomplete="off" placeholder="?"><span class="unit">${q.unit}</span><button class="btn" id="tok">Trả lời</button></div>`;
+    const go = () => {
+      const v = $('#tin').value.trim().replace(',', '.'); if (v === '') { $('#tin').focus(); return; }
+      const ok = Number(v) === q.answer; $('#tin').disabled = true; $('#tok').disabled = true; $('#tin').classList.add(ok ? 'good' : 'bad');
+      done(ok ? 1 : 0, ok ? '' : `Đáp án đúng: <b>${q.answer} ${q.unit}</b>`);
+    };
+    $('#tok').onclick = go; $('#tin').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+
+  /* ---------- kéo thả (có cả chạm-chọn-chạm) ---------- */
+  function mountSlots(q, done) {
+    const tpl = q.tpl.replace(/\{\{(\d+)\}\}/g, (m, i) => `<span class="slot" data-i="${i}"></span>`);
+    $('#ans').innerHTML = `<div class="slotsarea">${tpl}</div><div class="bankwrap"><small>Kéo thẻ vào ô trống (hoặc chạm thẻ rồi chạm ô)</small><div class="bank" id="bank"></div></div><button class="btn big" id="chk" disabled>Kiểm tra</button>`;
+    const bank = $('#bank'), slots = [...document.querySelectorAll('.slot')], chk = $('#chk');
+    let sel = null, locked = false;
+    const shuf = q.chips.slice().sort(() => Math.random() - .5);
+    shuf.forEach(c => { const el = document.createElement('div'); el.className = 'chip'; el.dataset.id = c.id; el.innerHTML = c.html; bank.appendChild(el); bindChip(el); });
+    const upd = () => { chk.disabled = locked || slots.some(s => !s.querySelector('.chip')); };
+    function place(chip, tgt) {
+      if (locked) return;
+      if (tgt && tgt.classList.contains('slot')) { const occ = tgt.querySelector('.chip'); if (occ && occ !== chip) bank.appendChild(occ); tgt.appendChild(chip); } else bank.appendChild(chip);
+      if (sel) { sel.classList.remove('sel'); sel = null; } upd();
+    }
+    function bindChip(el) {
+      el.addEventListener('pointerdown', e => {
+        if (locked) return; e.preventDefault();
+        const sx = e.clientX, sy = e.clientY; let ghost = null, moved = false, ly = sy, timer = null;
+        const mv = ev => {
+          if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 7) { moved = true; ghost = el.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = el.offsetWidth + 'px'; document.body.appendChild(ghost); el.classList.add('lift'); }
+          ly = ev.clientY;
+          if (moved && !timer) timer = setInterval(() => { const H = window.innerHeight; if (ly > H - 90) window.scrollBy(0, 14); else if (ly < 90) window.scrollBy(0, -14); }, 16);
+          if (ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; }
+        };
+        const up = ev => {
+          document.removeEventListener('pointermove', mv); document.removeEventListener('pointercancel', up); if (timer) clearInterval(timer);
+          if (ghost) { ghost.remove(); el.classList.remove('lift'); }
+          if (moved) { const t = document.elementFromPoint(ev.clientX, ev.clientY), s = t && t.closest('.slot'), b = t && t.closest('.bank, .bankwrap'); if (s) place(el, s); else if (b) place(el, null); }
+          else if (el.parentNode.classList.contains('slot')) place(el, null);
+          else { if (sel && sel !== el) sel.classList.remove('sel'); sel = sel === el ? null : el; el.classList.toggle('sel', !!sel); }
+        };
+        document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up, { once: true }); document.addEventListener('pointercancel', up, { once: true });
+      });
+    }
+    slots.forEach(s => s.addEventListener('click', e => { if (sel && !e.target.closest('.chip')) place(sel, s); }));
+    chk.onclick = () => {
+      locked = true; chk.remove(); let good = 0; const wrong = [];
+      slots.forEach((s, i) => {
+        const chip = s.querySelector('.chip'), ok = chip && chip.dataset.id === q.slots[i].expect; if (ok) good++; s.classList.add(ok ? 'good' : 'bad');
+        if (!ok) { const ex = q.chips.find(c => c.id === q.slots[i].expect); const r = document.createElement('div'); r.className = 'reveal'; r.innerHTML = 'Đúng là: ' + ex.html.replace(/<br>/g, ' '); s.after(r); }
+      });
+      document.querySelectorAll('.chip').forEach(c => c.style.pointerEvents = 'none');
+      done(good / q.slots.length, good === q.slots.length ? '' : `Em xếp đúng <b>${good}/${q.slots.length}</b> ô.`);
+    };
+  }
+
+  /* ---------- sau mỗi câu ---------- */
+  function finishQ(q, p, frac, detail) {
+    const gain = Math.round(q.pts * frac); R.sc[p] += gain; R.max[p] += q.pts; if (frac === 1) R.ok[p]++;
+    const last = R.i === R.qs.length - 1, ok = frac === 1;
+    $('#fb').innerHTML = `<div class="fb ${ok ? 'good' : frac > 0 ? 'part' : 'bad'}">${mascot('sm')}<div><b>${ok ? pickOf(['Chính xác!', 'Giỏi quá!', 'Tuyệt vời!', 'Đúng rồi!']) : frac > 0 ? 'Gần đúng rồi!' : 'Chưa đúng, cố lên nhé!'}</b> <span class="gain">+${gain} điểm</span>
+      ${detail ? `<div>${detail}</div>` : ''}<div class="how"><b>Cách làm:</b> ${q.explain}</div></div></div><button class="btn big" id="nx">${last ? 'Xem kết quả 🏆' : 'Câu tiếp theo ▶'}</button>`;
+    $('#nx').onclick = () => { if (last) showResult(); else { R.i++; showQuestion(); } };
+    $('#nx').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  const pickOf = a => a[Math.floor(Math.random() * a.length)];
+
+  /* ================= KẾT QUẢ ================= */
+  function showResult() {
+    const t = TRAMS.find(x => x.id === R.id), nq = R.team ? R.qs.length / 2 : R.qs.length;
+    const frac = R.sc[0] / (R.max[0] || 1), stars = frac >= .85 ? 3 : frac >= .6 ? 2 : frac >= .3 ? 1 : 0;
+    let battle = '';
+    if (R.team) battle = R.sc[0] === R.sc[1] ? 'Hai đội hoà nhau!' : R.sc[0] > R.sc[1] ? `🎉 Đội ${esc(user.name)} thắng!` : '🎉 Đội Người nhà thắng!';
+    view(`<div class="card center">${mascot('big')}<h2>${t.name}</h2>
+      <div class="stars">${[0, 1, 2].map(i => `<span class="${i < stars ? 'on' : ''}">★</span>`).join('')}</div>
+      <div class="bigscore">${R.sc[0]} <small>/ ${R.max[0]} điểm</small></div>
+      <p>${esc(user.name)} đúng <b>${R.ok[0]}/${nq}</b> câu</p>
+      ${R.team ? `<p class="battle"><b>${battle}</b><br>Người nhà: ${R.sc[1]} điểm (đúng ${R.ok[1]}/${nq} câu)</p>` : ''}
+      <div class="note" id="sv">Đang lưu kết quả…</div>
+      <button class="btn big" id="again">🔁 Chơi lại (câu hỏi mới)</button><button class="btn ghost big" id="home">Về các trạm</button></div>`);
+    $('#again').onclick = () => startRound(R.id); $('#home').onclick = showHome;
+    save(stars);
+  }
+  async function save(stars) {
+    const t = TRAMS.find(x => x.id === R.id);
+    const p = { code: user.code, tram: R.id, mode: R.team ? 'Đấu với người nhà' : 'Một mình', score: R.sc[0], correct: R.ok[0], total: R.team ? R.qs.length / 2 : R.qs.length, fam: R.team ? R.sc[1] : '', rid: R.rid, tn: 'Bài ' + t.lesson + ' · ' + t.name };
+    user.total += p.score; user.plays += 1; user.best[R.id] = Math.max(user.best[R.id] || 0, p.score);
+    if (DEMO) { LS.set('tt_demo_' + user.code, { plays: user.plays, total: user.total, best: user.best }); $('#sv') && ($('#sv').textContent = 'Đã lưu trên máy này (chế độ chơi thử).'); return; }
+    try { const r = await api('save', p); if (!r.ok) throw 0; $('#sv') && ($('#sv').textContent = '✓ Đã lưu kết quả cho cô!'); $('#sv') && $('#sv').classList.add('ok'); }
+    catch (e) { const q = LS.get('tt_pending', []); q.push(p); LS.set('tt_pending', q); $('#sv') && ($('#sv').textContent = 'Chưa lưu được (mất mạng?). Em mở lại game khi có mạng, máy sẽ tự gửi.'); }
+  }
+
+  /* ================= TRANG CÔ (#admin) ================= */
+  function showAdmin() {
+    view(`<div class="card"><h2>Trang của cô</h2>${DEMO ? '<div class="note">Chưa cài SCRIPT_URL nên chưa xem được dữ liệu thật.</div>' : ''}
+      <label>Mật khẩu cô đã đặt trong Apps Script</label><input id="ak" type="password" class="inp"><button class="btn" id="al">Xem bảng điểm</button><div id="ares"></div></div>`);
+    $('#al').onclick = async () => {
+      $('#ares').innerHTML = 'Đang tải…';
+      try {
+        const r = await api('summary', { key: $('#ak').value }); if (!r.ok) { $('#ares').innerHTML = '<div class="err">' + esc(r.msg || 'Sai mật khẩu') + '</div>'; return; }
+        const classes = [...new Set(r.rows.map(x => x.cls).filter(Boolean))].sort();
+        const draw = c => {
+          const rows = r.rows.filter(x => !c || x.cls === c);
+          $('#ares').innerHTML = `<div class="adm"><select id="cf"><option value="">Tất cả lớp</option>${classes.map(x => `<option ${x === c ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select><button class="btn" id="csv">Xuất file Excel (CSV)</button></div>
+          <div class="scroll"><table class="tbl"><tr><th>Mã HS</th><th>Họ tên</th><th>Lớp</th><th>Số lần chơi</th><th>Tổng điểm</th>${TRAMS.map(t => `<th>${t.lbl}</th>`).join('')}<th>Lần cuối</th></tr>
+          ${rows.map(x => `<tr><td>${esc(x.code)}</td><td>${esc(x.name || '')}</td><td>${esc(x.cls || '')}</td><td>${x.plays}</td><td><b>${x.total}</b></td>${TRAMS.map(t => `<td>${x.best[t.id] || ''}</td>`).join('')}<td>${esc(x.last || '')}</td></tr>`).join('')}</table></div>`;
+          $('#cf').onchange = e => draw(e.target.value);
+          $('#csv').onclick = () => {
+            const head = ['Mã HS', 'Họ tên', 'Lớp', 'Số lần chơi', 'Tổng điểm', ...TRAMS.map(t => 'Điểm cao nhất ' + t.lbl), 'Lần chơi gần nhất'];
+            const lines = [head, ...rows.map(x => [x.code, x.name, x.cls, x.plays, x.total, ...TRAMS.map(t => x.best[t.id] || ''), x.last])].map(l => l.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','));
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'bang-diem-nha-tham-hiem-thoi-gian.csv'; a.click();
+          };
+        };
+        draw('');
+      } catch (e) { $('#ares').innerHTML = '<div class="err">Không kết nối được.</div>'; }
+    };
+  }
+
+  window.addEventListener('hashchange', () => location.hash === '#admin' ? showAdmin() : showLogin());
+  if (location.hash === '#admin') showAdmin(); else showLogin();
+  window.__tt = { getR: () => R, setUser: u => { user = u; }, showHome, startRound, setMode: m => { mode = m; } }; // dùng cho kiểm thử
+})();
+</script>
+</body>
+</html>
