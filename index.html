@@ -804,13 +804,13 @@ GEN.qLabel = key => {
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
   function sfx(notes, type, vol) {
-    if (!on || !ensure()) return;
+    if (!ensure()) return;
     const t = ctx.currentTime + 0.01;
     notes.forEach((m, i) => tone(t + i * 0.09, hz(m), 0.22, type, vol, master));
   }
   const btn = document.createElement('button');
   btn.id = 'musicbtn'; btn.setAttribute('aria-label', 'Bật/tắt nhạc');
-  const paint = () => { btn.textContent = on ? '🔊' : '🔇'; btn.title = on ? 'Tắt nhạc' : 'Bật nhạc'; };
+  const paint = () => { btn.textContent = on ? '🔊' : '🔇'; btn.title = on ? 'Tắt nhạc nền' : 'Bật nhạc nền'; };
   btn.onclick = () => {
     on = !on; try { localStorage.setItem('tt_music', on ? '1' : '0'); } catch (e) { }
     paint(); if (on) { started = true; play(); } else stop();
