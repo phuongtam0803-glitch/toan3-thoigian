@@ -118,6 +118,9 @@ label{display:block;font-weight:800;margin:14px 0 6px}
 
 .hint{font-size:14px;color:var(--mut);margin:-4px 0 8px}
 #ares h3{margin:22px 0 8px}
+
+#musicbtn{position:fixed;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:22px;cursor:pointer;box-shadow:0 3px 0 var(--ink);z-index:50}
+body{padding-bottom:76px}#musicbtn{width:44px;height:44px;font-size:20px}
 </style>
 </head>
 <body>
@@ -757,6 +760,72 @@ GEN.qLabel = key => {
   return GEN.LABELS[key] || key;
 };
 
+/* Nhạc nền vui nhẹ + âm thanh đúng/sai – tự tạo bằng Web Audio (không dùng file nhạc, không cần mạng) */
+(function () {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, master = null, musicGain = null, timer = null, nextT = 0, step = 0, on = true, started = false;
+  try { on = localStorage.getItem('tt_music') !== '0'; } catch (e) { }
+  const BPM = 104, SPB = 60 / BPM / 2;                    // mỗi bước = nốt móc đơn
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const CH = [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]];   // C, Am, F, G
+  const PENT = [0, 2, 4, 7, 9];
+  const motifs = [[0, 2, 4, 2, 3, 2, 1, 0], [4, 3, 2, 0, 1, 2, 3, 2], [0, 1, 2, 4, 3, 2, 1, 2], [2, 4, 3, 2, 1, 0, 1, 2]];
+  let motif = motifs[0];
+
+  function tone(t, f, dur, type, vol, dest) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function schedule() {
+    while (nextT < ctx.currentTime + 0.25) {
+      const bar = Math.floor(step / 8) % 4, s = step % 8, ch = CH[bar];
+      if (s === 0) motif = motifs[Math.floor(Math.random() * motifs.length)];
+      if (s % 4 === 0) tone(nextT, hz(ch[0] - 12), SPB * 3.6, 'triangle', 0.16, musicGain);           // bass
+      if (s % 2 === 1) tone(nextT, hz(ch[1] + 12), SPB * 0.8, 'sine', 0.05, musicGain);              // chấm phách nhẹ
+      const d = motif[s], root = [60, 57, 53, 55][bar];
+      if (s % 2 === 0 || Math.random() < .35) tone(nextT, hz(root + 12 + PENT[d % 5] + (d > 4 ? 12 : 0)), SPB * 1.6, 'sine', 0.1, musicGain);  // giai điệu
+      nextT += SPB; step++;
+    }
+  }
+  function ensure() {
+    if (!AC) return false;
+    if (!ctx) {
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination);
+      musicGain = ctx.createGain(); musicGain.gain.value = 0.5; musicGain.connect(master);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return true;
+  }
+  function play() {
+    if (!ensure() || timer) return;
+    nextT = ctx.currentTime + 0.1; step = 0; timer = setInterval(schedule, 80);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function sfx(notes, type, vol) {
+    if (!on || !ensure()) return;
+    const t = ctx.currentTime + 0.01;
+    notes.forEach((m, i) => tone(t + i * 0.09, hz(m), 0.22, type, vol, master));
+  }
+  const btn = document.createElement('button');
+  btn.id = 'musicbtn'; btn.setAttribute('aria-label', 'Bật/tắt nhạc');
+  const paint = () => { btn.textContent = on ? '🔊' : '🔇'; btn.title = on ? 'Tắt nhạc' : 'Bật nhạc'; };
+  btn.onclick = () => {
+    on = !on; try { localStorage.setItem('tt_music', on ? '1' : '0'); } catch (e) { }
+    paint(); if (on) { started = true; play(); } else stop();
+  };
+  paint(); document.addEventListener('DOMContentLoaded', () => document.body.appendChild(btn));
+  if (document.body) document.body.appendChild(btn);
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) { stop(); ctx.suspend(); } else if (on && started) { ctx.resume(); play(); } });
+  window.SFX = {
+    start() { started = true; if (on) play(); },
+    ok() { sfx([72, 76, 79], 'triangle', 0.18); },
+    bad() { sfx([60, 56], 'sine', 0.16); },
+    win() { sfx([72, 76, 79, 84, 88], 'triangle', 0.2); }
+  };
+})();
+
 </script>
 <script>(function () {
   const CFG = window.CONFIG || {};
@@ -805,7 +874,7 @@ GEN.qLabel = key => {
     const go = async () => {
       const code = $('#code').value.trim().toUpperCase().replace(/\s+/g, '');
       if (!code) { $('#err').textContent = 'Em hãy nhập mã học sinh nhé!'; return; }
-      $('#go').disabled = true; $('#go').textContent = 'Đang vào…';
+      window.SFX && SFX.start(); $('#go').disabled = true; $('#go').textContent = 'Đang vào…';
       try {
         if (DEMO) { const st = LS.get('tt_demo_' + code, { plays: 0, total: 0, best: {} }); user = { code, name: 'Bạn nhỏ', ...st }; }
         else {
@@ -928,6 +997,7 @@ GEN.qLabel = key => {
     if (p === 0) R.log.push([GEN.qKey(q), frac === 1 ? 1 : 0, String(chosen == null ? '' : chosen).slice(0, 40)]);
     const gain = Math.round(q.pts * frac); R.sc[p] += gain; R.max[p] += q.pts; if (frac === 1) R.ok[p]++;
     const last = R.i === R.qs.length - 1, ok = frac === 1;
+    window.SFX && (ok ? SFX.ok() : frac > 0 ? 0 : SFX.bad());
     $('#fb').innerHTML = `<div class="fb ${ok ? 'good' : frac > 0 ? 'part' : 'bad'}">${mascot('sm')}<div><b>${ok ? pickOf(['Chính xác!', 'Giỏi quá!', 'Tuyệt vời!', 'Đúng rồi!']) : frac > 0 ? 'Gần đúng rồi!' : 'Chưa đúng, cố lên nhé!'}</b> <span class="gain">+${gain} điểm</span>
       ${detail ? `<div>${detail}</div>` : ''}<div class="how"><b>Cách làm:</b> ${q.explain}</div></div></div><button class="btn big" id="nx">${last ? 'Xem kết quả 🏆' : 'Câu tiếp theo ▶'}</button>`;
     $('#nx').onclick = () => { if (last) showResult(); else { R.i++; showQuestion(); } };
@@ -949,6 +1019,7 @@ GEN.qLabel = key => {
       <div class="note" id="sv">Đang lưu kết quả…</div>
       <button class="btn big" id="again">🔁 Chơi lại (câu hỏi mới)</button><button class="btn ghost big" id="home">Về các trạm</button></div>`);
     $('#again').onclick = () => startRound(R.id); $('#home').onclick = showHome;
+    window.SFX && SFX.win();
     save(stars);
   }
   async function save(stars) {
