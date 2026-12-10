@@ -115,6 +115,9 @@ label{display:block;font-weight:800;margin:14px 0 6px}
 .chip .clock{width:96px;height:96px;display:block}.chip:has(.clock){padding:4px}
 .mini{display:flex;align-items:center;gap:8px}.mini .clock{width:84px;height:84px;flex:none}
 .nestlab .clock{width:84px;height:84px}
+
+.hint{font-size:14px;color:var(--mut);margin:-4px 0 8px}
+#ares h3{margin:22px 0 8px}
 </style>
 </head>
 <body>
@@ -729,6 +732,31 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
   );
 })();
 
+/* Tên dạng câu (tiếng Việt) để trang của cô hiển thị phân tích */
+GEN.LABELS = {
+  diffSame: 'Tính số phút giữa hai giờ cùng buổi', diffCross: 'Tính thời gian qua mốc 12 giờ', minsToHour: 'Số phút tới giờ tròn',
+  busTable: 'Đọc bảng giờ xe buýt', ongTo: 'Ong tìm tổ (ghép phép tính thời gian)', schedDur: 'Thời gian biểu: một hoạt động kéo dài bao lâu',
+  schedLongest: 'Thời gian biểu: hoạt động dài nhất', schedTotal: 'Thời gian biểu: tổng thời gian', orderQ: 'Sắp xếp thứ tự thời gian',
+  nearestHour: 'Giờ gần nhất với giờ tròn', classEnd: 'Giờ kết thúc tiết học', rentEnd: 'Giờ trả đồ thuê', rentRemain: 'Thời gian thuê còn lại',
+  walkStart: 'Giờ xuất phát để kịp giờ', tripleQ: 'Ghép giờ bắt đầu, thời lượng, giờ kết thúc', clockRead: 'Đọc giờ trên đồng hồ (9.2)',
+  mirror: 'Đồng hồ soi gương', trainDur: 'Thời gian đi tàu', trainWait: 'Thời gian chờ tàu', trainLatest: 'Chuyến tàu muộn nhất kịp giờ',
+  tableFill: 'Điền bảng thời gian', buildingAge: 'Tuổi của toà nhà (năm)', ageNow: 'Tính tuổi', convert: 'Đổi đơn vị thời gian (9.2)',
+  dayCount: 'Đếm số ngày', monthCount: 'Đếm số tháng', weekCount: 'Đếm số tuần', unitMatch: 'Ghép đơn vị đo thời gian',
+  convSmall: 'Đổi đơn vị thời gian (đơn giản)', convMixed: 'Đổi đơn vị thời gian (hỗn hợp)', daysInMonth: 'Số ngày trong tháng', claim: 'Nhận xét đúng/sai về đổi giờ – phút',
+  unitOrder: 'Xếp đơn vị thời gian bé → lớn', readClock: 'Đọc giờ trên đồng hồ kim', clockAmPm: 'Đồng hồ kim → a.m./p.m.', pickClock: 'Chọn đồng hồ đúng giờ',
+  kemQ: 'Giờ kém → giờ a.m./p.m.', clockMatch: 'Ghép đồng hồ với giờ', to24am: 'Đổi a.m. → giờ 24', to24pm: 'Đổi p.m. → giờ 24',
+  from24: 'Đổi giờ 24 → a.m./p.m.', spoken24: 'Giờ kém → giờ 24', to24slots: 'Kéo thẻ: viết giờ 24', flipTime: 'Đồng hồ điện tử lật ngược',
+  sameTime: 'Hai bạn đến cùng lúc', dungSai: 'Đúng giờ – Sai giờ', errorSpot: 'Tìm lỗi khi đổi giờ', fixIt: 'Sửa lỗi đổi giờ'
+};
+GEN.qKey = q => q.gen === 'bk' ? 'B:' + q.id : q.gen;
+GEN.qLabel = key => {
+  if (key.indexOf('B:') === 0) {
+    if (!GEN._bk) { GEN._bk = {}; GEN.TRAMS.forEach(t => (t.bank || []).forEach(f => { const q = f(); GEN._bk['B:' + q.id] = '📘 ' + q.src; })); }
+    return GEN._bk[key] || key;
+  }
+  return GEN.LABELS[key] || key;
+};
+
 </script>
 <script>(function () {
   const CFG = window.CONFIG || {};
@@ -810,7 +838,7 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
   /* ================= VÒNG CHƠI ================= */
   function startRound(id) {
     const team = mode === 'team';
-    R = { id, team, qs: GEN.makeRound(id, team), i: 0, sc: [0, 0], ok: [0, 0], max: [0, 0], rid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+    R = { id, team, qs: GEN.makeRound(id, team), i: 0, sc: [0, 0], ok: [0, 0], max: [0, 0], log: [], rid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
     showQuestion();
   }
   const who = () => R.team ? (R.i % 2 === 0 ? 0 : 1) : 0;
@@ -825,7 +853,7 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
         <div class="prompt">${q.prompt}</div>${q.html ? `<div class="vis">${q.html}</div>` : ''}<div id="ans"></div></div>
       <div id="fb"></div>`);
     $('#quit').onclick = () => { if (confirm('Thoát vòng chơi này? Điểm chưa được lưu.')) showHome(); };
-    const done = (frac, detail) => finishQ(q, p, frac, detail);
+    const done = (frac, detail, chosen) => finishQ(q, p, frac, detail, chosen);
     if (q.kind === 'mcq') mountMcq(q, done); else if (q.kind === 'type') mountType(q, done); else mountSlots(q, done);
   }
 
@@ -836,7 +864,7 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
       const i = +b.dataset.i, ok = q.options[i].ok;
       document.querySelectorAll('.opt').forEach((x, k) => { x.disabled = true; if (q.options[k].ok) x.classList.add('good'); });
       if (!ok) b.classList.add('bad');
-      done(ok ? 1 : 0, ok ? '' : 'Đáp án đúng: <b>' + (q.optHtml ? 'đồng hồ ' + 'ABCD'[q.options.findIndex(o => o.ok)] : esc(q.options.find(o => o.ok).t)) + '</b>');
+      done(ok ? 1 : 0, ok ? '' : 'Đáp án đúng: <b>' + (q.optHtml ? 'đồng hồ ' + 'ABCD'[q.options.findIndex(o => o.ok)] : esc(q.options.find(o => o.ok).t)) + '</b>', q.optHtml ? 'đồng hồ ' + 'ABCD'[i] : q.options[i].t);
     });
   }
   function mountType(q, done) {
@@ -844,7 +872,7 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
     const go = () => {
       const v = $('#tin').value.trim().replace(',', '.'); if (v === '') { $('#tin').focus(); return; }
       const ok = Number(v) === q.answer; $('#tin').disabled = true; $('#tok').disabled = true; $('#tin').classList.add(ok ? 'good' : 'bad');
-      done(ok ? 1 : 0, ok ? '' : `Đáp án đúng: <b>${q.answer} ${q.unit}</b>`);
+      done(ok ? 1 : 0, ok ? '' : `Đáp án đúng: <b>${q.answer} ${q.unit}</b>`, v);
     };
     $('#tok').onclick = go; $('#tin').onkeydown = e => { if (e.key === 'Enter') go(); };
   }
@@ -896,7 +924,8 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
   }
 
   /* ---------- sau mỗi câu ---------- */
-  function finishQ(q, p, frac, detail) {
+  function finishQ(q, p, frac, detail, chosen) {
+    if (p === 0) R.log.push([GEN.qKey(q), frac === 1 ? 1 : 0, String(chosen == null ? '' : chosen).slice(0, 40)]);
     const gain = Math.round(q.pts * frac); R.sc[p] += gain; R.max[p] += q.pts; if (frac === 1) R.ok[p]++;
     const last = R.i === R.qs.length - 1, ok = frac === 1;
     $('#fb').innerHTML = `<div class="fb ${ok ? 'good' : frac > 0 ? 'part' : 'bad'}">${mascot('sm')}<div><b>${ok ? pickOf(['Chính xác!', 'Giỏi quá!', 'Tuyệt vời!', 'Đúng rồi!']) : frac > 0 ? 'Gần đúng rồi!' : 'Chưa đúng, cố lên nhé!'}</b> <span class="gain">+${gain} điểm</span>
@@ -924,11 +953,42 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
   }
   async function save(stars) {
     const t = TRAMS.find(x => x.id === R.id);
-    const p = { code: user.code, tram: R.id, mode: R.team ? 'Đấu với người nhà' : 'Một mình', score: R.sc[0], correct: R.ok[0], total: R.team ? R.qs.length / 2 : R.qs.length, fam: R.team ? R.sc[1] : '', rid: R.rid, tn: 'Bài ' + t.lesson + ' · ' + t.name };
+    const p = { code: user.code, tram: R.id, mode: R.team ? 'Đấu với người nhà' : 'Một mình', score: R.sc[0], correct: R.ok[0], total: R.team ? R.qs.length / 2 : R.qs.length, fam: R.team ? R.sc[1] : '', rid: R.rid, tn: 'Bài ' + t.lesson + ' · ' + t.name, qs: JSON.stringify(R.log) };
     user.total += p.score; user.plays += 1; user.best[R.id] = Math.max(user.best[R.id] || 0, p.score);
     if (DEMO) { LS.set('tt_demo_' + user.code, { plays: user.plays, total: user.total, best: user.best }); $('#sv') && ($('#sv').textContent = 'Đã lưu trên máy này (chế độ chơi thử).'); return; }
     try { const r = await api('save', p); if (!r.ok) throw 0; $('#sv') && ($('#sv').textContent = '✓ Đã lưu kết quả cho cô!'); $('#sv') && $('#sv').classList.add('ok'); }
     catch (e) { const q = LS.get('tt_pending', []); q.push(p); LS.set('tt_pending', q); $('#sv') && ($('#sv').textContent = 'Chưa lưu được (mất mạng?). Em mở lại game khi có mạng, máy sẽ tự gửi.'); }
+  }
+
+  /* ---------- phân tích từng dạng câu ---------- */
+  function analysis(items, names, c) {
+    const its = items.filter(x => !c || x[1] === c);
+    if (!its.length) return '<h3>Phân tích theo dạng câu</h3><div class="note">Chưa có dữ liệu từng câu. Các lượt chơi mới (sau khi cô cập nhật game) sẽ hiện ở đây.</div>';
+    const by = {};
+    its.forEach(x => {
+      const k = by[x[2]] || (by[x[2]] = { n: 0, ok: 0, wrong: {}, st: {} });
+      k.n++; k.ok += x[3];
+      if (!x[3] && x[4]) k.wrong[x[4]] = (k.wrong[x[4]] || 0) + 1;
+      const s = k.st[x[0]] || (k.st[x[0]] = { n: 0, ok: 0 }); s.n++; s.ok += x[3];
+    });
+    const arr = Object.keys(by).map(key => {
+      const k = by[key], stuck = Object.keys(k.st).filter(id => k.st[id].n >= 2 && k.st[id].ok / k.st[id].n < .5);
+      const top = Object.keys(k.wrong).sort((a, b) => k.wrong[b] - k.wrong[a])[0];
+      return { key, label: GEN.qLabel(key), n: k.n, rate: k.ok / k.n, stuck, nst: Object.keys(k.st).length, top, topN: top ? k.wrong[top] : 0 };
+    });
+    const pct = v => Math.round(v * 100) + '%';
+    const good = arr.filter(a => a.n >= 5 && a.rate >= .85).sort((a, b) => b.n - a.n).slice(0, 8);
+    const bad = arr.filter(a => a.n >= 5 && a.rate < .6).sort((a, b) => a.rate - b.rate).slice(0, 8);
+    const jam = arr.filter(a => a.stuck.length >= 2 || (a.stuck.length >= 1 && a.stuck.length / a.nst >= .2)).sort((a, b) => b.stuck.length - a.stuck.length).slice(0, 8);
+    const nm = id => esc(names[id] || id);
+    const tb = (head, rows) => rows.length ? `<div class="scroll"><table class="tbl"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.join('')}</table></div>` : '<div class="note">Chưa có dạng câu nào ở mục này.</div>';
+    const perSt = {};
+    arr.forEach(a => a.stuck.forEach(id => (perSt[id] = perSt[id] || []).push(a.label)));
+    const kem = Object.keys(perSt).sort((a, b) => perSt[b].length - perSt[a].length).slice(0, 15);
+    return `<h3>✅ Làm đúng nhiều</h3>${tb(['Dạng câu', 'Số lượt', 'Tỉ lệ đúng'], good.map(a => `<tr><td>${esc(a.label)}</td><td>${a.n}</td><td><b>${pct(a.rate)}</b></td></tr>`))}
+      <h3>❌ Làm sai nhiều</h3>${tb(['Dạng câu', 'Số lượt', 'Tỉ lệ đúng', 'Đáp án sai hay gặp nhất'], bad.map(a => `<tr><td>${esc(a.label)}</td><td>${a.n}</td><td><b>${pct(a.rate)}</b></td><td>${a.top ? esc(a.top) + ' (' + a.topN + ' lần)' : ''}</td></tr>`))}
+      <h3>🚧 Điểm nghẽn (chơi lại vẫn sai)</h3><p class="hint">Dạng câu mà bạn đã gặp từ 2 lần trở lên nhưng đúng dưới một nửa.</p>${tb(['Dạng câu', 'Số bạn kẹt', 'Các bạn'], jam.map(a => `<tr><td>${esc(a.label)}</td><td><b>${a.stuck.length}</b>/${a.nst}</td><td>${a.stuck.slice(0, 8).map(nm).join(', ')}${a.stuck.length > 8 ? '…' : ''}</td></tr>`))}
+      <h3>🤝 Bạn cần cô kèm thêm</h3>${tb(['Bạn', 'Số dạng đang kẹt', 'Các dạng'], kem.map(id => `<tr><td>${nm(id)}</td><td><b>${perSt[id].length}</b></td><td>${perSt[id].slice(0, 3).map(esc).join('; ')}${perSt[id].length > 3 ? '…' : ''}</td></tr>`))}`;
   }
 
   /* ================= TRANG CÔ (#admin) ================= */
@@ -939,12 +999,15 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
       $('#ares').innerHTML = 'Đang tải…';
       try {
         const r = await api('summary', { key: $('#ak').value }); if (!r.ok) { $('#ares').innerHTML = '<div class="err">' + esc(r.msg || 'Sai mật khẩu') + '</div>'; return; }
+        let items = [];
+        try { const ri = await api('items', { key: $('#ak').value }); if (ri.ok) items = ri.items; } catch (e) { }
+        const names = {}; r.rows.forEach(x => names[x.code] = x.name);
         const classes = [...new Set(r.rows.map(x => x.cls).filter(Boolean))].sort();
         const draw = c => {
           const rows = r.rows.filter(x => !c || x.cls === c);
           $('#ares').innerHTML = `<div class="adm"><select id="cf"><option value="">Tất cả lớp</option>${classes.map(x => `<option ${x === c ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select><button class="btn" id="csv">Xuất file Excel (CSV)</button></div>
           <div class="scroll"><table class="tbl"><tr><th>Mã HS</th><th>Họ tên</th><th>Lớp</th><th>Số lần chơi</th><th>Tổng điểm</th>${TRAMS.map(t => `<th>${t.lbl}</th>`).join('')}<th>Lần cuối</th></tr>
-          ${rows.map(x => `<tr><td>${esc(x.code)}</td><td>${esc(x.name || '')}</td><td>${esc(x.cls || '')}</td><td>${x.plays}</td><td><b>${x.total}</b></td>${TRAMS.map(t => `<td>${x.best[t.id] || ''}</td>`).join('')}<td>${esc(x.last || '')}</td></tr>`).join('')}</table></div>`;
+          ${rows.map(x => `<tr><td>${esc(x.code)}</td><td>${esc(x.name || '')}</td><td>${esc(x.cls || '')}</td><td>${x.plays}</td><td><b>${x.total}</b></td>${TRAMS.map(t => `<td>${x.best[t.id] || ''}</td>`).join('')}<td>${esc(x.last || '')}</td></tr>`).join('')}</table></div>` + analysis(items, names, c);
           $('#cf').onchange = e => draw(e.target.value);
           $('#csv').onclick = () => {
             const head = ['Mã HS', 'Họ tên', 'Lớp', 'Số lần chơi', 'Tổng điểm', ...TRAMS.map(t => 'Điểm cao nhất ' + t.lbl), 'Lần chơi gần nhất'];
