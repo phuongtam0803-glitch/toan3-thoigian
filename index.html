@@ -1099,7 +1099,7 @@ GEN.qLabel = key => {
         const names = {}; r.rows.forEach(x => names[x.code] = x.name);
         const classes = [...new Set(r.rows.map(x => x.cls).filter(Boolean))].sort();
         let c = '', f = 'all';
-        let rate = Number(LS.get('tt_rate', 50)) || 50;
+        let rate = Number(LS.get('tt_rate', 1)) || 1;
         let paid = {}; try { paid = JSON.parse(LS.get('tt_paid', '{}')) || {}; } catch (e) { }
         const xu = x => Math.floor(x.total / rate), moi = x => Math.max(0, xu(x) - (paid[x.code] || 0));
         const draw = () => {
@@ -1116,7 +1116,7 @@ GEN.qLabel = key => {
           <div class="scroll"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Trạng thái</th><th>Bài 9.1 (${L91.length} trạm)</th><th>Bài 9.2 (${L92.length} trạm)</th><th>Số lần chơi</th><th>Tổng điểm</th><th>Xu</th><th>Xu cần cộng thêm</th><th>Lần cuối</th></tr>
           ${rows.map(x => `<tr><td>${esc(x.name || x.code)}<br><small>${esc(x.code)}</small></td><td>${esc(x.cls || '')}</td><td>${SLAB[status(x)]}</td><td>${chips(x, L91)}<small>${nDone(x, L91)}/${L91.length}</small></td><td>${chips(x, L92)}<small>${nDone(x, L92)}/${L92.length}</small></td><td>${x.plays}</td><td><b>${x.total}</b></td><td>${xu(x)}</td><td><b>${moi(x)}</b></td><td>${esc(x.last || '')}</td></tr>`).join('') || '<tr><td colspan="10">Không có bạn nào.</td></tr>'}</table></div>
           <p class="hint">Ô xanh = bạn đã làm trạm đó (số nhỏ là điểm cao nhất). Ô xám = chưa làm.</p>` + analysis(items, names, c);
-          $('#rate').onchange = e => { rate = Math.max(1, Number(e.target.value) || 50); LS.set('tt_rate', rate); draw(); };
+          $('#rate').onchange = e => { rate = Math.max(1, Number(e.target.value) || 1); LS.set('tt_rate', rate); draw(); };
           $('#paid').onclick = () => { if (!confirm('Máy sẽ nhớ là đã cộng xu cho các bạn trong danh sách đang hiện. Tiếp tục?')) return; base.forEach(x => paid[x.code] = xu(x)); LS.set('tt_paid', JSON.stringify(paid)); draw(); };
           $('#cf').onchange = e => { c = e.target.value; draw(); };
           document.querySelectorAll('.sc').forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
