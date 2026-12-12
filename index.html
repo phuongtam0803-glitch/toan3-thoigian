@@ -1099,6 +1099,9 @@ GEN.qLabel = key => {
         const names = {}; r.rows.forEach(x => names[x.code] = x.name);
         const classes = [...new Set(r.rows.map(x => x.cls).filter(Boolean))].sort();
         let c = '', f = 'all';
+        let rate = Number(LS.get('tt_rate', 50)) || 50;
+        let paid = {}; try { paid = JSON.parse(LS.get('tt_paid', '{}')) || {}; } catch (e) { }
+        const xu = x => Math.floor(x.total / rate), moi = x => Math.max(0, xu(x) - (paid[x.code] || 0));
         const draw = () => {
           const base = r.rows.filter(x => !c || x.cls === c);
           const cnt = { all: base.length, none: 0, some: 0, done: 0, l91: 0, l92: 0 };
@@ -1109,14 +1112,17 @@ GEN.qLabel = key => {
           $('#ares').innerHTML = `<div class="adm"><select id="cf"><option value="">Tất cả lớp</option>${classes.map(x => `<option ${x === c ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select><button class="btn" id="csv">Xuất file Excel (CSV)</button></div>
           <div class="sgrid">${card('all', cnt.all, 'Cả lớp')}${card('none', cnt.none, 'Chưa chơi')}${card('some', cnt.some, 'Đang chơi')}${card('done', cnt.done, 'Hoàn thành tất cả')}${card('l91', cnt.l91, 'Xong Bài 9.1')}${card('l92', cnt.l92, 'Xong Bài 9.2')}</div>
           ${notYet.length ? `<div class="note"><b>Chưa chơi (${notYet.length}):</b> ${notYet.join(', ')}</div>` : '<div class="note ok">Cả lớp đều đã chơi 🎉</div>'}
-          <div class="scroll"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Trạng thái</th><th>Bài 9.1 (${L91.length} trạm)</th><th>Bài 9.2 (${L92.length} trạm)</th><th>Số lần chơi</th><th>Tổng điểm</th><th>Lần cuối</th></tr>
-          ${rows.map(x => `<tr><td>${esc(x.name || x.code)}<br><small>${esc(x.code)}</small></td><td>${esc(x.cls || '')}</td><td>${SLAB[status(x)]}</td><td>${chips(x, L91)}<small>${nDone(x, L91)}/${L91.length}</small></td><td>${chips(x, L92)}<small>${nDone(x, L92)}/${L92.length}</small></td><td>${x.plays}</td><td><b>${x.total}</b></td><td>${esc(x.last || '')}</td></tr>`).join('') || '<tr><td colspan="8">Không có bạn nào.</td></tr>'}</table></div>
+          <div class="note">🪙 Cứ <input id="rate" type="number" min="1" value="${rate}" style="width:70px"> điểm = 1 xu. Cả lớp cần cộng thêm: <b>${base.reduce((a, x) => a + moi(x), 0)}</b> xu. <button class="btn" id="paid">Cô đã cộng xong</button><br><small>Bấm "Cô đã cộng xong" để máy nhớ số xu đã cộng; lần sau cột "Xu cần cộng thêm" chỉ hiện phần mới chơi thêm.</small></div>
+          <div class="scroll"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Trạng thái</th><th>Bài 9.1 (${L91.length} trạm)</th><th>Bài 9.2 (${L92.length} trạm)</th><th>Số lần chơi</th><th>Tổng điểm</th><th>Xu</th><th>Xu cần cộng thêm</th><th>Lần cuối</th></tr>
+          ${rows.map(x => `<tr><td>${esc(x.name || x.code)}<br><small>${esc(x.code)}</small></td><td>${esc(x.cls || '')}</td><td>${SLAB[status(x)]}</td><td>${chips(x, L91)}<small>${nDone(x, L91)}/${L91.length}</small></td><td>${chips(x, L92)}<small>${nDone(x, L92)}/${L92.length}</small></td><td>${x.plays}</td><td><b>${x.total}</b></td><td>${xu(x)}</td><td><b>${moi(x)}</b></td><td>${esc(x.last || '')}</td></tr>`).join('') || '<tr><td colspan="10">Không có bạn nào.</td></tr>'}</table></div>
           <p class="hint">Ô xanh = bạn đã làm trạm đó (số nhỏ là điểm cao nhất). Ô xám = chưa làm.</p>` + analysis(items, names, c);
+          $('#rate').onchange = e => { rate = Math.max(1, Number(e.target.value) || 50); LS.set('tt_rate', rate); draw(); };
+          $('#paid').onclick = () => { if (!confirm('Máy sẽ nhớ là đã cộng xu cho các bạn trong danh sách đang hiện. Tiếp tục?')) return; base.forEach(x => paid[x.code] = xu(x)); LS.set('tt_paid', JSON.stringify(paid)); draw(); };
           $('#cf').onchange = e => { c = e.target.value; draw(); };
           document.querySelectorAll('.sc').forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
           $('#csv').onclick = () => {
-            const head = ['Mã HS', 'Họ tên', 'Lớp', 'Trạng thái', 'Bài 9.1 đã làm', 'Bài 9.2 đã làm', 'Số lần chơi', 'Tổng điểm', ...TRAMS.map(t => 'Điểm cao nhất ' + t.lbl), 'Lần chơi gần nhất'];
-            const lines = [head, ...rows.map(x => [x.code, x.name, x.cls, SLAB[status(x)].replace(/^\S+\s/, ''), nDone(x, L91) + '/' + L91.length, nDone(x, L92) + '/' + L92.length, x.plays, x.total, ...TRAMS.map(t => played(x, t) ? x.best[t.id] : ''), x.last])].map(l => l.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','));
+            const head = ['Mã HS', 'Họ tên', 'Lớp', 'Trạng thái', 'Bài 9.1 đã làm', 'Bài 9.2 đã làm', 'Số lần chơi', 'Tổng điểm', 'Xu', 'Xu cần cộng thêm', ...TRAMS.map(t => 'Điểm cao nhất ' + t.lbl), 'Lần chơi gần nhất'];
+            const lines = [head, ...rows.map(x => [x.code, x.name, x.cls, SLAB[status(x)].replace(/^\S+\s/, ''), nDone(x, L91) + '/' + L91.length, nDone(x, L92) + '/' + L92.length, x.plays, x.total, xu(x), moi(x), ...TRAMS.map(t => played(x, t) ? x.best[t.id] : ''), x.last])].map(l => l.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','));
             const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'tien-do-nha-tham-hiem-thoi-gian.csv'; a.click();
           };
         };
