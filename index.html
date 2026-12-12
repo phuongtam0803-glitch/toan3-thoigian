@@ -121,6 +121,17 @@ label{display:block;font-weight:800;margin:14px 0 6px}
 
 #musicbtn{position:fixed;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:22px;cursor:pointer;box-shadow:0 3px 0 var(--ink);z-index:50}
 body{padding-bottom:76px}#musicbtn{width:44px;height:44px;font-size:20px}
+
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:15px}.chk input{width:20px;height:20px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.sc{font:inherit;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.sc b{font-size:26px}.sc span{font-size:13px}.sc.on{background:var(--teal);color:#fff;box-shadow:0 3px 0 var(--ink)}
+.chips{display:inline-flex;gap:4px;flex-wrap:wrap;margin-right:6px}
+.chips i{font-style:normal;font-size:12px;padding:2px 6px;border-radius:8px;background:#E8E6EE;color:#7a7888;display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.chips i.on{background:#CFEFD6;color:#1d6b34}.chips i b{font-size:11px;background:#fff;border-radius:6px;padding:0 4px}
+.tbl small{color:var(--mut)}
+
+body.adm #musicbtn{display:none}.tbl td:first-child{min-width:130px}
 </style>
 </head>
 <body>
@@ -862,6 +873,7 @@ GEN.qLabel = key => {
 
   /* ================= ĐĂNG NHẬP ================= */
   function showLogin(msg) {
+    document.body.classList.remove('adm');
     const last = LS.get('tt_last', '');
     view(`<div class="card center login">${mascot('big')}
       <h1>Nhà Thám Hiểm Thời Gian</h1>
@@ -1064,31 +1076,56 @@ GEN.qLabel = key => {
 
   /* ================= TRANG CÔ (#admin) ================= */
   function showAdmin() {
+    document.body.classList.add('adm');
+    const saved = LS.get('tt_ak', '');
     view(`<div class="card"><h2>Trang của cô</h2>${DEMO ? '<div class="note">Chưa cài SCRIPT_URL nên chưa xem được dữ liệu thật.</div>' : ''}
-      <label>Mật khẩu cô đã đặt trong Apps Script</label><input id="ak" type="password" class="inp"><button class="btn" id="al">Xem bảng điểm</button><div id="ares"></div></div>`);
-    $('#al').onclick = async () => {
+      <label>Mật khẩu cô đã đặt trong Apps Script</label><input id="ak" type="password" class="inp" value="${esc(saved)}">
+      <label class="chk"><input type="checkbox" id="rm" ${saved ? 'checked' : ''}> Nhớ mật khẩu trên máy này</label>
+      <button class="btn" id="al">Xem tiến độ cả lớp</button><div id="ares"></div></div>`);
+    const L91 = TRAMS.filter(t => t.lesson === '9.1'), L92 = TRAMS.filter(t => t.lesson === '9.2');
+    const played = (x, t) => Object.prototype.hasOwnProperty.call(x.best, t.id);
+    const nDone = (x, L) => L.filter(t => played(x, t)).length;
+    const status = x => x.plays === 0 ? 'none' : (nDone(x, L91) === L91.length && nDone(x, L92) === L92.length) ? 'done' : 'some';
+    const SLAB = { none: '⬜ Chưa chơi', some: '🟡 Đang chơi', done: '✅ Hoàn thành' };
+    const chips = (x, L) => `<span class="chips">${L.map(t => `<i class="${played(x, t) ? 'on' : ''}" title="${esc(t.name)}${played(x, t) ? ': ' + x.best[t.id] + ' điểm' : ': chưa làm'}">${esc(t.lbl.split('·')[1])}${played(x, t) ? '<b>' + x.best[t.id] + '</b>' : ''}</i>`).join('')}</span>`;
+    async function load() {
+      const key = $('#ak').value;
       $('#ares').innerHTML = 'Đang tải…';
       try {
-        const r = await api('summary', { key: $('#ak').value }); if (!r.ok) { $('#ares').innerHTML = '<div class="err">' + esc(r.msg || 'Sai mật khẩu') + '</div>'; return; }
+        const r = await api('summary', { key }); if (!r.ok) { $('#ares').innerHTML = '<div class="err">' + esc(r.msg || 'Sai mật khẩu') + '</div>'; return; }
+        LS.set('tt_ak', $('#rm').checked ? key : '');
         let items = [];
-        try { const ri = await api('items', { key: $('#ak').value }); if (ri.ok) items = ri.items; } catch (e) { }
+        try { const ri = await api('items', { key }); if (ri.ok) items = ri.items; } catch (e) { }
         const names = {}; r.rows.forEach(x => names[x.code] = x.name);
         const classes = [...new Set(r.rows.map(x => x.cls).filter(Boolean))].sort();
-        const draw = c => {
-          const rows = r.rows.filter(x => !c || x.cls === c);
+        let c = '', f = 'all';
+        const draw = () => {
+          const base = r.rows.filter(x => !c || x.cls === c);
+          const cnt = { all: base.length, none: 0, some: 0, done: 0, l91: 0, l92: 0 };
+          base.forEach(x => { cnt[status(x)]++; if (nDone(x, L91) === L91.length) cnt.l91++; if (nDone(x, L92) === L92.length) cnt.l92++; });
+          const rows = base.filter(x => f === 'all' || (f === 'l91' ? nDone(x, L91) === L91.length : f === 'l92' ? nDone(x, L92) === L92.length : status(x) === f));
+          const card = (k, n, lab) => `<button class="sc ${f === k ? 'on' : ''}" data-f="${k}"><b>${n}</b><span>${lab}</span></button>`;
+          const notYet = base.filter(x => status(x) === 'none').map(x => esc(x.name || x.code));
           $('#ares').innerHTML = `<div class="adm"><select id="cf"><option value="">Tất cả lớp</option>${classes.map(x => `<option ${x === c ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select><button class="btn" id="csv">Xuất file Excel (CSV)</button></div>
-          <div class="scroll"><table class="tbl"><tr><th>Mã HS</th><th>Họ tên</th><th>Lớp</th><th>Số lần chơi</th><th>Tổng điểm</th>${TRAMS.map(t => `<th>${t.lbl}</th>`).join('')}<th>Lần cuối</th></tr>
-          ${rows.map(x => `<tr><td>${esc(x.code)}</td><td>${esc(x.name || '')}</td><td>${esc(x.cls || '')}</td><td>${x.plays}</td><td><b>${x.total}</b></td>${TRAMS.map(t => `<td>${x.best[t.id] || ''}</td>`).join('')}<td>${esc(x.last || '')}</td></tr>`).join('')}</table></div>` + analysis(items, names, c);
-          $('#cf').onchange = e => draw(e.target.value);
+          <div class="sgrid">${card('all', cnt.all, 'Cả lớp')}${card('none', cnt.none, 'Chưa chơi')}${card('some', cnt.some, 'Đang chơi')}${card('done', cnt.done, 'Hoàn thành tất cả')}${card('l91', cnt.l91, 'Xong Bài 9.1')}${card('l92', cnt.l92, 'Xong Bài 9.2')}</div>
+          ${notYet.length ? `<div class="note"><b>Chưa chơi (${notYet.length}):</b> ${notYet.join(', ')}</div>` : '<div class="note ok">Cả lớp đều đã chơi 🎉</div>'}
+          <div class="scroll"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Trạng thái</th><th>Bài 9.1 (${L91.length} trạm)</th><th>Bài 9.2 (${L92.length} trạm)</th><th>Số lần chơi</th><th>Tổng điểm</th><th>Lần cuối</th></tr>
+          ${rows.map(x => `<tr><td>${esc(x.name || x.code)}<br><small>${esc(x.code)}</small></td><td>${esc(x.cls || '')}</td><td>${SLAB[status(x)]}</td><td>${chips(x, L91)}<small>${nDone(x, L91)}/${L91.length}</small></td><td>${chips(x, L92)}<small>${nDone(x, L92)}/${L92.length}</small></td><td>${x.plays}</td><td><b>${x.total}</b></td><td>${esc(x.last || '')}</td></tr>`).join('') || '<tr><td colspan="8">Không có bạn nào.</td></tr>'}</table></div>
+          <p class="hint">Ô xanh = bạn đã làm trạm đó (số nhỏ là điểm cao nhất). Ô xám = chưa làm.</p>` + analysis(items, names, c);
+          $('#cf').onchange = e => { c = e.target.value; draw(); };
+          document.querySelectorAll('.sc').forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
           $('#csv').onclick = () => {
-            const head = ['Mã HS', 'Họ tên', 'Lớp', 'Số lần chơi', 'Tổng điểm', ...TRAMS.map(t => 'Điểm cao nhất ' + t.lbl), 'Lần chơi gần nhất'];
-            const lines = [head, ...rows.map(x => [x.code, x.name, x.cls, x.plays, x.total, ...TRAMS.map(t => x.best[t.id] || ''), x.last])].map(l => l.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','));
-            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'bang-diem-nha-tham-hiem-thoi-gian.csv'; a.click();
+            const head = ['Mã HS', 'Họ tên', 'Lớp', 'Trạng thái', 'Bài 9.1 đã làm', 'Bài 9.2 đã làm', 'Số lần chơi', 'Tổng điểm', ...TRAMS.map(t => 'Điểm cao nhất ' + t.lbl), 'Lần chơi gần nhất'];
+            const lines = [head, ...rows.map(x => [x.code, x.name, x.cls, SLAB[status(x)].replace(/^\S+\s/, ''), nDone(x, L91) + '/' + L91.length, nDone(x, L92) + '/' + L92.length, x.plays, x.total, ...TRAMS.map(t => played(x, t) ? x.best[t.id] : ''), x.last])].map(l => l.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','));
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'tien-do-nha-tham-hiem-thoi-gian.csv'; a.click();
           };
         };
-        draw('');
+        draw();
       } catch (e) { $('#ares').innerHTML = '<div class="err">Không kết nối được.</div>'; }
-    };
+    }
+    $('#al').onclick = load;
+    $('#ak').onkeydown = e => { if (e.key === 'Enter') load(); };
+    if (saved && !DEMO) load();
   }
 
   window.addEventListener('hashchange', () => location.hash === '#admin' ? showAdmin() : showLogin());
