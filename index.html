@@ -132,6 +132,8 @@ body{padding-bottom:76px}#musicbtn{width:44px;height:44px;font-size:20px}
 .tbl small{color:var(--mut)}
 
 body.adm #musicbtn{display:none}.tbl td:first-child{min-width:130px}
+
+.bd{padding:2px 8px;border-radius:10px;font-size:13px;white-space:nowrap}.bd.ok{background:#CFEFD6;color:#1d6b34}.bd.mid{background:#FFF0B8;color:#7a5a00}.bd.bad{background:#FFD5D5;color:#9b1c1c}.bd.g{background:#E8E6EE;color:#7a7888}h4{margin:12px 0 4px}
 </style>
 </head>
 <body>
@@ -771,6 +773,21 @@ GEN.qLabel = key => {
   return GEN.LABELS[key] || key;
 };
 
+/* Mục tiêu chương / mục tiêu bài (theo sheet Toán, file HTL.KẾ HOẠCH TUẦN) và dạng câu gắn với từng mục tiêu */
+GEN.MTC = [
+  { id: '9.a', txt: 'Trình bày được mối quan hệ giữa các đơn vị đo thời gian và đổi được các đơn vị đó.' },
+  { id: '9.b', txt: 'Đọc và ghi lại được thời gian bằng kí hiệu trên đồng hồ điện tử (12 giờ và 24 giờ) và trên đồng hồ kim.' },
+  { id: '9.c', txt: 'Giải thích và sử dụng được thông tin trong thời gian biểu (theo đồng hồ 12 giờ và 24 giờ).' },
+  { id: '9.d', txt: 'Tìm được khoảng thời gian theo các nhóm đơn vị [ngày, tuần, tháng, năm] và [giây, phút, giờ].' }
+];
+GEN.MTB = [
+  { id: '9.1.a', mtc: '9.a', txt: 'Trình bày được mối quan hệ giữa các đơn vị đo thời gian và đổi được giữa các đơn vị đo đó.', keys: ['unitOrder', 'convSmall', 'convMixed', 'daysInMonth', 'claim', 'unitMatch', 'convert'] },
+  { id: '9.1.b', mtc: '9.b', txt: 'Đọc và ghi lại được thời gian bằng kí hiệu trên đồng hồ điện tử (12 giờ và 24 giờ) và trên đồng hồ kim.', keys: ['clockMatch', 'readClock', 'pickClock', 'clockAmPm', 'kemQ', 'to24slots', 'to24am', 'to24pm', 'from24', 'spoken24', 'flipTime', 'sameTime', 'dungSai', 'errorSpot', 'fixIt', 'clockRead', 'mirror'] },
+  { id: '9.2.a+b', mtc: '9.c', txt: 'Giải thích và sử dụng được thông tin trong thời gian biểu (đồng hồ 12 giờ và 24 giờ).', keys: ['orderQ', 'schedDur', 'schedLongest', 'schedTotal', 'nearestHour', 'classEnd', 'tableFill'] },
+  { id: '9.2.c', mtc: '9.d', txt: 'Tìm được khoảng thời gian giữa hai thời điểm với các đơn vị là ngày, tuần, tháng, năm.', keys: ['dayCount', 'weekCount', 'monthCount', 'ageNow', 'buildingAge'] },
+  { id: '9.2.d', mtc: '9.d', txt: 'Tìm được khoảng thời gian giữa hai thời điểm với các đơn vị là giây, phút, giờ (không vượt quá 60).', keys: ['ongTo', 'busTable', 'diffSame', 'diffCross', 'minsToHour', 'tripleQ', 'rentEnd', 'rentRemain', 'walkStart', 'trainDur', 'trainWait', 'trainLatest'] }
+];
+
 /* Nhạc nền vui nhẹ + âm thanh đúng/sai – tự tạo bằng Web Audio (không dùng file nhạc, không cần mạng) */
 (function () {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -1043,6 +1060,28 @@ GEN.qLabel = key => {
     catch (e) { const q = LS.get('tt_pending', []); q.push(p); LS.set('tt_pending', q); $('#sv') && ($('#sv').textContent = 'Chưa lưu được (mất mạng?). Em mở lại game khi có mạng, máy sẽ tự gửi.'); }
   }
 
+  /* ---------- điểm nghẽn theo mục tiêu bài / mục tiêu chương ---------- */
+  function objectives(items, names, c) {
+    const its = items.filter(x => !c || x[1] === c);
+    const nm = id => esc(names[id] || id), pct = v => Math.round(v * 100) + '%';
+    if (!its.length) return '';
+    const calc = (keys) => {
+      const set = {}; keys.forEach(k => set[k] = 1);
+      const st = {}; let n = 0, ok = 0;
+      its.forEach(x => { if (!set[x[2]]) return; n++; ok += x[3]; const s = st[x[0]] || (st[x[0]] = { n: 0, ok: 0 }); s.n++; s.ok += x[3]; });
+      const stuck = Object.keys(st).filter(id => st[id].n >= 3 && st[id].ok / st[id].n < .6);
+      return { n, rate: n ? ok / n : 0, nst: Object.keys(st).length, stuck };
+    };
+    const badge = r => r.n < 5 ? '<span class="bd g">Chưa đủ dữ liệu</span>' : r.rate >= .85 ? '<span class="bd ok">✅ Đạt</span>' : r.rate >= .6 ? '<span class="bd mid">🟡 Cần củng cố</span>' : '<span class="bd bad">🔴 Điểm nghẽn</span>';
+    const row = (id, txt, r) => `<tr><td><b>${id}</b><br><small>${esc(txt)}</small></td><td>${r.n}</td><td><b>${r.n ? pct(r.rate) : '–'}</b></td><td>${badge(r)}</td><td>${r.stuck.length ? r.stuck.map(nm).join(', ') : '–'}</td></tr>`;
+    const head = '<tr><th>Mục tiêu</th><th>Số lượt</th><th>Tỉ lệ đúng</th><th>Mức</th><th>Bạn cần kèm (đúng &lt; 60%, từ 3 câu)</th></tr>';
+    const mtb = GEN.MTB.map(m => ({ m, r: calc(m.keys) }));
+    const mtc = GEN.MTC.map(m => ({ m, r: calc([].concat(...GEN.MTB.filter(b => b.mtc === m.id).map(b => b.keys))) }));
+    return `<h3>🎯 Điểm nghẽn theo mục tiêu</h3><p class="hint">Gom các dạng câu về mục tiêu bài (MTB) và mục tiêu chương (MTC) trong kế hoạch dạy học Toán, Chương 9.</p>
+      <h4>Mục tiêu chương (MTC)</h4><div class="scroll"><table class="tbl">${head}${mtc.map(o => row('MTC ' + o.m.id, o.m.txt, o.r)).join('')}</table></div>
+      <h4>Mục tiêu bài (MTB)</h4><div class="scroll"><table class="tbl">${head}${mtb.map(o => row('MTB ' + o.m.id, o.m.txt, o.r)).join('')}</table></div>`;
+  }
+
   /* ---------- phân tích từng dạng câu ---------- */
   function analysis(items, names, c) {
     const its = items.filter(x => !c || x[1] === c);
@@ -1115,7 +1154,7 @@ GEN.qLabel = key => {
           <div class="note">🪙 Cứ <input id="rate" type="number" min="1" value="${rate}" style="width:70px"> điểm = 1 xu. Cả lớp cần cộng thêm: <b>${base.reduce((a, x) => a + moi(x), 0)}</b> xu. <button class="btn" id="paid">Cô đã cộng xong</button><br><small>Bấm "Cô đã cộng xong" để máy nhớ số xu đã cộng; lần sau cột "Xu cần cộng thêm" chỉ hiện phần mới chơi thêm.</small></div>
           <div class="scroll"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Trạng thái</th><th>Bài 9.1 (${L91.length} trạm)</th><th>Bài 9.2 (${L92.length} trạm)</th><th>Số lần chơi</th><th>Tổng điểm</th><th>Xu</th><th>Xu cần cộng thêm</th><th>Lần cuối</th></tr>
           ${rows.map(x => `<tr><td>${esc(x.name || x.code)}<br><small>${esc(x.code)}</small></td><td>${esc(x.cls || '')}</td><td>${SLAB[status(x)]}</td><td>${chips(x, L91)}<small>${nDone(x, L91)}/${L91.length}</small></td><td>${chips(x, L92)}<small>${nDone(x, L92)}/${L92.length}</small></td><td>${x.plays}</td><td><b>${x.total}</b></td><td>${xu(x)}</td><td><b>${moi(x)}</b></td><td>${esc(x.last || '')}</td></tr>`).join('') || '<tr><td colspan="10">Không có bạn nào.</td></tr>'}</table></div>
-          <p class="hint">Ô xanh = bạn đã làm trạm đó (số nhỏ là điểm cao nhất). Ô xám = chưa làm.</p>` + analysis(items, names, c);
+          <p class="hint">Ô xanh = bạn đã làm trạm đó (số nhỏ là điểm cao nhất). Ô xám = chưa làm.</p>` + objectives(items, names, c) + analysis(items, names, c);
           $('#rate').onchange = e => { rate = Math.max(1, Number(e.target.value) || 1); LS.set('tt_rate', rate); draw(); };
           $('#paid').onclick = () => { if (!confirm('Máy sẽ nhớ là đã cộng xu cho các bạn trong danh sách đang hiện. Tiếp tục?')) return; base.forEach(x => paid[x.code] = xu(x)); LS.set('tt_paid', JSON.stringify(paid)); draw(); };
           $('#cf').onchange = e => { c = e.target.value; draw(); };
