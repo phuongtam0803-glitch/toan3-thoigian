@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhà Khoa Học Nhí – Khoa học 3, Chương 3 Cấu tạo các chất</title>
+<meta name="claude:search" content="Game ôn Khoa học lớp 3, Chương 3 Cấu tạo các chất: mô hình hạt, chất rắn, chất lỏng, nóng chảy, đông đặc, phản ứng hoá học, gỉ sét.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#FFF7E3;--ink:#2B2A33;--mut:#6b6877;--pri:#FF8A3D;--pri-d:#E26F22;--teal:#1FB6A6;--blue:#3B82F6;--card:#fff;--ok:#2EAD5B;--okbg:#E4F7EA;--bad:#E5484D;--badbg:#FDE7E8;--yel:#FFF2B3;--grn:#D9F0D3;--line:#F0DFB8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Segoe UI',Roboto,Arial,sans-serif;font-size:18px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+#app{max-width:720px;margin:0 auto;padding:12px 14px 40px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 0 var(--ink)}
+.center{text-align:center}
+h1{font-size:28px;line-height:1.15;margin:6px 0;color:var(--pri-d)}
+h2{font-size:24px;margin:6px 0}
+.sub{margin:6px 0 14px;color:var(--mut)}
+.h{font-weight:800;margin-bottom:8px}
+.mascot{width:64px;height:64px;vertical-align:middle}
+.mascot.big{width:110px;height:110px}
+.mascot.sm{width:40px;height:40px;margin-right:8px}
+.btn{font:inherit;font-weight:800;font-size:19px;padding:12px 20px;border-radius:16px;border:3px solid var(--ink);background:var(--pri);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink);min-height:50px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{background:#d9d4c7;color:#8b8678;box-shadow:0 4px 0 #8b8678;border-color:#8b8678;cursor:not-allowed}
+.btn.big{display:block;width:100%;margin:12px 0 0}
+.btn.ghost{background:#fff;color:var(--ink)}
+.link{font:inherit;background:none;border:0;color:var(--blue);font-weight:800;cursor:pointer;padding:8px}
+.inp{font:inherit;font-size:22px;font-weight:800;width:100%;padding:12px 14px;border:3px solid var(--ink);border-radius:14px;text-align:center;text-transform:uppercase;background:#fff}
+.inp.num{text-transform:none;width:120px}
+.inp.good{background:var(--okbg);border-color:var(--ok)}.inp.bad{background:var(--badbg);border-color:var(--bad)}
+label{display:block;font-weight:800;margin:14px 0 6px}
+.err{color:var(--bad);font-weight:800;min-height:24px;margin-top:6px}
+.note{background:var(--yel);border:2px dashed #c9a400;border-radius:12px;padding:8px 12px;font-size:16px;margin:10px 0}
+.note.ok{background:var(--okbg);border-color:var(--ok);border-style:solid}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.top>div:first-child{display:flex;align-items:center}
+.prog{flex:1;height:14px;background:#fff;border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.stats{display:flex;gap:12px;margin:10px 0}
+.stats div{flex:1;background:#fff;border:3px solid var(--ink);border-radius:16px;text-align:center;padding:8px}
+.stats b{display:block;font-size:30px;color:var(--pri-d);line-height:1.1}.stats span{font-size:15px;color:var(--mut)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;font:inherit;font-weight:800;padding:12px 6px;border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff}
+.hint{font-size:15px;color:var(--mut);margin:8px 0 0}
+.tram{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px;margin:10px 0;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.tram:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.tram .ic{font-size:36px}.tram .tx{flex:1}.tram .tx b{display:block;font-size:19px}.tram small{color:var(--mut);font-size:15px;display:block}
+.tram .bs{font-weight:800;font-size:15px;white-space:nowrap}
+.legend{text-align:center;color:var(--mut);font-size:15px}
+.score{display:flex;gap:10px;margin:10px 0}
+.score div{flex:1;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 10px;text-align:center}
+.score small{display:block;font-size:13px;color:var(--mut)}.score b{font-size:24px}
+.score .turn{background:var(--yel)}
+.turnbar{border-radius:12px;padding:6px 12px;font-weight:800;text-align:center;color:#fff;margin:6px 0}
+.turnbar.p0{background:var(--teal)}.turnbar.p1{background:var(--blue)}
+.q .badge{display:inline-block;font-size:14px;font-weight:800;padding:3px 10px;border-radius:20px;background:var(--grn);border:2px solid var(--ink)}
+.q .badge.hard{background:#FFD9B8}
+.prompt{font-size:21px;font-weight:800;margin:12px 0}
+.vis{margin:10px 0;overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:17px;background:#fff}
+.tbl th,.tbl td{border:2px solid var(--ink);padding:6px 8px;text-align:center}
+.tbl th{background:var(--yel)}
+.tbl td:first-child{text-align:left}
+.clockwrap{text-align:center}.clock{width:210px;height:210px}.clock.mirror{transform:scaleX(-1)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;font:inherit;font-size:20px;font-weight:800;text-align:left;padding:12px;border:3px solid var(--ink);border-radius:16px;background:#fff;cursor:pointer;min-height:54px}
+.opt b{width:34px;height:34px;flex:none;border-radius:50%;background:var(--yel);border:2px solid var(--ink);display:grid;place-items:center}
+.opt:active:not(:disabled){background:var(--yel)}
+.opt.good{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.typebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.unit{font-weight:800;font-size:20px}
+.slotsarea{margin:10px 0}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:118px;min-height:62px;vertical-align:middle;border:3px dashed #8b8678;border-radius:14px;background:#faf6ea;padding:3px}
+.slot.good{border:3px solid var(--ok);background:var(--okbg)}.slot.bad{border:3px solid var(--bad);background:var(--badbg)}
+.nest{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--grn);border:3px solid var(--ink);border-radius:16px;padding:8px 10px;margin:8px 0;flex-wrap:wrap}
+.nestlab{font-weight:800;flex:1;min-width:120px}.nestlab b{font-size:22px}
+.ord{display:flex;align-items:center;gap:10px;margin:8px 0}.ord>b{width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.ord .slot{flex:1}
+.eq{display:flex;align-items:flex-end;justify-content:center;gap:6px;flex-wrap:wrap}
+.eqbox{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;font-size:16px}.eqbox .slot{min-width:92px}.eqbox small{font-weight:800;color:var(--mut)}.eqbox>b{padding:14px 6px}
+.op{font-size:24px;font-weight:800;padding-bottom:14px}
+.tbl .slot{min-width:64px;min-height:44px;border-radius:10px}
+.bankwrap{margin-top:14px;background:#fffbe9;border:3px dashed var(--line);border-radius:16px;padding:8px 10px;min-height:96px}
+.bankwrap small{display:block;color:var(--mut);font-size:14px;margin-bottom:6px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;min-height:56px}
+.chip{background:var(--yel);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:800;font-size:18px;line-height:1.25;text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 var(--ink)}
+.slot .chip{box-shadow:none;margin:0}
+.chip.sel{outline:4px solid var(--blue);background:#dbe8ff}
+.chip.lift{opacity:.3}
+.chip.ghost{position:fixed;transform:translate(-50%,-60%);z-index:99;pointer-events:none;opacity:.92;box-shadow:0 8px 16px rgba(0,0,0,.3);margin:0}
+.reveal{font-size:15px;color:var(--bad);font-weight:800;margin:2px 0 6px}
+.fb{display:flex;gap:8px;align-items:flex-start;border:3px solid var(--ink);border-radius:18px;padding:12px;margin:12px 0 0}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.part{background:var(--yel)}
+.fb .mascot{flex:none}.gain{font-weight:800;color:var(--pri-d)}
+.how{margin-top:6px;font-size:17px}
+.stars{font-size:46px;letter-spacing:6px;color:#d8d3c6}.stars .on{color:#FFB400}
+.bigscore{font-size:48px;font-weight:800;color:var(--pri-d)}.bigscore small{font-size:20px;color:var(--mut)}
+.battle{background:var(--yel);border-radius:14px;padding:8px}
+.adm{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.adm select{font:inherit;padding:8px;border:3px solid var(--ink);border-radius:12px}
+.scroll{overflow-x:auto}
+@media (max-width:420px){body{font-size:17px}.prompt{font-size:19px}.slot{min-width:100px}.clock{width:180px;height:180px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.lessons button{font:inherit;text-align:center;padding:10px 6px;border:3px solid var(--ink);border-radius:16px;background:#fff;cursor:pointer;line-height:1.2}
+.lessons button b{display:block;font-size:19px}.lessons button small{font-size:13px;color:var(--mut)}
+.lessons button.on{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--ink)}.lessons button.on small{color:#e9fffb}
+.q .badge.book{background:#DCEBF7;margin-left:6px}
+.clockrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px}.clockrow .clock{width:140px;height:140px}
+.opts.pics{grid-template-columns:1fr 1fr}.opts.pics .opt{flex-direction:column;padding:8px}.opts.pics .clock{width:130px;height:130px}
+.chip .clock{width:96px;height:96px;display:block}.chip:has(.clock){padding:4px}
+.mini{display:flex;align-items:center;gap:8px}.mini .clock{width:84px;height:84px;flex:none}
+.nestlab .clock{width:84px;height:84px}
+
+.hint{font-size:14px;color:var(--mut);margin:-4px 0 8px}
+#ares h3{margin:22px 0 8px}
+
+#musicbtn{position:fixed;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:22px;cursor:pointer;box-shadow:0 3px 0 var(--ink);z-index:50}
+body{padding-bottom:76px}#musicbtn{width:44px;height:44px;font-size:20px}
+
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:15px}.chk input{width:20px;height:20px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.sc{font:inherit;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.sc b{font-size:26px}.sc span{font-size:13px}.sc.on{background:var(--teal);color:#fff;box-shadow:0 3px 0 var(--ink)}
+.chips{display:inline-flex;gap:4px;flex-wrap:wrap;margin-right:6px}
+.chips i{font-style:normal;font-size:12px;padding:2px 6px;border-radius:8px;background:#E8E6EE;color:#7a7888;display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.chips i.on{background:#CFEFD6;color:#1d6b34}.chips i b{font-size:11px;background:#fff;border-radius:6px;padding:0 4px}
+.tbl small{color:var(--mut)}
+
+body.adm #musicbtn{display:none}.tbl td:first-child{min-width:130px}
+
+.bd{padding:2px 8px;border-radius:10px;font-size:13px;white-space:nowrap}.bd.ok{background:#CFEFD6;color:#1d6b34}.bd.mid{background:#FFF0B8;color:#7a5a00}.bd.bad{background:#FFD5D5;color:#9b1c1c}.bd.g{background:#E8E6EE;color:#7a7888}h4{margin:12px 0 4px}
+.pm{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
+.bar{width:100%;max-width:320px;height:auto;display:block;margin:6px auto}
+.pics .opt{padding:6px}
+.tallyrow{font-size:34px;font-weight:800;letter-spacing:4px;text-align:center;color:#2B2A33}
+.tg{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#E5484D}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ====== CÀI ĐẶT CỦA CÔ ======
+   Dán đường link /exec của Google Apps Script vào giữa hai dấu nháy.
+   Để trống = chế độ chơi thử (điểm chỉ lưu trên máy). */
+window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX1foMp7-MAroPeAuvOOaBcQADVtrnH6l_kU4_a7HoYBWXiaCgY9hkR3A1PS1w/exec' };
+</script>
+<script>/* Ngân hàng câu hỏi – Khoa học 3, Chương 3 "Cấu tạo các chất" (thuần JS) */
+(function (root) {
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const uniq = a => [...new Set(a)];
+  const mcqQ = o => {
+    const w = uniq(o.wrong.filter(x => x !== o.correct)).slice(0, 3);
+    return { kind: 'mcq', pts: o.pts, prompt: o.prompt, html: o.html || '', options: shuffle([o.correct, ...w]).map(t => ({ t, ok: t === o.correct })), explain: o.explain, gen: o.gen };
+  };
+  /* đúng / sai: thứ tự cố định */
+  const tfQ = o => ({ kind: 'mcq', pts: o.pts, prompt: o.prompt, html: o.html || '', options: [{ t: 'Đúng', ok: !!o.ok }, { t: 'Sai', ok: !o.ok }], explain: o.explain, gen: o.gen });
+  /* chọn hình: options là html (svg), đáp án đúng đặt ngẫu nhiên */
+  const picQ = o => ({ kind: 'mcq', optHtml: true, picName: 'hình', pts: o.pts, prompt: o.prompt, html: o.html || '', options: shuffle(o.opts.map((t, i) => ({ t, ok: i === 0 }))), explain: o.explain, gen: o.gen });
+  const typeQ = o => ({ kind: 'type', pts: o.pts, prompt: o.prompt, html: o.html || '', answer: o.answer, unit: o.unit, explain: o.explain, gen: o.gen });
+  const slotsQ = o => ({ kind: 'slots', pts: o.pts, prompt: o.prompt, html: o.html || '', tpl: o.tpl, chips: o.chips, slots: o.slots, explain: o.explain, gen: o.gen });
+
+  /* ---------- hình mô hình hạt ---------- */
+  function particles(kind) {
+    const cols = 5, rows = 4, sp = kind === 'solid' ? 17 : 25, r = 7.5, W = 140, H = 112;
+    if (kind === 'gas') {
+      let s = `<svg class="pm" viewBox="0 0 ${W} ${H}" role="img" aria-label="mô hình hạt"><rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="10" fill="#fff" stroke="#2B2A33" stroke-width="3"/>`;
+      const pts = []; let guard = 0;
+      while (pts.length < 6 && guard++ < 400) { const x = 16 + Math.random() * (W - 32), y = 16 + Math.random() * (H - 32); if (pts.every(q => Math.hypot(q[0] - x, q[1] - y) > 36)) pts.push([x, y]); }
+      pts.forEach(q => { s += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" fill="#FF9A5C" stroke="#2B2A33" stroke-width="2"/>`; });
+      return s + '</svg>';
+    }
+    const w = (cols - 1) * sp, h = (rows - 1) * sp, ox = (W - w) / 2, oy = kind === 'solid' ? (H - h) / 2 : (H - h) / 2 + 2;
+    let s = `<svg class="pm" viewBox="0 0 ${W} ${H}" role="img" aria-label="mô hình hạt"><rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="10" fill="#fff" stroke="#2B2A33" stroke-width="3"/>`;
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+      let x = ox + j * sp, y = oy + i * sp;
+      if (kind === 'liquid') { x += (i % 2 ? 6 : -3) + (Math.random() * 7 - 3.5); y += Math.random() * 8 - 4; }
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${kind === 'solid' ? '#6BA8FF' : '#2CC4B3'}" stroke="#2B2A33" stroke-width="2"/>`;
+    }
+    return s + '</svg>';
+  }
+  const tally = n => { let h = ''; for (let i = 0; i < Math.floor(n / 5); i++) h += '<span class="tg">||||</span> '; h += '|'.repeat(n % 5); return `<div class="tallyrow">${h}</div>`; };
+  /* biểu đồ cột đơn giản */
+  function barChart(labels, vals, title) {
+    const W = 300, H = 170, max = Math.max(...vals), top = 28, base = 130, bw = 34, gap = (W - 30 - labels.length * bw) / (labels.length + 1);
+    const col = ['#FF8A3D', '#1FB6A6', '#3B82F6', '#E5484D', '#B07CFF'];
+    let s = `<svg class="bar" viewBox="0 0 ${W} ${H}" role="img" aria-label="biểu đồ cột"><text x="${W / 2}" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#2B2A33">${title}</text><line x1="26" y1="${base}" x2="${W - 4}" y2="${base}" stroke="#2B2A33" stroke-width="2"/><line x1="26" y1="${top}" x2="26" y2="${base}" stroke="#2B2A33" stroke-width="2"/>`;
+    for (let v = 0; v <= max; v += max > 12 ? 5 : 2) { const y = base - v / max * (base - top - 6); s += `<text x="22" y="${y + 4}" text-anchor="end" font-size="10" fill="#555">${v}</text><line x1="26" y1="${y}" x2="${W - 4}" y2="${y}" stroke="#ddd" stroke-width="1"/>`; }
+    labels.forEach((l, i) => { const x = 30 + gap * (i + 1) + bw * i, hh = vals[i] / max * (base - top - 6); s += `<rect x="${x}" y="${base - hh}" width="${bw}" height="${hh}" fill="${col[i % 5]}" stroke="#2B2A33" stroke-width="2"/><text x="${x + bw / 2}" y="${base + 14}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2A33">${l}</text>`; });
+    return s + '</svg>';
+  }
+
+  root.GEN = { TRAMS: [], BANKS: {}, H: { rnd, pick, shuffle, uniq, mcqQ, tfQ, picQ, typeQ, slotsQ, particles, barChart, tally } };
+  GEN.makeRound = function (id, team, seen) {
+    seen = seen || [];
+    const t = GEN.TRAMS.find(x => x.id === id);
+    const cand = {};
+    const add = (f, src) => { try { const q = f(); if (q && q.id && !cand[q.id]) { q.src = q.src || ''; q._grp = src; cand[q.id] = q; } } catch (e) { } };
+    if (t.mix) t.mix.forEach(tid => { const b = GEN.TRAMS.find(x => x.id === tid).bank; for (let r = 0; r < 3; r++) b.forEach(f => add(f, tid)); });
+    else for (let r = 0; r < 4; r++) t.bank.forEach(f => add(f, id));
+    let all = Object.values(cand);
+    const seenSet = new Set(seen);
+    const fresh = shuffle(all.filter(q => !seenSet.has(q.id))), old = shuffle(all.filter(q => seenSet.has(q.id)));
+    let pool = fresh.concat(old);
+    if (t.mix) { // chia đều các bài
+      const by = {}; pool.forEach(q => (by[q._grp] = by[q._grp] || []).push(q));
+      const keys = shuffle(Object.keys(by)), out = [];
+      for (let i = 0; out.length < 40 && keys.some(k => by[k].length); i++) { const k = keys[i % keys.length]; if (by[k].length) out.push(by[k].shift()); }
+      pool = out;
+    }
+    const N = 10;
+    if (!team) {
+      const hard = pool.filter(q => q.pts === 100), easy = pool.filter(q => q.pts !== 100);
+      const nh = Math.min(hard.length, Math.max(3, Math.round(N * 0.35))), pick10 = hard.slice(0, nh).concat(easy.slice(0, N - nh));
+      const rest = pool.filter(q => !pick10.includes(q)); while (pick10.length < N && rest.length) pick10.push(rest.shift());
+      return shuffle(pick10).slice(0, N);
+    }
+    const by = {}; pool.forEach(q => (by[q.pts] = by[q.pts] || []).push(q));
+    const out = [];
+    while (out.length < N) {
+      const ok = Object.keys(by).filter(k => by[k].length >= 2);
+      if (!ok.length) break;
+      const kk = pick(ok); out.push(by[kk].shift(), by[kk].shift());
+    }
+    return out;
+  };
+  GEN.qKey = q => 'B:' + q.id;
+  if (typeof module !== 'undefined') module.exports = root.GEN;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* Trạm 3.1 – 3.3 */
+(function () {
+  const { rnd, pick, shuffle, mcqQ, tfQ, picQ, typeQ, slotsQ, particles, barChart } = GEN.H;
+  const M = (id, mtb, pts, prompt, correct, wrong, explain, html) => () => { const q = mcqQ({ pts, prompt, html, correct, wrong, explain, gen: mtb }); q.id = id; return q; };
+  const T = (id, mtb, pts, st, ok, explain) => () => { const q = tfQ({ pts, prompt: 'Đúng hay sai? ' + st, ok, explain, gen: mtb }); q.id = id; return q; };
+  const S = (id, mtb, pts, prompt, tpl, chips, explain) => () => { const q = slotsQ({ pts, prompt, tpl, chips: chips.map((c, i) => ({ id: 'c' + i, html: c[0] })), slots: chips.map((c, i) => ({ expect: 'c' + i })).filter((_, i) => chips[i][1] !== 'x'), explain, gen: mtb }); q.id = id; return q; };
+  const P = (id, mtb, pts, prompt, kinds, explain) => () => { const q = picQ({ pts, prompt, opts: kinds.map(k => particles(k)), explain, gen: mtb }); q.id = id; return q; };
+  const pool = (idp, mtb, pts, items, make) => () => { const it = pick(items), q = make(it); q.id = idp + ':' + it[0]; q.gen = mtb; q.pts = pts; return q; };
+  GEN.mk = { M, T, S, P, pool };
+
+  /* ===== 3.1 Vật liệu, chất và hạt ===== */
+  const states = [
+    ['Các hạt rất gần nhau, xếp thành hàng cố định và chỉ dao động rất ít tại chỗ.', 'chất rắn'],
+    ['Các hạt ở gần nhau nhưng không xếp theo hàng, chúng có thể trượt qua nhau.', 'chất lỏng'],
+    ['Các hạt ở rất xa nhau và chuyển động tự do khắp nơi.', 'chất khí'],
+    ['Chất này có hình dạng cố định và không thể bị ép nhỏ lại.', 'chất rắn'],
+    ['Chất này không có hình dạng cố định và có thể chảy được.', 'chất lỏng'],
+    ['Các hạt của chất này chuyển động xung quanh nhau.', 'chất lỏng'],
+    ['Các hạt của chất này chuyển động rất ít và ở rất gần nhau.', 'chất rắn'],
+    ['Chất này mang hình dạng của vật chứa nó và chiếm một thể tích nhất định.', 'chất lỏng']
+  ];
+  const subst = [['muối ăn tinh khiết', 1], ['nước tinh khiết', 1], ['khí oxi', 1], ['đường tinh khiết', 1]];
+  const mater = [['thủy tinh', 0], ['gỗ', 0], ['bê tông', 0], ['vải bông', 0], ['đất', 0]];
+  const K1 = [
+    M('a1', '3.1.d', 50, 'Mọi thứ xung quanh em, từ chiếc bàn tới không khí, đều được gọi chung là…', 'vật chất', ['năng lượng', 'hình dạng', 'chuyển động'], 'Mọi thứ quanh ta đều là vật chất.'),
+    M('a2', '3.1.c', 50, 'Tất cả các chất đều được tạo thành từ…', 'các hạt rất nhỏ', ['các khối đặc liền nhau', 'các lỗ trống liên tục', 'những vật liệu to hơn'], 'Mọi chất đều được tạo thành từ các hạt rất nhỏ.'),
+    M('a3', '3.1.c', 50, 'Giữa các hạt của một chất luôn có…', 'những khoảng trống nhỏ', ['một lớp keo dính chặt', 'các hạt lớn hơn nhiều', 'không có gì ở giữa cả'], 'Các hạt có khoảng trống giữa chúng; khoảng trống nhỏ ở chất rắn, lớn hơn ở chất lỏng.'),
+    M('a4', '3.1.d', 100, 'Thủy tinh được làm từ cát, tro soda và đá vôi trộn lại. Thủy tinh là một…', 'vật liệu', ['hạt', 'chất khí', 'chất tinh khiết'], 'Thủy tinh là vật liệu (nhiều chất trộn lại). Chất tinh khiết chỉ có một loại.'),
+    pool('a5', '3.1.d', 100, subst, it => mcqQ({ prompt: `Chỉ có một loại hạt duy nhất trong ${it[0]}. ${it[0][0].toUpperCase() + it[0].slice(1)} là một…`, correct: 'chất', wrong: ['vật liệu hỗn hợp', 'vật thể', 'hạt'], explain: `${it[0][0].toUpperCase() + it[0].slice(1)} chỉ có một loại nên là một chất.` })),
+    pool('a6', '3.1.d', 100, mater, it => mcqQ({ prompt: `${it[0][0].toUpperCase() + it[0].slice(1)} thường gồm nhiều chất trộn lẫn. Vậy ${it[0]} là một…`, correct: 'vật liệu', wrong: ['chất tinh khiết', 'hạt', 'chất khí'], explain: `${it[0][0].toUpperCase() + it[0].slice(1)} là vật liệu vì gồm nhiều chất trộn lẫn.` })),
+    T('a7', '3.1.c', 50, 'Các hạt trong chất rắn đứng yên hoàn toàn, không chuyển động.', false, 'Các hạt trong chất rắn vẫn dao động rất ít tại chỗ.'),
+    T('a8', '3.1.c', 50, 'Các hạt trong chất lỏng có thể trượt qua nhau.', true, 'Hạt chất lỏng gần nhau nhưng trượt qua nhau được.'),
+    T('a9', '3.1.c', 50, 'Các hạt trong chất rắn xếp khít nhau theo hàng, theo thứ tự.', true, 'Hạt chất rắn xếp khít, theo hàng cố định.'),
+    T('a10', '3.1.c', 50, 'Các hạt trong chất lỏng bị giữ cố định ở một vị trí.', false, 'Hạt chất lỏng không cố định vị trí, chúng chuyển động xung quanh nhau.'),
+    T('a11', '3.1.d', 50, 'Nước tinh khiết là một chất.', true, 'Nước tinh khiết chỉ có một loại hạt nên là một chất.'),
+    T('a12', '3.1.e', 50, 'Hạt màu của thuốc nhuộm lan ra khắp cốc nước chứng tỏ các hạt trong chất lỏng chuyển động.', true, 'Thuốc nhuộm lan ra vì hạt nước và hạt màu chuyển động.'),
+    P('a13', '3.1.c', 50, 'Hình nào là mô hình hạt của chất rắn?', ['solid', 'liquid', 'gas'], 'Chất rắn: hạt rất gần nhau và xếp theo hàng cố định.'),
+    P('a14', '3.1.c', 50, 'Hình nào là mô hình hạt của chất lỏng?', ['liquid', 'solid', 'gas'], 'Chất lỏng: hạt gần nhau nhưng không xếp theo hàng.'),
+    P('a15', '3.1.b', 100, 'Hình nào cho thấy các hạt ở rất xa nhau và chuyển động tự do?', ['gas', 'solid', 'liquid'], 'Đó là chất khí: các hạt ở xa nhau, chuyển động tự do.'),
+    pool('a16', '3.1.b', 50, states, it => mcqQ({ prompt: it[0] + ' Đó là…', correct: it[1], wrong: ['chất rắn', 'chất lỏng', 'chất khí'].filter(x => x !== it[1]), explain: 'Đáp án: ' + it[1] + '.' })),
+    S('a17', '3.1.c', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Chất rắn có hình dạng cố định vì các hạt sắp xếp {{0}} với nhau và {{1}} tại một vị trí cố định.', [['khít'], ['dao động'], ['tràn ra', 'x'], ['chảy', 'x']], 'Hạt chất rắn sắp xếp khít và dao động tại chỗ.'),
+    S('a18', '3.1.c', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Hạt của chất lỏng ở {{0}} nhau nhưng có thể {{1}} qua nhau, nên chất lỏng mang {{2}} của vật chứa.', [['gần'], ['trượt'], ['hình dạng'], ['xa', 'x']], 'Chất lỏng: hạt gần nhau, trượt qua nhau, nên mang hình dạng vật chứa.'),
+    M('a19', '3.1.e', 100, 'Trong trò chơi đóng vai các hạt, em đóng vai chất lỏng. Em cần làm gì?', 'Đứng gần nhau và di chuyển trượt qua nhau', ['Đứng khít nhau và không nhúc nhích', 'Chạy thật xa nhau khắp phòng học', 'Đứng thẳng hàng và giữ yên một chỗ'], 'Hạt chất lỏng gần nhau và trượt qua nhau.'),
+    M('a20', '3.1.e', 100, 'Trong trò chơi đóng vai các hạt, em đóng vai chất rắn. Em cần làm gì?', 'Đứng khít nhau theo hàng, lắc nhẹ tại chỗ', ['Đứng xa nhau rồi chạy khắp phòng nhanh', 'Trượt qua nhau thật nhanh quanh phòng', 'Đi thành từng nhóm nhỏ khắp phòng học'], 'Hạt chất rắn xếp khít, dao động rất ít tại chỗ.'),
+    M('a21', '3.1.f', 100, 'Em vẽ các hạt chất lỏng. Cách vẽ nào đúng?', 'Các hạt ở gần nhau, xếp không theo hàng', ['Các hạt xếp khít thành hàng ngay ngắn', 'Chỉ vẽ vài hạt ở rất xa nhau', 'Các hạt dính liền thành một khối'], 'Hạt chất lỏng gần nhau, không xếp theo hàng, có thể trượt qua nhau.'),
+    M('a22', '3.1.g', 50, 'Vì sao em nên ghi quan sát dưới dạng sơ đồ hoặc hình vẽ?', 'Để nhìn thấy rõ những gì xảy ra', ['Để thí nghiệm nhanh hơn', 'Để không phải quan sát nữa', 'Để thay đổi kết quả cho đẹp'], 'Sơ đồ hoặc hình vẽ giúp ghi lại và chia sẻ quan sát rõ ràng.')
+  ];
+
+  /* ===== 3.2 Chất rắn và chất lỏng có tính chất như thế nào ===== */
+  const liquids = ['nước', 'dầu ăn', 'sữa', 'mật ong', 'nước ép cam'], solids = ['hòn đá', 'chiếc thìa sắt', 'thanh gỗ', 'viên bi thủy tinh', 'cục tẩy'];
+  const powders = ['cát', 'bột mì', 'muối', 'đường', 'bột ca cao'];
+  const up = s => s[0].toUpperCase() + s.slice(1);
+  const K2 = [
+    M('b1', '3.2.a', 50, 'Arun rót 250 ml nước vào ba vật chứa có hình dạng khác nhau. Nước sẽ…', 'đổi hình dạng theo mỗi vật chứa', ['giữ nguyên hình của chai cũ', 'biến thành chất rắn', 'bay lên khỏi vật chứa'], 'Chất lỏng mang hình dạng của vật chứa.'),
+    M('b2', '3.2.c', 100, 'Vì sao Arun rót lượng nước bằng nhau vào mỗi vật chứa?', 'Để thí nghiệm công bằng, chỉ đổi vật chứa', ['Để nước nặng hơn khi ở vật chứa lớn', 'Để nước chắc chắn tràn ra khỏi cốc', 'Để nước đổi sang màu khác khi rót'], 'Giữ lượng nước giống nhau thì mới so sánh công bằng được hình dạng.'),
+    M('b3', '3.2.a', 100, 'Arun cho một khối gỗ vào các vật chứa khác nhau. Gỗ có đổi hình dạng theo vật chứa không?', 'Không, vì hạt chất rắn ở vị trí cố định', ['Có, vì các hạt gỗ trượt qua nhau', 'Có, vì gỗ cũng là một chất lỏng', 'Không, vì gỗ hoàn toàn không có hạt'], 'Hạt chất rắn ở vị trí cố định nên chất rắn giữ hình dạng.'),
+    pool('b4', '3.2.a', 50, liquids.map(x => [x]), it => mcqQ({ prompt: `${up(it[0])} là chất rắn hay chất lỏng?`, correct: 'Chất lỏng', wrong: ['Chất rắn'], explain: `${up(it[0])} chảy được và mang hình dạng vật chứa nên là chất lỏng.` })),
+    pool('b5', '3.2.a', 50, solids.map(x => [x]), it => mcqQ({ prompt: `${up(it[0])} là chất rắn hay chất lỏng?`, correct: 'Chất rắn', wrong: ['Chất lỏng'], explain: `${up(it[0])} có hình dạng cố định nên là chất rắn.` })),
+    pool('b6', '3.2.b', 100, powders.map(x => [x]), it => mcqQ({ prompt: `${up(it[0])} rót được như nước. ${up(it[0])} là…`, correct: 'chất rắn, vì mỗi hạt vẫn rắn', wrong: ['chất lỏng, vì nó rót được', 'chất khí, vì nó rất nhẹ', 'vừa rắn vừa lỏng cùng lúc'], explain: `Mỗi hạt ${it[0]} vẫn là chất rắn; giữa các hạt có không khí nên trượt qua nhau và rót được.` })),
+    M('b7', '3.2.b', 100, 'Vì sao cát có thể rót ra giống như chất lỏng?', 'Giữa các hạt cát có không khí nên trượt được', ['Các hạt cát đã nóng chảy thành nước hết', 'Cát không có hạt nào nên chảy được', 'Các hạt cát dính chặt với nhau thành khối'], 'Cát gồm các hạt rắn nhỏ; không khí ở giữa giúp chúng trượt qua nhau.'),
+    T('b8', '3.2.b', 50, 'Cát rót được nên cát là chất lỏng.', false, 'Mỗi hạt cát vẫn là chất rắn.'),
+    T('b9', '3.2.b', 50, 'Mỗi hạt muối vẫn là một chất rắn dù muối có thể rót được.', true, 'Mỗi hạt muối là chất rắn nhỏ.'),
+    T('b10', '3.2.a', 50, 'Khi rót nước từ cốc này sang cốc khác, lượng nước (250 ml) thay đổi.', false, 'Hình dạng đổi nhưng lượng nước vẫn là 250 ml.'),
+    M('b11', '3.2.b', 50, 'Chất rắn nào dưới đây có thể rót được giống chất lỏng?', 'Bột mì', ['Hòn đá', 'Thìa sắt', 'Thanh gỗ'], 'Bột mì gồm hạt nhỏ nên rót được.'),
+    M('b12', '3.2.b', 50, 'Chất rắn nào dưới đây có thể rót được giống chất lỏng?', 'Đường', ['Cục tẩy', 'Viên bi to', 'Khối gỗ'], 'Đường gồm các hạt nhỏ nên rót được.'),
+    S('b13', '3.2.a', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Các hạt trong {{0}} ở gần nhau, nhưng có thể {{1}} qua nhau. Do đó chất lỏng dễ đổi {{2}}.', [['chất lỏng'], ['trượt'], ['hình dạng'], ['chất rắn', 'x']], 'Hạt chất lỏng trượt qua nhau nên dễ đổi hình dạng.'),
+    S('b14', '3.2.a', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Hạt trong chất rắn ở {{0}} với nhau, tại những {{1}} cố định. Vì thế chất rắn khó đổi {{2}}.', [['gần'], ['vị trí'], ['hình dạng'], ['xa', 'x']], 'Hạt chất rắn ở gần nhau tại vị trí cố định.'),
+    M('b15', '3.2.a', 100, 'Chất rắn có hình dạng cố định bởi vì…', 'các hạt của chúng không chuyển động nhiều', ['các hạt của chúng chạy rất nhanh mọi hướng', 'các hạt của chúng trượt qua nhau liên tục', 'các hạt của chúng không còn khoảng trống nào'], 'Hạt chất rắn chỉ dao động nhẹ nên hình dạng cố định.'),
+    M('b16', '3.2.a', 100, 'Chất lỏng đổi được hình dạng bởi vì…', 'các hạt của chúng chuyển động quanh nhau', ['các hạt của chúng bị giữ cố định hẳn', 'các hạt của chúng biến mất đi hết', 'các hạt của chúng xếp thành hàng ngay'], 'Hạt chất lỏng trượt, chuyển động xung quanh nhau.'),
+    M('b17', '3.2.a', 100, 'Em dùng mô hình hạt để so sánh. Câu nào đúng?', 'Hạt chất rắn dao động tại chỗ; hạt chất lỏng trượt', ['Hạt chất rắn trượt; hạt chất lỏng đứng yên', 'Cả hai đều có hạt đứng yên hoàn toàn', 'Cả hai đều có hạt cách xa nhau lắm'], 'Chất rắn: dao động tại chỗ. Chất lỏng: trượt qua nhau.'),
+    M('b18', '3.2.d', 50, 'Arun cần đo 250 ml nước. Dụng cụ nào phù hợp nhất?', 'Cốc đong có vạch chia', ['Cái thìa nhỏ xíu', 'Thước kẻ gỗ', 'Cái cân đồng hồ'], 'Cốc đong có vạch ml dùng để đo lượng chất lỏng.'),
+    M('b19', '3.2.c', 100, 'Câu hỏi nào có thể dùng để nghiên cứu sự thay đổi hình dạng của nước?', 'Nước có đổi hình theo vật chứa không?', ['Nước uống vào có ngon không?', 'Ai là bạn thích uống nước hơn?', 'Nước có màu gì đẹp nhất trên đời?'], 'Câu hỏi nghiên cứu có thể kiểm tra bằng thí nghiệm.'),
+    M('b20', '3.2.b', 100, 'Em đổ bột mì vào các cốc khác nhau. Bột mì trông giống chất lỏng. Mỗi hạt bột mì vẫn là…', 'chất rắn nhỏ', ['giọt chất lỏng', 'khí nhẹ', 'nước ẩm'], 'Mỗi hạt bột vẫn là chất rắn.')
+  ];
+
+  /* ===== 3.3 Sự nóng chảy và sự đông đặc ===== */
+  const melts = [['Kem tan thành nước trong ngày nóng', 'sự nóng chảy'], ['Bơ trong chảo nóng chảy lỏng ra', 'sự nóng chảy'], ['Sô-cô-la mềm chảy trong lòng bàn tay', 'sự nóng chảy'], ['Viên nước đá nhỏ dần trong cốc nước ấm', 'sự nóng chảy'], ['Nến cháy làm sáp chảy loang ra', 'sự nóng chảy'], ['Nước trong khay để trong tủ đông thành đá', 'sự đông đặc'], ['Sáp nến lỏng nguội đi và cứng lại', 'sự đông đặc'], ['Bơ để trong tủ lạnh cứng lại', 'sự đông đặc'], ['Nước ép trái cây thành que kem trong tủ đông', 'sự đông đặc'], ['Sô-cô-la lỏng cứng lại khi để nguội', 'sự đông đặc']];
+  function chartMelt() {
+    const temps = [20, 40, 60, 80], v = []; let t = rnd(24, 30); temps.forEach(() => { v.push(t); t = Math.max(2, t - rnd(4, 9)); });
+    return { temps, v, svg: barChart(temps.map(x => x + '°C'), v, 'Thời gian đá tan (phút)') };
+  }
+  const K3 = [
+    pool('c1', '3.3.a', 50, melts, it => mcqQ({ prompt: it[0] + '. Đó là…', correct: it[1], wrong: ['sự nóng chảy', 'sự đông đặc', 'phản ứng hoá học'].filter(x => x !== it[1]), explain: it[1] === 'sự nóng chảy' ? 'Chất rắn được làm nóng thành chất lỏng: nóng chảy.' : 'Chất lỏng bị làm lạnh thành chất rắn: đông đặc.' })),
+    M('c2', '3.3.a', 50, 'Chất rắn thành chất lỏng khi được làm nóng gọi là…', 'sự nóng chảy', ['sự đông đặc', 'sự cháy', 'sự trộn'], 'Rắn + nhiệt → lỏng: nóng chảy.'),
+    M('c3', '3.3.a', 50, 'Chất lỏng thành chất rắn khi được làm lạnh gọi là…', 'sự đông đặc', ['sự nóng chảy', 'sự bay đi', 'sự trộn'], 'Lỏng − nhiệt → rắn: đông đặc.'),
+    M('c4', '3.3.a', 100, 'Để viên nước đá nóng chảy, em cần…', 'làm nóng viên nước đá', ['làm lạnh viên nước đá', 'để viên nước đá trong tủ đông', 'đập viên nước đá thành mảnh'], 'Chất rắn nóng chảy khi được làm nóng.'),
+    M('c5', '3.3.a', 100, 'Để nước trong khay thành viên nước đá, em cần…', 'làm lạnh nước', ['làm nóng nước', 'khuấy nước thật mạnh', 'thêm nhiều nước hơn'], 'Chất lỏng đông đặc khi được làm lạnh.'),
+    M('c6', '3.3.b', 100, 'Khi làm nóng chất rắn, các hạt nhận thêm năng lượng nên…', 'chuyển động nhanh hơn và tách xa nhau', ['chuyển động chậm lại và xích lại gần', 'biến mất khỏi chất rắn', 'đứng yên và dính chặt hơn'], 'Hạt nhận năng lượng sẽ chuyển động nhanh và tách ra: chất rắn nóng chảy.'),
+    M('c7', '3.3.b', 100, 'Khi làm lạnh chất lỏng, các hạt…', 'chuyển động chậm lại và xích lại gần', ['chuyển động nhanh hơn và tách xa', 'biến mất khỏi chất lỏng', 'chạy ra khỏi vật chứa'], 'Hạt chậm lại và xích lại gần: chất lỏng đông đặc.'),
+    T('c8', '3.3.c', 50, 'Khi bơ tan chảy, bơ biến thành một chất khác.', false, 'Bơ chảy vẫn là bơ; chỉ đổi trạng thái.'),
+    T('c9', '3.3.c', 50, 'Nóng chảy và đông đặc là những quá trình vật lí.', true, 'Chất không biến thành chất khác, chỉ đổi trạng thái.'),
+    T('c10', '3.3.c', 50, 'Nước đông thành đá thì tạo ra một chất mới.', false, 'Đá vẫn là nước, chỉ ở trạng thái rắn.'),
+    T('c11', '3.3.a', 50, 'Đông đặc là quá trình ngược lại với nóng chảy.', true, 'Nóng chảy: rắn → lỏng. Đông đặc: lỏng → rắn.'),
+    T('c12', '3.3.a', 50, 'Muốn viên đá nóng chảy ta phải làm lạnh nó.', false, 'Phải làm nóng.'),
+    T('c13', '3.3.a', 50, 'Kim loại như vàng cũng có thể nóng chảy ở nhiệt độ rất cao.', true, 'Kim loại rắn nóng chảy khi đủ nóng.'),
+    S('c14', '3.3.a', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Nước (trạng thái {{0}}) làm lạnh → viên nước đá (trạng thái {{1}})', [['chất lỏng'], ['chất rắn'], ['chất khí', 'x']], 'Nước lỏng đông đặc thành đá rắn.'),
+    S('c15', '3.3.a', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Chất rắn + {{0}} → chất lỏng gọi là sự {{1}}', [['nhiệt'], ['nóng chảy'], ['đông đặc', 'x']], 'Rắn + nhiệt → lỏng: nóng chảy.'),
+    M('c16', '3.3.e', 100, 'Muốn biết viên đá tan nhanh hơn trong nước nóng hay nước lạnh, em cần thay đổi…', 'nhiệt độ của nước', ['kích thước viên đá', 'lượng nước trong cốc', 'loại cốc dùng'], 'Chỉ thay đổi một yếu tố: nhiệt độ nước.'),
+    M('c17', '3.3.e', 100, 'Trong thí nghiệm công bằng về viên đá tan, em phải giữ giống nhau…', 'kích thước viên đá và lượng nước', ['nhiệt độ nước ở mỗi cốc', 'màu sắc của chiếc cốc dùng', 'tên người làm thí nghiệm đó'], 'Mọi yếu tố khác nhiệt độ đều giữ giống nhau.'),
+    M('c18', '3.3.d', 100, 'Em dự đoán sô-cô-la, bơ và đá, chất nào nóng chảy nhanh nhất ở nhiệt độ phòng?', 'Đoán trước, rồi làm thí nghiệm để kiểm tra', ['Không cần dự đoán, cứ làm đại đi', 'Chỉ đúng nếu cô giáo đồng ý trước', 'Đoán xong thì không cần thử lại nữa'], 'Dự đoán là ý kiến ban đầu; thí nghiệm kiểm tra dự đoán.'),
+    () => { const c = chartMelt(), i = rnd(0, 3), q = typeQ({ pts: 50, prompt: `Ở ${c.temps[i]}°C, viên nước đá cần bao nhiêu phút để nóng chảy?`, html: c.svg, answer: c.v[i], unit: 'phút', explain: `Cột ${c.temps[i]}°C cao ${c.v[i]} phút.`, gen: '3.3.e' }); q.id = 'c19:' + c.temps[i] + ':' + c.v[i]; return q; },
+    () => { const c = chartMelt(), q = typeQ({ pts: 100, prompt: 'Viên nước đá nóng chảy nhanh nhất ở nhiệt độ nào (°C)?', html: c.svg, answer: c.temps[3], unit: '°C', explain: 'Cột thấp nhất là 80°C: tan nhanh nhất.', gen: '3.3.e' }); q.id = 'c20:' + c.v.join('-'); return q; },
+    () => { const c = chartMelt(), a = rnd(0, 1), b = rnd(2, 3), q = typeQ({ pts: 100, prompt: `Viên đá ở ${c.temps[a]}°C nóng chảy lâu hơn viên đá ở ${c.temps[b]}°C bao nhiêu phút?`, html: c.svg, answer: c.v[a] - c.v[b], unit: 'phút', explain: `${c.v[a]} − ${c.v[b]} = ${c.v[a] - c.v[b]} phút.`, gen: '3.3.e' }); q.id = 'c21:' + c.v.join('-') + a + b; return q; },
+    M('c22', '3.3.e', 100, 'Từ biểu đồ viên đá tan ở các nhiệt độ, kết luận đúng là…', 'nước càng nóng, viên đá tan càng nhanh', ['nước càng nóng, viên đá tan càng chậm', 'nhiệt độ nước không ảnh hưởng gì', 'viên đá chỉ tan trong nước lạnh'], 'Nhiệt độ cao hơn thì thời gian tan ngắn hơn.')
+  ];
+
+  GEN.BANKS.k1 = K1; GEN.BANKS.k2 = K2; GEN.BANKS.k3 = K3;
+})();
+
+/* Trạm 3.4 – 3.6 và Sách */
+(function () {
+  const { rnd, pick, shuffle, mcqQ, tfQ, typeQ, slotsQ, picQ, particles, barChart, tally } = GEN.H;
+  const { M, T, S, P, pool } = GEN.mk;
+  const up = s => s[0].toUpperCase() + s.slice(1);
+
+  /* ===== 3.4 Phản ứng hoá học ===== */
+  const yes = ['Gỗ cháy tạo ra tro xám và khí', 'Giấm trộn bột nở nổi bong bóng khí', 'Đinh sắt để ngoài mưa bị gỉ sét', 'Xi măng, cát, nước đóng thành bê tông'];
+  const no = ['Bơ tan chảy trong chảo nóng', 'Nước trong khay đông thành đá', 'Kem tan trong ngày nóng', 'Xé tờ giấy thành nhiều mảnh', 'Sô-cô-la chảy trong lòng tay', 'Nến lỏng nguội và cứng lại'];
+  const K4 = [
+    M('d1', '3.4.a', 50, 'Phản ứng hoá học luôn tạo ra…', 'những chất mới', ['những hạt biến mất', 'chỉ nước đá', 'chỉ chất lỏng'], 'Phản ứng hoá học tạo ra chất mới.'),
+    () => { const q = mcqQ({ pts: 50, prompt: 'Trường hợp nào là phản ứng hoá học?', correct: pick(yes), wrong: shuffle(no).slice(0, 3), explain: 'Phản ứng hoá học tạo ra chất mới.', gen: '3.4.a' }); q.id = 'd2:' + q.options.find(o => o.ok).t; return q; },
+    () => { const q = mcqQ({ pts: 100, prompt: 'Trường hợp nào KHÔNG phải phản ứng hoá học?', correct: pick(no), wrong: shuffle(yes).slice(0, 3), explain: 'Chỉ đổi trạng thái hoặc hình dạng, chưa tạo chất mới.', gen: '3.4.a' }); q.id = 'd3:' + q.options.find(o => o.ok).t; return q; },
+    M('d4', '3.4.a', 100, 'Gỗ cháy trong không khí tạo ra…', 'tro xám và hai loại khí', ['chỉ nước lỏng', 'một khối gỗ mới', 'chỉ một loại khí'], 'Gỗ + không khí → tro xám + hai loại khí.'),
+    M('d5', '3.4.a', 100, 'Bê tông được tạo ra từ…', 'xi măng, cát, đá vôi và nước', ['chỉ cát và nước lạnh', 'chỉ gỗ và đá vôi', 'xi măng và dầu ăn'], 'Xi măng + cát + đá vôi + nước → bê tông.'),
+    M('d6', '3.4.a', 100, 'Vì sao bê tông không thể quay lại thành xi măng, cát, đá vôi và nước?', 'Vì chất mới đã tạo thành', ['Vì bê tông bị nóng chảy', 'Vì bê tông bị đông đặc', 'Vì bê tông bị làm lạnh'], 'Phản ứng hoá học tạo chất mới và rất khó đảo ngược.'),
+    T('d7', '3.4.a', 50, 'Gỗ cháy tạo ra các chất mới là tro và khí.', true, 'Đó là phản ứng hoá học.'),
+    T('d8', '3.4.a', 50, 'Giấm trộn với bột nở sủi bọt cho thấy có thể có chất mới (khí) tạo thành.', true, 'Bong bóng khí là dấu hiệu có chất mới.'),
+    T('d9', '3.4.c', 50, 'Chỉ cần đun nóng một chất là đã xảy ra phản ứng hoá học.', false, 'Bơ chảy khi nóng nhưng vẫn là bơ, đó không phải phản ứng hoá học.'),
+    T('d10', '3.4.a', 50, 'Sau khi bê tông đã đóng cứng, ta có thể tách lại thành xi măng và cát như ban đầu.', false, 'Chất mới đã tạo thành, không lấy lại được.'),
+    M('d11', '3.4.c', 100, 'Dấu hiệu nào cho thấy có chất mới tạo thành?', 'Có bong bóng khí khi trộn hai chất', ['Chất rắn nhỏ dần khi nóng lên', 'Nước thành đá trong tủ đông', 'Cái cốc được đặt sang chỗ khác'], 'Khí mới xuất hiện là dấu hiệu của phản ứng hoá học.'),
+    M('d12', '3.4.c', 100, 'Em trộn giấm với bột nở, bóng bay trên miệng chai phồng lên. Điều đó cho thấy…', 'đã có khí mới được tạo thành', ['nước trong chai đã đông đặc', 'bột nở đã nóng chảy', 'giấm biến thành chất rắn'], 'Khí mới làm bóng phồng.'),
+    S('d13', '3.4.a', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Gỗ + {{0}} → tro xám + hai loại {{1}}', [['không khí'], ['khí'], ['nước đá', 'x']], 'Gỗ cháy trong không khí tạo tro và khí.'),
+    S('d14', '3.4.a', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Phản ứng hoá học tạo ra chất {{0}} và thường {{1}} đảo ngược.', [['mới'], ['khó'], ['cũ', 'x']], 'Chất mới được tạo ra và khó quay lại.'),
+    M('d15', '3.4.f', 100, 'Vì sao em quan sát đinh sắt sau 1 ngày, 2 ngày, 3 ngày?', 'Để thấy sự thay đổi theo thời gian', ['Để đinh sắt gỉ nhanh hơn', 'Để không cần ghi chép nữa', 'Để thí nghiệm kết thúc sớm'], 'Quan sát theo thời gian cho thấy diễn biến của thay đổi.'),
+    M('d16', '3.4.c', 100, 'Em muốn tìm hiểu thêm về phản ứng hoá học. Cách nào hợp lí?', 'Đọc sách, hỏi người lớn, tìm nguồn tin cậy', ['Đoán đại rồi ghi thẳng vào vở', 'Chỉ hỏi một bạn mà không đọc sách', 'Chép lại từ nguồn không rõ tác giả'], 'Thông tin cần chính xác và từ nguồn tin cậy.'),
+    M('d17', '3.4.d', 50, 'Khi vẽ kết quả quan sát đinh sắt bị gỉ, em nên vẽ…', 'màu nâu đỏ ở chỗ bị gỉ', ['đinh sắt màu xanh lá', 'chiếc cốc không có nước', 'đinh luôn sáng bóng'], 'Gỉ sét có màu nâu đỏ.'),
+    M('d18', '3.4.a', 50, 'Phản ứng hoá học nào xảy ra khi để đinh sắt ngoài trời mưa lâu ngày?', 'Sắt bị gỉ sét', ['Sắt nóng chảy', 'Sắt đông đặc', 'Sắt hoá thành nước'], 'Sắt phản ứng với nước và không khí tạo gỉ sét.'),
+    T('d19', '3.4.a', 50, 'Một phản ứng hoá học chỉ có thể xảy ra với một chất duy nhất.', false, 'Phản ứng hoá học cần các chất tác dụng với nhau (ví dụ sắt, nước và không khí).'),
+    T('d20', '3.4.c', 50, 'Quan sát màu, mùi, bọt khí giúp em biết có phản ứng hoá học hay không.', true, 'Đó là các dấu hiệu quan sát được.')
+  ];
+
+  /* ===== 3.4 Gỉ sét ===== */
+  const rustY = ['Đinh sắt ngâm một phần trong nước, để hở', 'Đinh sắt để ngoài mưa nhiều ngày', 'Hàng rào sắt không sơn để ngoài mưa nắng', 'Xích xe đạp để ngoài trời ẩm không bôi dầu'];
+  const rustN = ['Đinh sắt ngâm kín trong dầu ăn', 'Đinh sắt phủ kín một lớp sơn dày', 'Đinh sắt bôi mỡ dày, đặt nơi khô', 'Đinh sắt để trong hộp khô đậy kín'];
+  const rustObj = ['đinh sắt', 'hàng rào sắt', 'xe đạp bằng thép', 'chìa khoá thép'], nonRust = ['thìa nhựa', 'cốc thủy tinh', 'viên gạch', 'chai nhựa', 'bát sứ'];
+  const K5 = [
+    M('e1', '3.4.b', 100, 'Gỉ sét xuất hiện khi sắt phản ứng với…', 'nước và không khí', ['chỉ có dầu ăn', 'chỉ có ánh sáng', 'chỉ có bụi bẩn'], 'Sắt + nước + không khí (oxi) → gỉ sét.'),
+    S('e2', '3.4.b', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Sắt + {{0}} + {{1}} → {{2}}', [['nước'], ['không khí'], ['gỉ sét'], ['dầu', 'x']], 'Sắt phản ứng với nước và không khí tạo gỉ sét.'),
+    () => { const q = mcqQ({ pts: 50, prompt: 'Đinh sắt nào sẽ bị gỉ sau vài ngày?', correct: pick(rustY), wrong: shuffle(rustN).slice(0, 3), explain: 'Gỉ sét cần cả nước và không khí.', gen: '3.4.b' }); q.id = 'e3:' + q.options.find(o => o.ok).t; return q; },
+    () => { const q = mcqQ({ pts: 100, prompt: 'Đinh sắt nào KHÔNG bị gỉ sau vài ngày?', correct: pick(rustN), wrong: shuffle(rustY).slice(0, 3), explain: 'Dầu, sơn, mỡ ngăn nước và không khí chạm vào sắt.', gen: '3.4.h' }); q.id = 'e4:' + q.options.find(o => o.ok).t; return q; },
+    pool('e5', '3.4.b', 50, rustObj.map(x => [x]), it => mcqQ({ prompt: `${up(it[0])} để ngoài mưa lâu ngày có thể…`, correct: 'bị gỉ sét', wrong: ['hoá thành nước', 'nóng chảy', 'đông đặc lại'], explain: 'Sắt và thép có thể bị gỉ.' })),
+    () => { const q = mcqQ({ pts: 50, prompt: 'Vật nào có thể bị gỉ sét?', correct: pick(rustObj), wrong: shuffle(nonRust).slice(0, 3), explain: 'Gỉ sét chỉ xuất hiện trên sắt, thép.', gen: '3.4.b' }); q.id = 'e6:' + q.options.find(o => o.ok).t; return q; },
+    T('e7', '3.4.a', 50, 'Gỉ sét là bụi bẩn bám bên ngoài sắt.', false, 'Gỉ sét là chất mới tạo ra khi sắt phản ứng.'),
+    T('e8', '3.4.h', 50, 'Lớp sơn phủ giúp ngăn nước và không khí chạm vào sắt.', true, 'Sơn tạo lớp bảo vệ.'),
+    T('e9', '3.4.a', 50, 'Gỉ sét thường có màu nâu đỏ.', true, 'Đúng, gỉ sét màu nâu đỏ.'),
+    T('e10', '3.4.h', 50, 'Để đồ sắt luôn ướt giúp chúng không bị gỉ.', false, 'Ẩm ướt làm sắt dễ gỉ hơn.'),
+    M('e11', '3.4.h', 50, 'Cách nào giúp xe đạp sắt không bị gỉ?', 'Sơn hoặc bôi dầu mỡ và giữ khô', ['Ngâm xe trong nước mỗi tuần', 'Để xe ngoài mưa cho sạch', 'Rửa xe rồi để ướt qua đêm'], 'Ngăn nước và không khí chạm vào sắt.'),
+    M('e12', '3.4.h', 100, 'Vì sao gỉ sét là vấn đề?', 'Vì làm đồ sắt yếu đi và dễ hỏng', ['Vì gỉ sét làm sắt sáng bóng hơn', 'Vì gỉ sét làm sắt cứng hơn', 'Vì gỉ sét làm sắt nhẹ đi'], 'Gỉ sét làm sắt giòn, yếu, nhanh hỏng.'),
+    M('e13', '3.4.e', 100, 'Ống A (nước, không khí) gỉ nhiều; ống có dầu phủ kín không gỉ. Kết luận phù hợp là…', 'sắt cần nước và không khí để gỉ', ['sắt không bao giờ bị gỉ', 'dầu làm sắt gỉ nhanh hơn', 'chỉ ánh sáng làm sắt gỉ'], 'Có dầu ngăn nước và không khí nên không gỉ.'),
+    M('e14', '3.4.e', 100, 'Đinh trong ống chỉ có không khí khô không bị gỉ. Điều đó cho thấy gỉ sét còn cần…', 'nước', ['dầu', 'gió', 'ánh sáng'], 'Thiếu nước thì sắt không gỉ.'),
+    M('e15', '3.4.f', 100, 'Em đặt ba đinh trong ba ống nghiệm và quan sát sau 2 ngày. Em nên ghi lại…', 'màu sắc và mức độ gỉ của từng đinh', ['tên bạn ngồi cạnh em hôm đó', 'số cửa sổ trong phòng học', 'giờ ra chơi vào buổi sáng'], 'Ghi lại thông tin quan sát được.'),
+    M('e16', '3.4.h', 100, 'Địa phương có nhiều mưa ẩm. Việc nào nên làm để giảm gỉ sét cho hàng rào sắt?', 'Sơn lại hàng rào định kì', ['Tưới nước cho hàng rào', 'Để hàng rào nằm dưới đất ẩm', 'Cạo hết lớp sơn cũ ra'], 'Sơn phủ giúp ngăn nước và không khí.'),
+    M('e17', '3.4.b', 100, 'Em dự đoán đinh nào gỉ nhanh nhất?', 'Đinh để ngoài mưa, không phủ gì', ['Đinh được phủ kín dầu ăn', 'Đinh được phủ kín bằng sơn', 'Đinh được bôi kín mỡ bò'], 'Đinh không được bảo vệ, gặp nước và không khí.'),
+    M('e18', '3.4.e', 50, 'Đinh trong ống A bị gỉ nhiều, ống B ít gỉ. Ống nào tiếp xúc với nhiều nước và không khí hơn?', 'Ống A', ['Ống B', 'Hai ống như nhau', 'Không ống nào'], 'Gỉ nhiều hơn khi tiếp xúc nhiều hơn.'),
+    T('e19', '3.4.b', 50, 'Thìa nhựa để ngoài mưa cũng bị gỉ sét.', false, 'Chỉ sắt, thép mới gỉ sét.'),
+    T('e20', '3.4.h', 50, 'Bôi dầu mỡ lên đồ sắt giúp hạn chế gỉ sét.', true, 'Dầu mỡ ngăn nước và không khí.')
+  ];
+
+  /* ===== 3.6 Thực phẩm đông lạnh ===== */
+  const foods = ['Thịt', 'Cá', 'Rau', 'Kem', 'Bánh', 'Tôm', 'Xúc xích'];
+  function survey() { const n = rnd(4, 5), names = shuffle(foods).slice(0, n), v = names.map(() => rnd(3, 16)); return { names, v, svg: barChart(names, v, 'Em chọn thực phẩm đông lạnh nào?') }; }
+  const K6 = [
+    M('f1', '3.6.a', 50, 'Vì sao người ta đông lạnh thực phẩm?', 'Để giữ thực phẩm tươi lâu hơn', ['Để thực phẩm chín nhanh hơn', 'Để thực phẩm đổi thành nước', 'Để thực phẩm ngon hơn ngay'], 'Làm lạnh giúp thực phẩm lâu hỏng.'),
+    M('f2', '3.6.a', 100, 'Em khảo sát cả lớp. Vì sao hỏi chỉ một người là chưa đủ?', 'Vì một người không đại diện cho cả nhóm', ['Vì một người không biết trả lời', 'Vì hỏi nhiều người thì mệt hơn', 'Vì một người luôn trả lời sai'], 'Cần nhiều người để kết quả đáng tin.'),
+    M('f3', '3.6.a', 100, 'Câu hỏi khảo sát nào tốt nhất?', 'Gia đình em có dùng thực phẩm đông lạnh không?', ['Em có ghét thực phẩm đông lạnh không?', 'Thực phẩm đông lạnh có tệ không?', 'Ai cũng thích thực phẩm đông lạnh, đúng không?'], 'Câu hỏi nên rõ ràng, trung lập, dạng có/không.'),
+    M('f4', '3.6.a', 100, 'Câu hỏi khảo sát nào dễ trả lời bằng có hoặc không?', 'Nhà bạn có dùng kem đông lạnh không?', ['Hãy kể mọi món bạn từng ăn', 'Tại sao bạn lại thích ăn kem?', 'Bạn nghĩ gì về cái tủ lạnh?'], 'Câu hỏi có/không giúp đếm kết quả dễ.'),
+    M('f5', '3.6.a', 50, 'Em muốn biết lớp thích loại thực phẩm đông lạnh nào. Em nên…', 'hỏi nhiều bạn rồi ghi kết quả', ['đoán theo ý mình', 'chỉ hỏi bạn thân nhất', 'hỏi cô giáo rồi chép lại'], 'Khảo sát cần thu thập từ nhiều người.'),
+    M('f6', '3.6.a', 50, 'Dụng cụ nào dùng để ghi lại số lượt trả lời khi khảo sát?', 'Bảng kiểm đếm', ['Cốc đong', 'Nhiệt kế', 'Cái kéo'], 'Bảng kiểm đếm giúp ghi và đếm.'),
+    () => { const n = rnd(6, 19), q = typeQ({ pts: 50, prompt: 'Bảng kiểm đếm ghi số bạn chọn món kem. Có bao nhiêu bạn chọn kem?', html: tally(n), answer: n, unit: 'bạn', explain: `Mỗi nhóm 5 vạch gạch chéo; đếm được ${n}.`, gen: '3.6.b' }); q.id = 'f7:' + n; return q; },
+    () => { const s = survey(), i = rnd(0, s.names.length - 1), q = typeQ({ pts: 50, prompt: `Có bao nhiêu bạn chọn ${s.names[i].toLowerCase()}?`, html: s.svg, answer: s.v[i], unit: 'bạn', explain: `Cột ${s.names[i]} cao ${s.v[i]}.`, gen: '3.6.b' }); q.id = 'f8:' + s.names[i] + s.v[i] + s.v.length; return q; },
+    () => { const s = survey(), mx = Math.max(...s.v); if (s.v.filter(x => x === mx).length > 1) s.v[s.v.indexOf(mx)]++; const mx2 = Math.max(...s.v), svg = barChart(s.names, s.v, 'Em chọn thực phẩm đông lạnh nào?'), q = mcqQ({ pts: 50, prompt: 'Thực phẩm nào được nhiều bạn chọn nhất?', html: svg, correct: s.names[s.v.indexOf(mx2)], wrong: s.names.filter((_, i) => i !== s.v.indexOf(mx2)), explain: 'Cột cao nhất là lựa chọn nhiều nhất.', gen: '3.6.b' }); q.id = 'f9:' + s.names.join('') + s.v.join(','); return q; },
+    () => { const s = survey(), tot = s.v.reduce((a, b) => a + b, 0), q = typeQ({ pts: 100, prompt: 'Cả lớp có bao nhiêu bạn tham gia khảo sát? (cộng tất cả các cột)', html: s.svg, answer: tot, unit: 'bạn', explain: s.v.join(' + ') + ' = ' + tot, gen: '3.6.b' }); q.id = 'f10:' + s.names.join('') + s.v.join(','); return q; },
+    () => { const s = survey(), i = 0, j = 1, q = typeQ({ pts: 100, prompt: `Số bạn chọn ${s.names[i].toLowerCase()} và số bạn chọn ${s.names[j].toLowerCase()} chênh nhau bao nhiêu bạn?`, html: s.svg, answer: Math.abs(s.v[i] - s.v[j]), unit: 'bạn', explain: `${Math.max(s.v[i], s.v[j])} − ${Math.min(s.v[i], s.v[j])} = ${Math.abs(s.v[i] - s.v[j])}.`, gen: '3.6.b' }); q.id = 'f11:' + s.names.join('') + s.v.join(','); return q; },
+    M('f12', '3.6.b', 50, 'Một biểu đồ cột tốt cần có…', 'tên biểu đồ và tên các cột', ['màu giống hệt nhau mọi chỗ', 'các cột cao thấp tuỳ ý', 'nhiều hình vẽ che số liệu'], 'Biểu đồ cần có tên và nhãn rõ ràng.'),
+    T('f13', '3.6.b', 50, 'Trong biểu đồ cột, cột càng cao nghĩa là càng có nhiều bạn chọn.', true, 'Chiều cao cột thể hiện số lượng.'),
+    T('f14', '3.6.b', 50, 'Số vạch trong bảng kiểm đếm không cần khớp với số người trả lời.', false, 'Mỗi người trả lời một vạch.'),
+    T('f15', '3.6.a', 50, 'Khi đông lạnh, nước trong thực phẩm đông đặc thành đá.', true, 'Nước lỏng đông đặc thành đá rắn.'),
+    M('f16', '3.6.b', 100, 'Thí nghiệm thời gian đông của nước, nước ép, nước muối. Em cần thay đổi…', 'loại chất lỏng', ['kích thước cốc', 'lượng chất lỏng', 'ngăn tủ đông'], 'Chỉ thay đổi một yếu tố.'),
+    M('f17', '3.6.b', 100, 'Thí nghiệm thời gian đông của nước, nước ép, nước muối. Em cần giữ giống nhau…', 'lượng chất lỏng, cốc, nhiệt độ tủ', ['loại chất lỏng ở mỗi cốc', 'màu sắc của chiếc cốc dùng', 'tên người rót chất lỏng vào'], 'Giữ các yếu tố khác giống nhau.'),
+    M('f18', '3.6.b', 100, 'Trong thí nghiệm thời gian đông của chất lỏng, em cần đo…', 'thời gian chất lỏng đông đặc', ['số cốc trong tủ đông', 'tên chất lỏng em thích', 'số người trong lớp'], 'Đo thời gian để so sánh.'),
+    M('f19', '3.6.a', 50, 'Thực phẩm nào thường được đông lạnh?', 'Cá', ['Bánh mì vừa nướng', 'Cơm vừa nấu', 'Canh nóng mới nấu'], 'Cá, thịt, tôm thường được đông lạnh.'),
+    M('f20', '3.6.b', 100, 'Em trình bày kết quả khảo sát tốt nhất bằng…', 'bảng kiểm đếm và biểu đồ cột có tên', ['một câu nói ngắn không số liệu', 'bức vẽ không có chú thích', 'tên các bạn đã trả lời'], 'Bảng và biểu đồ giúp báo cáo rõ ràng.')
+  ];
+
+  GEN.BANKS.k4 = K4; GEN.BANKS.k5 = K5; GEN.BANKS.k6 = K6;
+})();
+
+/* Trạm Sách: SHS & SBT Chương 3 + danh sách trạm + mục tiêu */
+(function () {
+  const { rnd, pick, shuffle, mcqQ, tfQ, typeQ, slotsQ, picQ, particles, barChart } = GEN.H;
+  const { M, T, S, P } = GEN.mk;
+  const B = (f, src) => () => { const q = f(); q.src = src; q.id = 'S:' + q.id; return q; };
+  const SHS = 'SHS', SBT = 'SBT';
+  const stmt = (id, src, text, ans) => B(M(id, '3.1.b', 50, 'Câu mô tả sau nói về chất rắn hay chất lỏng? ' + text, ans, ['Chất rắn', 'Chất lỏng'].filter(x => x !== ans), ans + '.'), src);
+  const chartBook = () => {
+    const temps = [10, 20, 30, 40, 50, 60, 70, 80], v = []; let t = rnd(26, 30); temps.forEach(() => { v.push(t); t = Math.max(2, t - rnd(2, 5)); });
+    const sel = [20, 40, 60, 80], vv = sel.map(x => v[temps.indexOf(x)]);
+    return { sel, vv, svg: barChart(sel.map(x => x + '°C'), vv, 'Thời gian đá tan (phút)') };
+  };
+  const K8 = [
+    stmt('1a', 'SBT tr.32 · Bài 1a', 'Chất này không có hình dạng cố định và có thể chảy được.', 'Chất lỏng'),
+    stmt('1b', 'SBT tr.32 · Bài 1b', 'Chất này có hình dạng cố định và không thể bị ép lại.', 'Chất rắn'),
+    stmt('1c', 'SBT tr.32 · Bài 1c', 'Các hạt của chất này chuyển động rất ít.', 'Chất rắn'),
+    stmt('1d', 'SBT tr.32 · Bài 1d', 'Các hạt của chất này chuyển động xung quanh nhau.', 'Chất lỏng'),
+    stmt('1f', 'SBT tr.32 · Bài 1f', 'Các hạt của chất này rất gần nhau.', 'Chất rắn'),
+    B(P('2a', '3.1.c', 100, 'SBT bài 2 (vẽ 10 hạt): hình nào đúng cho chất rắn?', ['solid', 'liquid', 'gas'], 'Chất rắn: hạt khít, xếp theo hàng.'), 'SBT tr.32 · Bài 2a'),
+    B(P('2b', '3.1.c', 100, 'SBT bài 2 (vẽ 10 hạt): hình nào đúng cho chất lỏng?', ['liquid', 'solid', 'gas'], 'Chất lỏng: hạt gần nhau, không xếp hàng.'), 'SBT tr.32 · Bài 2b'),
+    B(S('3', '3.1.c', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Tất cả các chất đều được tạo thành từ {{0}}. Các chất rắn có hình dạng cố định do hạt sắp xếp {{1}} với nhau và {{2}} tại vị trí cố định.', [['các hạt'], ['khít'], ['dao động'], ['lỏng lẻo', 'x']], 'Hạt xếp khít và dao động tại chỗ.'), 'SBT tr.33 · Bài 3'),
+    B(M('5a', '3.2.a', 100, 'Các chất rắn có hình dạng cố định bởi vì…', 'các hạt của chúng không chuyển động nhiều', ['các hạt của chúng chuyển động rất nhanh theo mọi hướng', 'các hạt của chúng chuyển động xung quanh nhau', 'các hạt của chúng không có khoảng trống'], 'Hạt chất rắn chỉ dao động nhẹ.'), 'SBT tr.34 · Bài 5a'),
+    B(M('5b', '3.2.a', 100, 'Các chất lỏng có thể thay đổi hình dạng theo nhiều cách bởi vì…', 'các hạt của chúng có thể chuyển động xung quanh nhau', ['các hạt của chúng không chuyển động nhiều', 'các hạt của chúng ở cố định vị trí', 'các hạt của chúng dính liền nhau'], 'Hạt chất lỏng trượt qua nhau.'), 'SBT tr.34 · Bài 5b'),
+    B(M('6b', '3.2.c', 50, 'Arun rót 250 ml nước vào mỗi vật chứa. Vì sao bạn rót lượng nước bằng nhau?', 'Để thí nghiệm công bằng', ['Để nước đổi màu', 'Để nước tràn ra', 'Để vật chứa nặng hơn'], 'Giữ lượng nước bằng nhau để so sánh công bằng.'), 'SBT tr.35 · Bài 1b'),
+    B(S('7', '3.2.a', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Các hạt trong {{0}} ở gần nhau, nhưng có thể {{1}} qua nhau. Do đó, các chất lỏng có thể thay đổi {{2}} một cách dễ dàng.', [['chất lỏng'], ['trượt'], ['hình dạng'], ['vị trí', 'x']], 'Chất lỏng: hạt trượt, dễ đổi hình dạng.'), 'SBT tr.35 · Bài 2'),
+    B(M('8a', '3.2.a', 50, 'Arun có thể làm minh hoạ tương tự (đổi hình dạng) với gỗ không?', 'Không', ['Có', 'Có, nếu gỗ ướt', 'Có, nếu gỗ nóng'], 'Gỗ là chất rắn nên giữ hình dạng.'), 'SBT tr.36 · Bài 3a'),
+    B(S('8b', '3.2.a', 100, 'Kéo từ thích hợp vào chỗ trống.', 'Các hạt trong chất rắn sắp xếp {{0}} với nhau ở những {{1}} cố định. Chúng không thể thay đổi {{2}} một cách dễ dàng.', [['gần'], ['vị trí'], ['hình dạng'], ['xa', 'x']], 'Hạt chất rắn gần nhau, vị trí cố định.'), 'SBT tr.36 · Bài 3b'),
+    B(M('9a', '3.2.b', 100, 'Cát là một chất rắn. Cát có biểu hiện tương tự chất lỏng ở chỗ…', 'cát có thể rót ra được', ['cát luôn ướt như nước', 'cát đổi thành nước khi rót', 'cát không có hạt nào'], 'Cát rót được như chất lỏng.'), 'SBT tr.36 · Bài 5a'),
+    B(M('9b', '3.2.b', 100, 'Vì sao cát có thể có biểu hiện tương tự chất lỏng?', 'Hạt cát nhỏ, có không khí ở giữa nên trượt', ['Các hạt cát đã nóng chảy hết rồi', 'Các hạt cát không còn là chất rắn', 'Các hạt cát dính chặt với nhau'], 'Hạt rắn nhỏ, trượt qua nhau.'), 'SBT tr.36 · Bài 5b'),
+    B(M('9c', '3.2.b', 100, 'Hai ví dụ nào cũng là chất rắn có biểu hiện tương tự chất lỏng?', 'Muối và bột mì', ['Gỗ và thìa sắt', 'Đá và viên bi', 'Cục tẩy và thước'], 'Muối, bột mì gồm hạt nhỏ rót được.'), 'SBT tr.36 · Bài 5c'),
+    B(M('10a', '3.3.a', 50, 'Sofia cho nước vào khay, đặt vào tủ đông. Trước khi đặt, nước ở trạng thái…', 'chất lỏng', ['chất rắn', 'chất khí', 'vừa lỏng vừa rắn'], 'Nước ban đầu là chất lỏng.'), 'SBT tr.39 · Bài 1a'),
+    B(M('10b', '3.3.a', 50, 'Khi Sofia lấy khay ra khỏi tủ đông (đủ lạnh), nước ở trạng thái…', 'chất rắn', ['chất lỏng', 'chất khí', 'không rõ'], 'Nước đã đông đặc thành nước đá rắn.'), 'SBT tr.39 · Bài 1b'),
+    B(M('10c', '3.3.a', 50, 'Em phải làm gì với nước để nước thành đá?', 'Làm lạnh nước', ['Làm nóng nước', 'Khuấy nước', 'Thêm đường'], 'Làm lạnh thì nước đông đặc.'), 'SBT tr.39 · Bài 1c'),
+    B(M('11a', '3.3.a', 50, 'Vào ngày oi bức, kem chuyển thành dạng lỏng, đây là sự…', 'nóng chảy', ['đông lạnh', 'đông đặc', 'làm mát'], 'Rắn thành lỏng khi nóng: nóng chảy.'), 'SBT tr.41 · Bài 3a'),
+    B(M('11b', '3.3.a', 50, 'Chúng ta có thể minh hoạ quá trình nóng chảy như sau:', 'chất rắn + nhiệt độ → chất lỏng', ['chất lỏng + nhiệt độ → chất rắn', 'chất khí − nhiệt độ → chất lỏng', 'chất rắn − nhiệt độ → chất lỏng'], 'Rắn + nhiệt → lỏng.'), 'SBT tr.41 · Bài 3b'),
+    B(M('11c', '3.3.a', 50, 'Chúng ta có thể minh hoạ quá trình đông lạnh như sau:', 'chất lỏng − nhiệt độ → chất rắn', ['chất khí + nhiệt độ → chất lỏng', 'chất rắn + nhiệt độ → chất lỏng', 'chất khí − nhiệt độ → chất rắn'], 'Lỏng − nhiệt → rắn.'), 'SBT tr.41 · Bài 3c'),
+    B(M('11d', '3.3.b', 100, 'Các chất rắn nóng chảy bởi vì …', 'các hạt của chúng nhận thêm năng lượng và tách ra khỏi chất rắn', ['các hạt của chúng chuyển động không đủ nhanh để tồn tại trong chất rắn', 'các hạt chất lỏng mới được hình thành khi ta làm nóng chất rắn', 'chất rắn không thể giữ được hình dạng khi được làm nóng'], 'Hạt nhận năng lượng, chuyển động nhanh và tách ra.'), 'SBT tr.41 · Bài 3d'),
+    B(M('11e', '3.3.a', 50, 'Ngược lại của sự nóng chảy viên nước đá là …', 'sự đông đặc', ['sự chảy', 'sự tan', 'sự làm mát'], 'Nóng chảy ngược lại là đông đặc.'), 'SBT tr.41 · Bài 3e'),
+    () => { const c = chartBook(), i = rnd(0, 3), q = typeQ({ pts: 50, prompt: `Ở ${c.sel[i]}°C, viên nước đá cần bao lâu để nóng chảy?`, html: c.svg, answer: c.vv[i], unit: 'phút', explain: `Cột ${c.sel[i]}°C là ${c.vv[i]} phút.`, gen: '3.3.e' }); q.id = 'S:12c:' + c.vv.join('-') + i; q.src = 'SBT tr.42 · Bài 4c'; return q; },
+    () => { const c = chartBook(), q = typeQ({ pts: 50, prompt: 'Viên nước đá nóng chảy nhanh nhất ở nhiệt độ nào (°C)?', html: c.svg, answer: 80, unit: '°C', explain: 'Cột thấp nhất ở 80°C.', gen: '3.3.e' }); q.id = 'S:12a:' + c.vv.join('-'); q.src = 'SBT tr.42 · Bài 4a'; return q; },
+    B(M('12d', '3.3.e', 100, 'Arun cần làm gì để thí nghiệm viên đá tan có tính khách quan?', 'Dùng đá và lượng nước giống nhau', ['Dùng đá khác kích thước ở mỗi cốc', 'Đổi lượng nước ở mỗi cốc khác nhau', 'Đo mỗi cốc vào một ngày khác nhau'], 'Giữ các yếu tố khác giống nhau.'), 'SBT tr.42 · Bài 4d'),
+    B(M('12e', '3.3.e', 100, 'Kết luận cho thí nghiệm khảo sát viên đá tan là…', 'nước càng nóng, viên đá nóng chảy càng nhanh', ['nước càng nóng, viên đá nóng chảy càng chậm', 'nhiệt độ không ảnh hưởng', 'viên đá chỉ tan trong nước lạnh'], 'Nhiệt độ cao, tan nhanh.'), 'SBT tr.42 · Bài 4e'),
+    B(T('13a', '3.4.a', 50, 'Phản ứng hoá học tạo ra những chất mới.', true, 'Đúng.'), 'SBT tr.45 · Bài 2a'),
+    B(T('13b', '3.4.a', 50, 'Khi bơ động vật tan chảy, đó là một phản ứng hoá học.', false, 'Bơ vẫn là bơ, chỉ đổi trạng thái.'), 'SBT tr.45 · Bài 2b'),
+    B(T('13c', '3.4.a', 50, 'Chúng ta không thể đảo ngược một phản ứng hoá học.', true, 'Chất mới thường khó quay lại.'), 'SBT tr.45 · Bài 2c'),
+    B(T('13d', '3.4.a', 50, 'Quá trình tạo ra bê tông là một phản ứng hoá học.', true, 'Đúng.'), 'SBT tr.45 · Bài 2d'),
+    B(T('13e', '3.4.a', 50, 'Chúng ta cần nhiệt độ để các phản ứng hoá học xảy ra.', false, 'Có phản ứng không cần làm nóng, ví dụ giấm và bột nở.'), 'SBT tr.45 · Bài 2e'),
+    B(T('13f', '3.4.a', 50, 'Một phản ứng hoá học chỉ có thể xảy ra với một chất duy nhất.', false, 'Cần các chất tác dụng với nhau.'), 'SBT tr.45 · Bài 2f'),
+    B(M('14a', '3.4.c', 50, 'Zara trộn bột nở với giấm, hỗn hợp nổi bong bóng. Phản ứng hoá học có xảy ra không?', 'Có', ['Không', 'Chỉ khi hâm nóng', 'Không thể biết'], 'Bong bóng khí là chất mới.'), 'SBT tr.45 · Bài 3a'),
+    B(M('14b', '3.4.c', 100, 'Em làm thế nào biết phản ứng hoá học đã xảy ra khi trộn bột nở với giấm?', 'Có chất mới (khí) tạo ra, thấy bong bóng', ['Hỗn hợp trông sạch hơn lúc đầu', 'Hỗn hợp được đổi sang cốc khác', 'Hỗn hợp nặng hơn lúc đầu một chút'], 'Khí là chất mới.'), 'SBT tr.45 · Bài 3b'),
+    B(M('15a', '3.4.b', 100, 'Chất nào phản ứng với kim loại (sắt) để tạo ra gỉ sét?', 'Nước và không khí', ['Chỉ có dầu ăn', 'Chỉ có nước lạnh', 'Chỉ có bụi bẩn'], 'Sắt + nước + không khí → gỉ sét.'), 'SBT tr.46 · Bài 4a'),
+    B(M('15b', '3.4.e', 100, 'Đinh trong ống chỉ có dầu phủ trên mặt nước không bị gỉ vì…', 'dầu ngăn không khí chạm vào đinh', ['dầu làm nước nóng lên ngay', 'dầu làm đinh cứng hơn lên', 'dầu làm cho đinh nhỏ lại'], 'Dầu ngăn không khí.'), 'SBT tr.46 · Bài 4b'),
+    B(M('68a', '3.2.a', 100, 'Bột mì rót được từ túi ra. Vì sao bột mì vẫn là chất rắn? (SHS tr.68)', 'Mỗi hạt bột vẫn là chất rắn nhỏ, trượt được', ['Vì bột mì nặng hơn nước rất nhiều', 'Vì bột mì có màu trắng như muối ăn', 'Vì bột mì không có hạt nào cả đâu'], 'Mỗi hạt là chất rắn nhỏ.'), 'SHS tr.68 · Bài 3'),
+    B(T('68b', '3.1.c', 50, 'Các hạt trong chất rắn xếp khít nhau và rất ít chuyển động.', true, 'Đúng.'), 'SHS tr.68 · Bài 1'),
+    B(T('68c', '3.1.c', 50, 'Các hạt trong chất lỏng ở xa nhau hơn các hạt trong chất rắn và chuyển động quanh nhau.', true, 'Đúng.'), 'SHS tr.68 · Bài 1'),
+    B(M('69a', '3.4.b', 50, 'Đinh sắt ngâm trong nước 3 ngày có lớp nâu đỏ. Chất nâu đỏ đó là…', 'gỉ sét, một chất mới', ['bụi bẩn bám vào', 'nước đã đổi màu', 'sơn rơi ra'], 'Gỉ sét là chất mới tạo ra.'), 'SHS tr.69 · Bài 5')
+  ];
+  GEN.BANKS.k8 = K8;
+
+  GEN.TRAMS.push(
+    { id: 'k1', lesson: '3.1', lbl: '3.1', icon: '🔬', name: 'Bài 3.1 · Vật liệu, chất và hạt', topic: 'Vật chất, vật liệu, chất; mô hình hạt', bank: GEN.BANKS.k1 },
+    { id: 'k2', lesson: '3.2', lbl: '3.2', icon: '💧', name: 'Bài 3.2 · Chất rắn và chất lỏng', topic: 'Tính chất rắn, lỏng; vì sao cát rót được', bank: GEN.BANKS.k2 },
+    { id: 'k3', lesson: '3.3', lbl: '3.3', icon: '🧊', name: 'Bài 3.3 · Nóng chảy và đông đặc', topic: 'Đổi trạng thái, mô hình hạt, thí nghiệm công bằng', bank: GEN.BANKS.k3 },
+    { id: 'k4', lesson: '3.4', lbl: '3.4·a', icon: '⚗️', name: 'Bài 3.4 · Phản ứng hoá học', topic: 'Chất mới, dấu hiệu phản ứng', bank: GEN.BANKS.k4 },
+    { id: 'k5', lesson: '3.4', lbl: '3.4·b', icon: '🔩', name: 'Bài 3.4 · Thám tử gỉ sét', topic: 'Vì sao sắt gỉ, cách ngăn gỉ sét', bank: GEN.BANKS.k5 },
+    { id: 'k7', lesson: '3.5', lbl: '3.5', icon: '🏆', name: 'Bài 3.5 · Tổng kết chương', topic: 'Trộn câu hỏi của cả chương', mix: ['k1', 'k2', 'k3', 'k4', 'k5'], bank: [] },
+    { id: 'k6', lesson: '3.6', lbl: '3.6', icon: '❄️', name: 'Dự án 3.6 · Thực phẩm đông lạnh', topic: 'Khảo sát, bảng kiểm đếm, biểu đồ cột', bank: GEN.BANKS.k6 },
+    { id: 'k8', lesson: 'Sách', lbl: 'Sách', icon: '📘', name: 'Bài tập trong sách', topic: 'SHS và SBT Chương 3 – Vật chất', bank: GEN.BANKS.k8 }
+  );
+  GEN.LESSONS = [['3.1', 'Bài 3.1', 'Vật liệu, chất, hạt'], ['3.2', 'Bài 3.2', 'Rắn và lỏng'], ['3.3', 'Bài 3.3', 'Nóng chảy, đông đặc'], ['3.4', 'Bài 3.4', 'Phản ứng hoá học'], ['3.5', 'Bài 3.5', 'Tổng kết chương'], ['3.6', 'Dự án 3.6', 'Thực phẩm đông lạnh'], ['Sách', 'Sách', 'Bài tập SHS, SBT']];
+
+  /* ----- mục tiêu bài (MTB) & chương (MTC) ----- */
+  GEN.MTC = [
+    { id: '3.a', txt: 'Dựa vào mô hình hạt để phân biệt chất rắn, chất lỏng và chất khí.' },
+    { id: '3.b', txt: 'Trình bày sự khác biệt giữa vật liệu, chất và hạt.' },
+    { id: '3.c', txt: 'Biểu diễn sự chuyển động liên tục của hạt trong chất rắn và chất lỏng.' },
+    { id: '3.d', txt: 'Nóng chảy và đông đặc: quá trình vật lí, thí nghiệm công bằng (nhóm theo bài 3.3).' },
+    { id: '3.e', txt: 'Phản ứng hoá học và gỉ sét (nhóm theo bài 3.4, 3.5.c).' },
+    { id: '3.f', txt: 'Dự án thực phẩm đông lạnh: khảo sát, bảng kiểm đếm, biểu đồ cột (bài 3.6).' }
+  ];
+  GEN.MTB = [
+    { id: '3.1.b', mtc: '3.a', txt: 'Mô tả sự khác nhau giữa chất rắn, chất lỏng và chất khí.', keys: ['3.1.b'] },
+    { id: '3.1.c', mtc: '3.a', txt: 'Mô tả mô hình hạt của chất rắn và chất lỏng.', keys: ['3.1.c'] },
+    { id: '3.1.d', mtc: '3.b', txt: 'Nêu sự khác nhau giữa vật liệu, chất và hạt.', keys: ['3.1.d'] },
+    { id: '3.1.e', mtc: '3.c', txt: 'Minh hoạ chuyển động của hạt trong chất rắn, chất lỏng qua trò chơi.', keys: ['3.1.e'] },
+    { id: '3.1.f', mtc: '3.c', txt: 'Vẽ hình thể hiện chuyển động của hạt chất lỏng.', keys: ['3.1.f', '3.1.g'] },
+    { id: '3.2.a', mtc: '3.a', txt: 'Giải thích tính chất chất rắn, chất lỏng qua mô hình hạt.', keys: ['3.2.a'] },
+    { id: '3.2.b', mtc: '3.a', txt: 'Giải thích vì sao một số chất rắn (cát, bột) rót được như chất lỏng.', keys: ['3.2.b'] },
+    { id: '3.2.c-d', mtc: '3.d', txt: 'Đặt câu hỏi, chọn dụng cụ cho thí nghiệm về hình dạng của nước.', keys: ['3.2.c', '3.2.d'] },
+    { id: '3.3.a', mtc: '3.d', txt: 'Mô tả sự nóng chảy và sự đông đặc.', keys: ['3.3.a'] },
+    { id: '3.3.b', mtc: '3.a', txt: 'Mô tả sự thay đổi trạng thái qua mô hình hạt.', keys: ['3.3.b'] },
+    { id: '3.3.c', mtc: '3.d', txt: 'Nêu thay đổi trạng thái là quá trình vật lí, không đổi bản chất chất.', keys: ['3.3.c'] },
+    { id: '3.3.d-e', mtc: '3.d', txt: 'Dự đoán và xác định các yếu tố trong thí nghiệm công bằng về nóng chảy.', keys: ['3.3.d', '3.3.e'] },
+    { id: '3.4.a', mtc: '3.e', txt: 'Kể được chất mới tạo ra từ phản ứng hoá học.', keys: ['3.4.a'] },
+    { id: '3.4.b', mtc: '3.e', txt: 'Dự đoán chất nào phản ứng tạo gỉ sắt.', keys: ['3.4.b'] },
+    { id: '3.4.c', mtc: '3.e', txt: 'Nhận biết dấu hiệu phản ứng hoá học, tìm thông tin về phản ứng.', keys: ['3.4.c'] },
+    { id: '3.4.d-f', mtc: '3.e', txt: 'Vẽ kết quả quan sát, kết luận thí nghiệm gỉ sét, quan sát theo thời gian.', keys: ['3.4.d', '3.4.e', '3.4.f'] },
+    { id: '3.4.h', mtc: '3.e', txt: 'Nêu cách phòng ngừa gỉ sét.', keys: ['3.4.h'] },
+    { id: '3.6.a', mtc: '3.f', txt: 'Thực hiện khảo sát nhu cầu dùng thực phẩm đông lạnh.', keys: ['3.6.a'] },
+    { id: '3.6.b', mtc: '3.f', txt: 'Báo cáo kết quả bằng bảng kiểm đếm và biểu đồ cột có tên.', keys: ['3.6.b'] }
+  ];
+  GEN.qLabel = k => { const m = GEN.MTB.find(b => b.keys.includes(k)); return m ? 'MTB ' + m.id + ' · ' + m.txt : k; };
+})();
+
+/* Nhạc nền vui nhẹ + âm thanh đúng/sai – tự tạo bằng Web Audio (không dùng file nhạc, không cần mạng) */
+(function () {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, master = null, musicGain = null, timer = null, nextT = 0, step = 0, on = true, started = false;
+  try { on = localStorage.getItem('kh_music') !== '0'; } catch (e) { }
+  const BPM = 104, SPB = 60 / BPM / 2;                    // mỗi bước = nốt móc đơn
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const CH = [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]];   // C, Am, F, G
+  const PENT = [0, 2, 4, 7, 9];
+  const motifs = [[0, 2, 4, 2, 3, 2, 1, 0], [4, 3, 2, 0, 1, 2, 3, 2], [0, 1, 2, 4, 3, 2, 1, 2], [2, 4, 3, 2, 1, 0, 1, 2]];
+  let motif = motifs[0];
+
+  function tone(t, f, dur, type, vol, dest) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function schedule() {
+    while (nextT < ctx.currentTime + 0.25) {
+      const bar = Math.floor(step / 8) % 4, s = step % 8, ch = CH[bar];
+      if (s === 0) motif = motifs[Math.floor(Math.random() * motifs.length)];
+      if (s % 4 === 0) tone(nextT, hz(ch[0] - 12), SPB * 3.6, 'triangle', 0.16, musicGain);           // bass
+      if (s % 2 === 1) tone(nextT, hz(ch[1] + 12), SPB * 0.8, 'sine', 0.05, musicGain);              // chấm phách nhẹ
+      const d = motif[s], root = [60, 57, 53, 55][bar];
+      if (s % 2 === 0 || Math.random() < .35) tone(nextT, hz(root + 12 + PENT[d % 5] + (d > 4 ? 12 : 0)), SPB * 1.6, 'sine', 0.1, musicGain);  // giai điệu
+      nextT += SPB; step++;
+    }
+  }
+  function ensure() {
+    if (!AC) return false;
+    if (!ctx) {
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination);
+      musicGain = ctx.createGain(); musicGain.gain.value = 0.5; musicGain.connect(master);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return true;
+  }
+  function play() {
+    if (!ensure() || timer) return;
+    nextT = ctx.currentTime + 0.1; step = 0; timer = setInterval(schedule, 80);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function sfx(notes, type, vol) {
+    if (!ensure()) return;
+    const t = ctx.currentTime + 0.01;
+    notes.forEach((m, i) => tone(t + i * 0.09, hz(m), 0.22, type, vol, master));
+  }
+  const btn = document.createElement('button');
+  btn.id = 'musicbtn'; btn.setAttribute('aria-label', 'Bật/tắt nhạc');
+  const paint = () => { btn.textContent = on ? '🔊' : '🔇'; btn.title = on ? 'Tắt nhạc nền' : 'Bật nhạc nền'; };
+  btn.onclick = () => {
+    on = !on; try { localStorage.setItem('kh_music', on ? '1' : '0'); } catch (e) { }
+    paint(); if (on) { started = true; play(); } else stop();
+  };
+  paint(); document.addEventListener('DOMContentLoaded', () => document.body.appendChild(btn));
+  if (document.body) document.body.appendChild(btn);
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) { stop(); ctx.suspend(); } else if (on && started) { ctx.resume(); play(); } });
+  window.SFX = {
+    start() { started = true; if (on) play(); },
+    ok() { sfx([72, 76, 79], 'triangle', 0.18); },
+    bad() { sfx([60, 56], 'sine', 0.16); },
+    win() { sfx([72, 76, 79, 84, 88], 'triangle', 0.2); }
+  };
+})();
+
+</script>
+<script>(function () {
+  const CFG = window.CONFIG || {};
+  const $ = s => document.querySelector(s);
+  const app = $('#app');
+  const DEMO = !CFG.SCRIPT_URL;
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const TRAMS = GEN.TRAMS;
+  let user = null, mode = 'solo', R = null, lesson = LS.get('kh_lesson', '3.1');
+  const LESSONS = GEN.LESSONS;
+  const SEEN_N = 80;
+
+  /* ---------- gọi Google Apps Script ---------- */
+  async function api(action, params) {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(CFG.SCRIPT_URL + '?' + new URLSearchParams({ action, ...params }), { signal: ctl.signal });
+      return await r.json();
+    } finally { clearTimeout(to); }
+  }
+  async function flush() {
+    if (DEMO) return;
+    let q = LS.get('kh_pending', []); if (!q.length) return;
+    const left = [];
+    for (const p of q) { try { const r = await api('save', p); if (!r.ok) left.push(p); } catch (e) { left.push(p); } }
+    LS.set('kh_pending', left);
+  }
+
+  const mascot = (cls = '') => `<svg class="mascot ${cls}" viewBox="0 0 120 120" aria-hidden="true"><rect x="44" y="8" width="32" height="14" rx="5" fill="#fff" stroke="#2B2A33" stroke-width="5"/><path d="M48 20 L48 48 L18 100 Q12 112 26 112 L94 112 Q108 112 102 100 L72 48 L72 20 Z" fill="#fff" stroke="#2B2A33" stroke-width="5" stroke-linejoin="round"/><path d="M33 80 L87 80 L100 102 Q104 108 94 108 L26 108 Q16 108 20 102 Z" fill="#1FB6A6" stroke="#2B2A33" stroke-width="4" stroke-linejoin="round"/><circle cx="48" cy="92" r="5" fill="#2B2A33"/><circle cx="72" cy="92" r="5" fill="#2B2A33"/><path d="M52 100 Q60 106 68 100" fill="none" stroke="#2B2A33" stroke-width="4" stroke-linecap="round"/><circle cx="78" cy="64" r="4" fill="#fff" stroke="#2B2A33" stroke-width="3"/><circle cx="68" cy="52" r="3" fill="#fff" stroke="#2B2A33" stroke-width="3"/></svg>`;
+  const view = h => { app.innerHTML = h; window.scrollTo(0, 0); };
+
+  const isK = id => /^k/.test(id);
+  function mkUser(code, r) {
+    const best = r.best || {}; let plays = r.plays || 0, total = r.total || 0;
+    if (r.byTram) { plays = 0; total = 0; Object.keys(r.byTram).forEach(k => { if (isK(k)) { plays += r.byTram[k].plays; total += r.byTram[k].total; } }); }
+    else { plays = 0; total = 0; Object.keys(best).forEach(k => { if (isK(k)) { total += best[k]; plays++; } }); }
+    const kb = {}; Object.keys(best).forEach(k => { if (isK(k)) kb[k] = best[k]; });
+    return { code, name: r.name, cls: r.cls, plays, total, best: kb };
+  }
+  const seenKey = () => 'kh_seen_' + (user ? user.code : '');
+  /* ================= ĐĂNG NHẬP ================= */
+  function showLogin(msg) {
+    document.body.classList.remove('adm');
+    const last = LS.get('kh_last', '');
+    view(`<div class="card center login">${mascot('big')}
+      <h1>Nhà Khoa Học Nhí</h1>
+      <p class="sub">Cùng ôn tập <b>Chương 3 · Cấu tạo các chất</b>: hạt, chất rắn, chất lỏng, nóng chảy, đông đặc và phản ứng hoá học!</p>
+      ${DEMO ? '<div class="note">Chế độ chơi thử: chưa nối Google Sheets, điểm chỉ lưu trên máy này.</div>' : ''}
+      <label for="code">Nhập mã học sinh của em</label>
+      <input id="code" class="inp" autocomplete="off" autocapitalize="characters" placeholder="Ví dụ: VS12345" value="${esc(last)}">
+      <div class="err" id="err">${msg ? esc(msg) : ''}</div>
+      <button class="btn big" id="go">Vào chơi ▶</button></div>`);
+    const go = async () => {
+      const code = $('#code').value.trim().toUpperCase().replace(/\s+/g, '');
+      if (!code) { $('#err').textContent = 'Em hãy nhập mã học sinh nhé!'; return; }
+      window.SFX && SFX.start(); $('#go').disabled = true; $('#go').textContent = 'Đang vào…';
+      try {
+        if (DEMO) { const st = LS.get('kh_demo_' + code, { plays: 0, total: 0, best: {} }); user = { code, name: 'Bạn nhỏ', ...st }; }
+        else {
+          const r = await api('login', { code });
+          if (!r.ok) { showLogin(r.msg || 'Không tìm thấy mã này. Em kiểm tra lại với cô nhé!'); return; }
+          user = mkUser(code, r);
+        }
+        LS.set('kh_last', code); flush(); showHome();
+      } catch (e) { showLogin('Không kết nối được mạng. Em thử lại nhé!'); }
+    };
+    $('#go').onclick = go; $('#code').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+
+  /* ================= TRANG CHỦ ================= */
+  function showHome() {
+    view(`<div class="top"><div>${mascot('sm')}<b>Chào ${esc(user.name)}!</b></div><button class="link" id="out">Đổi bạn</button></div>
+      <div class="stats"><div><b>${user.total}</b><span>điểm tích lũy</span></div><div><b>${user.plays}</b><span>lần chơi</span></div></div>
+      <div class="card"><div class="h">Em chơi thế nào?</div>
+        <div class="seg"><button data-m="solo" class="${mode === 'solo' ? 'on' : ''}">🙋 Một mình</button><button data-m="team" class="${mode === 'team' ? 'on' : ''}">👨‍👩‍👧 Đấu với người nhà</button></div>
+        <p class="hint">${mode === 'team' ? 'Hai đội thay phiên nhau trên cùng một máy: em trả lời câu lẻ, người nhà trả lời câu chẵn. Hai câu liền nhau luôn cùng điểm cho công bằng.' : 'Mỗi lượt chơi có 10 câu. Chơi lại thì câu hỏi sẽ khác, em không thể học thuộc đáp án đâu!'}</p></div>
+      <div class="lessons">${LESSONS.map(l => `<button data-l="${l[0]}" class="${lesson === l[0] ? 'on' : ''}"><b>${l[1]}</b><small>${l[2]}</small></button>`).join('')}</div>
+      ${TRAMS.filter(t => t.lesson === lesson).map(t => `<button class="tram" data-t="${t.id}"><span class="ic">${t.icon}</span><span class="tx"><b>${t.name}</b><small>${t.topic}</small></span><span class="bs">${user.best[t.id] ? '⭐ ' + user.best[t.id] : 'Chưa chơi'}</span></button>`).join('')}
+      <p class="legend">Câu dễ: <b>50 điểm</b> · Câu khó: <b>100 điểm</b></p>`);
+    document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { mode = b.dataset.m; showHome(); });
+    document.querySelectorAll('.lessons button').forEach(b => b.onclick = () => { lesson = b.dataset.l; LS.set('kh_lesson', lesson); showHome(); });
+    document.querySelectorAll('.tram').forEach(b => b.onclick = () => startRound(b.dataset.t));
+    $('#out').onclick = () => { user = null; showLogin(); };
+  }
+
+  /* ================= VÒNG CHƠI ================= */
+  function startRound(id) {
+    const team = mode === 'team';
+    const seenAll = LS.get(seenKey(), {});
+    R = { id, team, qs: GEN.makeRound(id, team, seenAll[id] || []), i: 0, sc: [0, 0], ok: [0, 0], max: [0, 0], log: [], rid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+    showQuestion();
+  }
+  function rememberSeen() {
+    const all = LS.get(seenKey(), {}), cur = (all[R.id] || []).concat(R.qs.map(q => q.id));
+    all[R.id] = cur.slice(-SEEN_N); LS.set(seenKey(), all);
+  }
+  const who = () => R.team ? (R.i % 2 === 0 ? 0 : 1) : 0;
+  const whoName = p => p === 0 ? user.name : 'Người nhà';
+
+  function showQuestion() {
+    const q = R.qs[R.i], p = who(), t = TRAMS.find(x => x.id === R.id);
+    view(`<div class="top"><button class="link" id="quit">✕ Thoát</button><div class="prog"><i style="width:${R.i / R.qs.length * 100}%"></i></div><span>${R.i + 1}/${R.qs.length}</span></div>
+      <div class="score ${R.team ? 'two' : ''}"><div class="${p === 0 ? 'turn' : ''}"><small>${esc(R.team ? user.name : 'Điểm')}</small><b>${R.sc[0]}</b></div>${R.team ? `<div class="${p === 1 ? 'turn' : ''}"><small>Người nhà</small><b>${R.sc[1]}</b></div>` : ''}</div>
+      ${R.team ? `<div class="turnbar p${p}">Lượt của <b>${esc(whoName(p))}</b></div>` : ''}
+      <div class="card q"><div class="badge ${q.pts === 100 ? 'hard' : ''}">${q.pts === 100 ? '🔥 Câu khó' : '🌱 Câu dễ'} · ${q.pts} điểm</div>${q.src ? `<div class="badge book">📘 ${esc(q.src)}</div>` : ''}
+        <div class="prompt">${q.prompt}</div>${q.html ? `<div class="vis">${q.html}</div>` : ''}<div id="ans"></div></div>
+      <div id="fb"></div>`);
+    $('#quit').onclick = () => { if (confirm('Thoát vòng chơi này? Điểm chưa được lưu.')) showHome(); };
+    const done = (frac, detail, chosen) => finishQ(q, p, frac, detail, chosen);
+    if (q.kind === 'mcq') mountMcq(q, done); else if (q.kind === 'type') mountType(q, done); else mountSlots(q, done);
+  }
+
+  function mountMcq(q, done) {
+    const L = 'ABCD';
+    $('#ans').innerHTML = `<div class="opts${q.optHtml ? ' pics' : ''}">${q.options.map((o, i) => `<button class="opt" data-i="${i}"><b>${L[i]}</b><span>${q.optHtml ? o.t : esc(o.t)}</span></button>`).join('')}</div>`;
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, ok = q.options[i].ok;
+      document.querySelectorAll('.opt').forEach((x, k) => { x.disabled = true; if (q.options[k].ok) x.classList.add('good'); });
+      if (!ok) b.classList.add('bad');
+      done(ok ? 1 : 0, ok ? '' : 'Đáp án đúng: <b>' + (q.optHtml ? 'hình ' + 'ABCD'[q.options.findIndex(o => o.ok)] : esc(q.options.find(o => o.ok).t)) + '</b>', q.optHtml ? 'hình ' + 'ABCD'[i] : q.options[i].t);
+    });
+  }
+  function mountType(q, done) {
+    $('#ans').innerHTML = `<div class="typebox"><input id="tin" class="inp num" inputmode="numeric" autocomplete="off" placeholder="?"><span class="unit">${q.unit}</span><button class="btn" id="tok">Trả lời</button></div>`;
+    const go = () => {
+      const v = $('#tin').value.trim().replace(',', '.'); if (v === '') { $('#tin').focus(); return; }
+      const ok = Number(v) === q.answer; $('#tin').disabled = true; $('#tok').disabled = true; $('#tin').classList.add(ok ? 'good' : 'bad');
+      done(ok ? 1 : 0, ok ? '' : `Đáp án đúng: <b>${q.answer} ${q.unit}</b>`, v);
+    };
+    $('#tok').onclick = go; $('#tin').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+
+  /* ---------- kéo thả (có cả chạm-chọn-chạm) ---------- */
+  function mountSlots(q, done) {
+    const tpl = q.tpl.replace(/\{\{(\d+)\}\}/g, (m, i) => `<span class="slot" data-i="${i}"></span>`);
+    $('#ans').innerHTML = `<div class="slotsarea">${tpl}</div><div class="bankwrap"><small>Kéo thẻ vào ô trống (hoặc chạm thẻ rồi chạm ô)</small><div class="bank" id="bank"></div></div><button class="btn big" id="chk" disabled>Kiểm tra</button>`;
+    const bank = $('#bank'), slots = [...document.querySelectorAll('.slot')], chk = $('#chk');
+    let sel = null, locked = false;
+    const shuf = q.chips.slice().sort(() => Math.random() - .5);
+    shuf.forEach(c => { const el = document.createElement('div'); el.className = 'chip'; el.dataset.id = c.id; el.innerHTML = c.html; bank.appendChild(el); bindChip(el); });
+    const upd = () => { chk.disabled = locked || slots.some(s => !s.querySelector('.chip')); };
+    function place(chip, tgt) {
+      if (locked) return;
+      if (tgt && tgt.classList.contains('slot')) { const occ = tgt.querySelector('.chip'); if (occ && occ !== chip) bank.appendChild(occ); tgt.appendChild(chip); } else bank.appendChild(chip);
+      if (sel) { sel.classList.remove('sel'); sel = null; } upd();
+    }
+    function bindChip(el) {
+      el.addEventListener('pointerdown', e => {
+        if (locked) return; e.preventDefault();
+        const sx = e.clientX, sy = e.clientY; let ghost = null, moved = false, ly = sy, timer = null;
+        const mv = ev => {
+          if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 7) { moved = true; ghost = el.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = el.offsetWidth + 'px'; document.body.appendChild(ghost); el.classList.add('lift'); }
+          ly = ev.clientY;
+          if (moved && !timer) timer = setInterval(() => { const H = window.innerHeight; if (ly > H - 90) window.scrollBy(0, 14); else if (ly < 90) window.scrollBy(0, -14); }, 16);
+          if (ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; }
+        };
+        const up = ev => {
+          document.removeEventListener('pointermove', mv); document.removeEventListener('pointercancel', up); if (timer) clearInterval(timer);
+          if (ghost) { ghost.remove(); el.classList.remove('lift'); }
+          if (moved) { const t = document.elementFromPoint(ev.clientX, ev.clientY), s = t && t.closest('.slot'), b = t && t.closest('.bank, .bankwrap'); if (s) place(el, s); else if (b) place(el, null); }
+          else if (el.parentNode.classList.contains('slot')) place(el, null);
+          else { if (sel && sel !== el) sel.classList.remove('sel'); sel = sel === el ? null : el; el.classList.toggle('sel', !!sel); }
+        };
+        document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up, { once: true }); document.addEventListener('pointercancel', up, { once: true });
+      });
+    }
+    slots.forEach(s => s.addEventListener('click', e => { if (sel && !e.target.closest('.chip')) place(sel, s); }));
+    chk.onclick = () => {
+      locked = true; chk.remove(); let good = 0; const wrong = [];
+      slots.forEach((s, i) => {
+        const chip = s.querySelector('.chip'), ok = chip && chip.dataset.id === q.slots[i].expect; if (ok) good++; s.classList.add(ok ? 'good' : 'bad');
+        if (!ok) { const ex = q.chips.find(c => c.id === q.slots[i].expect); const r = document.createElement('div'); r.className = 'reveal'; r.innerHTML = 'Đúng là: ' + ex.html.replace(/<br>/g, ' '); s.after(r); }
+      });
+      document.querySelectorAll('.chip').forEach(c => c.style.pointerEvents = 'none');
+      done(good / q.slots.length, good === q.slots.length ? '' : `Em xếp đúng <b>${good}/${q.slots.length}</b> ô.`);
+    };
+  }
+
+  /* ---------- sau mỗi câu ---------- */
+  function finishQ(q, p, frac, detail, chosen) {
+    if (p === 0) R.log.push([GEN.qKey(q), frac === 1 ? 1 : 0, String(chosen == null ? '' : chosen).slice(0, 40)]);
+    const gain = Math.round(q.pts * frac); R.sc[p] += gain; R.max[p] += q.pts; if (frac === 1) R.ok[p]++;
+    const last = R.i === R.qs.length - 1, ok = frac === 1;
+    window.SFX && (ok ? SFX.ok() : frac > 0 ? 0 : SFX.bad());
+    $('#fb').innerHTML = `<div class="fb ${ok ? 'good' : frac > 0 ? 'part' : 'bad'}">${mascot('sm')}<div><b>${ok ? pickOf(['Chính xác!', 'Giỏi quá!', 'Tuyệt vời!', 'Đúng rồi!']) : frac > 0 ? 'Gần đúng rồi!' : 'Chưa đúng, cố lên nhé!'}</b> <span class="gain">+${gain} điểm</span>
+      ${detail ? `<div>${detail}</div>` : ''}<div class="how"><b>Cách làm:</b> ${q.explain}</div></div></div><button class="btn big" id="nx">${last ? 'Xem kết quả 🏆' : 'Câu tiếp theo ▶'}</button>`;
+    $('#nx').onclick = () => { if (last) showResult(); else { R.i++; showQuestion(); } };
+    $('#nx').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  const pickOf = a => a[Math.floor(Math.random() * a.length)];
+
+  /* ================= KẾT QUẢ ================= */
+  function showResult() {
+    const t = TRAMS.find(x => x.id === R.id), nq = R.team ? R.qs.length / 2 : R.qs.length;
+    const frac = R.sc[0] / (R.max[0] || 1), stars = frac >= .85 ? 3 : frac >= .6 ? 2 : frac >= .3 ? 1 : 0;
+    let battle = '';
+    if (R.team) battle = R.sc[0] === R.sc[1] ? 'Hai đội hoà nhau!' : R.sc[0] > R.sc[1] ? `🎉 Đội ${esc(user.name)} thắng!` : '🎉 Đội Người nhà thắng!';
+    view(`<div class="card center">${mascot('big')}<h2>${t.name}</h2>
+      <div class="stars">${[0, 1, 2].map(i => `<span class="${i < stars ? 'on' : ''}">★</span>`).join('')}</div>
+      <div class="bigscore">${R.sc[0]} <small>/ ${R.max[0]} điểm</small></div>
+      <p>${esc(user.name)} đúng <b>${R.ok[0]}/${nq}</b> câu</p>
+      ${R.team ? `<p class="battle"><b>${battle}</b><br>Người nhà: ${R.sc[1]} điểm (đúng ${R.ok[1]}/${nq} câu)</p>` : ''}
+      <div class="note" id="sv">Đang lưu kết quả…</div>
+      <button class="btn big" id="again">🔁 Chơi lại (câu hỏi mới)</button><button class="btn ghost big" id="home">Về các trạm</button></div>`);
+    $('#again').onclick = () => startRound(R.id); $('#home').onclick = showHome;
+    window.SFX && SFX.win();
+    rememberSeen();
+    save(stars);
+  }
+  async function save(stars) {
+    const t = TRAMS.find(x => x.id === R.id);
+    const p = { code: user.code, tram: R.id, mode: R.team ? 'Đấu với người nhà' : 'Một mình', score: R.sc[0], correct: R.ok[0], total: R.team ? R.qs.length / 2 : R.qs.length, fam: R.team ? R.sc[1] : '', rid: R.rid, tn: t.name, qs: JSON.stringify(R.log) };
+    user.total += p.score; user.plays += 1; user.best[R.id] = Math.max(user.best[R.id] || 0, p.score);
+    if (DEMO) { LS.set('kh_demo_' + user.code, { plays: user.plays, total: user.total, best: user.best }); $('#sv') && ($('#sv').textContent = 'Đã lưu trên máy này (chế độ chơi thử).'); return; }
+    try { const r = await api('save', p); if (!r.ok) throw 0; $('#sv') && ($('#sv').textContent = '✓ Đã lưu kết quả cho cô!'); $('#sv') && $('#sv').classList.add('ok'); }
+    catch (e) { const q = LS.get('kh_pending', []); q.push(p); LS.set('kh_pending', q); $('#sv') && ($('#sv').textContent = 'Chưa lưu được (mất mạng?). Em mở lại game khi có mạng, máy sẽ tự gửi.'); }
+  }
+
+  /* ---------- điểm nghẽn theo mục tiêu bài / mục tiêu chương ---------- */
+  function objectives(items, names, c) {
+    const its = items.filter(x => !c || x[1] === c);
+    const nm = id => esc(names[id] || id), pct = v => Math.round(v * 100) + '%';
+    if (!its.length) return '';
+    const calc = (keys) => {
+      const set = {}; keys.forEach(k => set[k] = 1);
+      const st = {}; let n = 0, ok = 0;
+      its.forEach(x => { if (!set[x[2]]) return; n++; ok += x[3]; const s = st[x[0]] || (st[x[0]] = { n: 0, ok: 0 }); s.n++; s.ok += x[3]; });
+      const stuck = Object.keys(st).filter(id => st[id].n >= 3 && st[id].ok / st[id].n < .6);
+      return { n, rate: n ? ok / n : 0, nst: Object.keys(st).length, stuck };
+    };
+    const badge = r => r.n < 5 ? '<span class="bd g">Chưa đủ dữ liệu</span>' : r.rate >= .85 ? '<span class="bd ok">✅ Đạt</span>' : r.rate >= .6 ? '<span class="bd mid">🟡 Cần củng cố</span>' : '<span class="bd bad">🔴 Điểm nghẽn</span>';
+    const row = (id, txt, r) => `<tr><td><b>${id}</b><br><small>${esc(txt)}</small></td><td>${r.n}</td><td><b>${r.n ? pct(r.rate) : '–'}</b></td><td>${badge(r)}</td><td>${r.stuck.length ? r.stuck.map(nm).join(', ') : '–'}</td></tr>`;
+    const head = '<tr><th>Mục tiêu</th><th>Số lượt</th><th>Tỉ lệ đúng</th><th>Mức</th><th>Bạn cần kèm (đúng &lt; 60%, từ 3 câu)</th></tr>';
+    const mtb = GEN.MTB.map(m => ({ m, r: calc(m.keys) }));
+    const mtc = GEN.MTC.map(m => ({ m, r: calc([].concat(...GEN.MTB.filter(b => b.mtc === m.id).map(b => b.keys))) }));
+    return `<h3>🎯 Điểm nghẽn theo mục tiêu</h3><p class="hint">Gom các câu hỏi về mục tiêu bài (MTB) và nhóm mục tiêu chương (MTC) trong kế hoạch dạy học Khoa học, Chương 3 Vật chất.</p>
+      <h4>Mục tiêu chương (MTC)</h4><div class="scroll"><table class="tbl">${head}${mtc.map(o => row('MTC ' + o.m.id, o.m.txt, o.r)).join('')}</table></div>
+      <h4>Mục tiêu bài (MTB)</h4><div class="scroll"><table class="tbl">${head}${mtb.map(o => row('MTB ' + o.m.id, o.m.txt, o.r)).join('')}</table></div>`;
+  }
+
+  /* ---------- phân tích từng dạng câu ---------- */
+  function analysis(items, names, c) {
+    const its = items.filter(x => !c || x[1] === c);
+    if (!its.length) return '<h3>Phân tích theo dạng câu</h3><div class="note">Chưa có dữ liệu từng câu. Các lượt chơi mới (sau khi cô cập nhật game) sẽ hiện ở đây.</div>';
+    const by = {};
+    its.forEach(x => {
+      const k = by[x[2]] || (by[x[2]] = { n: 0, ok: 0, wrong: {}, st: {} });
+      k.n++; k.ok += x[3];
+      if (!x[3] && x[4]) k.wrong[x[4]] = (k.wrong[x[4]] || 0) + 1;
+      const s = k.st[x[0]] || (k.st[x[0]] = { n: 0, ok: 0 }); s.n++; s.ok += x[3];
+    });
+    const arr = Object.keys(by).map(key => {
+      const k = by[key], stuck = Object.keys(k.st).filter(id => k.st[id].n >= 2 && k.st[id].ok / k.st[id].n < .5);
+      const top = Object.keys(k.wrong).sort((a, b) => k.wrong[b] - k.wrong[a])[0];
+      return { key, label: GEN.qLabel(key), n: k.n, rate: k.ok / k.n, stuck, nst: Object.keys(k.st).length, top, topN: top ? k.wrong[top] : 0 };
+    });
+    const pct = v => Math.round(v * 100) + '%';
+    const good = arr.filter(a => a.n >= 5 && a.rate >= .85).sort((a, b) => b.n - a.n).slice(0, 8);
+    const bad = arr.filter(a => a.n >= 5 && a.rate < .6).sort((a, b) => a.rate - b.rate).slice(0, 8);
+    const jam = arr.filter(a => a.stuck.length >= 2 || (a.stuck.length >= 1 && a.stuck.length / a.nst >= .2)).sort((a, b) => b.stuck.length - a.stuck.length).slice(0, 8);
+    const nm = id => esc(names[id] || id);
+    const tb = (head, rows) => rows.length ? `<div class="scroll"><table class="tbl"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.join('')}</table></div>` : '<div class="note">Chưa có dạng câu nào ở mục này.</div>';
+    const perSt = {};
+    arr.forEach(a => a.stuck.forEach(id => (perSt[id] = perSt[id] || []).push(a.label)));
+    const kem = Object.keys(perSt).sort((a, b) => perSt[b].length - perSt[a].length).slice(0, 15);
+    return `<h3>✅ Làm đúng nhiều</h3>${tb(['Dạng câu', 'Số lượt', 'Tỉ lệ đúng'], good.map(a => `<tr><td>${esc(a.label)}</td><td>${a.n}</td><td><b>${pct(a.rate)}</b></td></tr>`))}
+      <h3>❌ Làm sai nhiều</h3>${tb(['Dạng câu', 'Số lượt', 'Tỉ lệ đúng', 'Đáp án sai hay gặp nhất'], bad.map(a => `<tr><td>${esc(a.label)}</td><td>${a.n}</td><td><b>${pct(a.rate)}</b></td><td>${a.top ? esc(a.top) + ' (' + a.topN + ' lần)' : ''}</td></tr>`))}
+      <h3>🚧 Điểm nghẽn (chơi lại vẫn sai)</h3><p class="hint">Dạng câu mà bạn đã gặp từ 2 lần trở lên nhưng đúng dưới một nửa.</p>${tb(['Dạng câu', 'Số bạn kẹt', 'Các bạn'], jam.map(a => `<tr><td>${esc(a.label)}</td><td><b>${a.stuck.length}</b>/${a.nst}</td><td>${a.stuck.slice(0, 8).map(nm).join(', ')}${a.stuck.length > 8 ? '…' : ''}</td></tr>`))}
+      <h3>🤝 Bạn cần cô kèm thêm</h3>${tb(['Bạn', 'Số dạng đang kẹt', 'Các dạng'], kem.map(id => `<tr><td>${nm(id)}</td><td><b>${perSt[id].length}</b></td><td>${perSt[id].slice(0, 3).map(esc).join('; ')}${perSt[id].length > 3 ? '…' : ''}</td></tr>`))}`;
+  }
+
+  /* ================= TRANG CÔ (#admin) ================= */
+  function showAdmin() {
+    document.body.classList.add('adm');
+    const saved = LS.get('kh_ak', '');
+    view(`<div class="card"><h2>Trang của cô</h2>${DEMO ? '<div class="note">Chưa cài SCRIPT_URL nên chưa xem được dữ liệu thật.</div>' : ''}
+      <label>Mật khẩu cô đã đặt trong Apps Script</label><input id="ak" type="password" class="inp" value="${esc(saved)}">
+      <label class="chk"><input type="checkbox" id="rm" ${saved ? 'checked' : ''}> Nhớ mật khẩu trên máy này</label>
+      <button class="btn" id="al">Xem tiến độ cả lớp</button><div id="ares"></div></div>`);
+    const L91 = TRAMS.filter(t => t.lesson !== 'Sách'), L92 = TRAMS.filter(t => t.lesson === 'Sách');
+    const played = (x, t) => Object.prototype.hasOwnProperty.call(x.best, t.id);
+    const nDone = (x, L) => L.filter(t => played(x, t)).length;
+    const status = x => x.plays === 0 ? 'none' : (nDone(x, L91) === L91.length && nDone(x, L92) === L92.length) ? 'done' : 'some';
+    const SLAB = { none: '⬜ Chưa chơi', some: '🟡 Đang chơi', done: '✅ Hoàn thành' };
+    const chips = (x, L) => `<span class="chips">${L.map(t => `<i class="${played(x, t) ? 'on' : ''}" title="${esc(t.name)}${played(x, t) ? ': ' + x.best[t.id] + ' điểm' : ': chưa làm'}">${esc(t.lbl)}${played(x, t) ? '<b>' + x.best[t.id] + '</b>' : ''}</i>`).join('')}</span>`;
+    async function load() {
+      const key = $('#ak').value;
+      $('#ares').innerHTML = 'Đang tải…';
+      try {
+        const r = await api('summary', { key }); if (!r.ok) { $('#ares').innerHTML = '<div class="err">' + esc(r.msg || 'Sai mật khẩu') + '</div>'; return; }
+        LS.set('kh_ak', $('#rm').checked ? key : '');
+        let items = [];
+        try { const ri = await api('items', { key }); if (ri.ok) items = ri.items; } catch (e) { }
+        r.rows = r.rows.map(x => { const u = mkUser(x.code, x); return Object.assign({}, x, { plays: u.plays, total: u.total, best: u.best }); });
+        items = items.filter(x => isK(String(x[5] || '')));
+        const names = {}; r.rows.forEach(x => names[x.code] = x.name);
+        const classes = [...new Set(r.rows.map(x => x.cls).filter(Boolean))].sort();
+        let c = '', f = 'all';
+        let rate = Number(LS.get('kh_rate', 1)) || 1;
+        let paid = {}; try { paid = JSON.parse(LS.get('kh_paid', '{}')) || {}; } catch (e) { }
+        const xu = x => Math.floor(x.total / rate), moi = x => Math.max(0, xu(x) - (paid[x.code] || 0));
+        const draw = () => {
+          const base = r.rows.filter(x => !c || x.cls === c);
+          const cnt = { all: base.length, none: 0, some: 0, done: 0, l91: 0, l92: 0 };
+          base.forEach(x => { cnt[status(x)]++; if (nDone(x, L91) === L91.length) cnt.l91++; if (nDone(x, L92) === L92.length) cnt.l92++; });
+          const rows = base.filter(x => f === 'all' || (f === 'l91' ? nDone(x, L91) === L91.length : f === 'l92' ? nDone(x, L92) === L92.length : status(x) === f));
+          const card = (k, n, lab) => `<button class="sc ${f === k ? 'on' : ''}" data-f="${k}"><b>${n}</b><span>${lab}</span></button>`;
+          const notYet = base.filter(x => status(x) === 'none').map(x => esc(x.name || x.code));
+          $('#ares').innerHTML = `<div class="adm"><select id="cf"><option value="">Tất cả lớp</option>${classes.map(x => `<option ${x === c ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select><button class="btn" id="csv">Xuất file Excel (CSV)</button></div>
+          <div class="sgrid">${card('all', cnt.all, 'Cả lớp')}${card('none', cnt.none, 'Chưa chơi')}${card('some', cnt.some, 'Đang chơi')}${card('done', cnt.done, 'Hoàn thành tất cả')}${card('l91', cnt.l91, 'Xong bài 3.1–3.6')}${card('l92', cnt.l92, 'Xong trạm Sách')}</div>
+          ${notYet.length ? `<div class="note"><b>Chưa chơi (${notYet.length}):</b> ${notYet.join(', ')}</div>` : '<div class="note ok">Cả lớp đều đã chơi 🎉</div>'}
+          <div class="note">🪙 Cứ <input id="rate" type="number" min="1" value="${rate}" style="width:70px"> điểm = 1 xu. Cả lớp cần cộng thêm: <b>${base.reduce((a, x) => a + moi(x), 0)}</b> xu. <button class="btn" id="paid">Cô đã cộng xong</button><br><small>Bấm "Cô đã cộng xong" để máy nhớ số xu đã cộng; lần sau cột "Xu cần cộng thêm" chỉ hiện phần mới chơi thêm.</small></div>
+          <div class="scroll"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Trạng thái</th><th>Bài 3.1–3.6 (${L91.length} trạm)</th><th>Trạm Sách (${L92.length} trạm)</th><th>Số lần chơi</th><th>Tổng điểm</th><th>Xu</th><th>Xu cần cộng thêm</th><th>Lần cuối</th></tr>
+          ${rows.map(x => `<tr><td>${esc(x.name || x.code)}<br><small>${esc(x.code)}</small></td><td>${esc(x.cls || '')}</td><td>${SLAB[status(x)]}</td><td>${chips(x, L91)}<small>${nDone(x, L91)}/${L91.length}</small></td><td>${chips(x, L92)}<small>${nDone(x, L92)}/${L92.length}</small></td><td>${x.plays}</td><td><b>${x.total}</b></td><td>${xu(x)}</td><td><b>${moi(x)}</b></td><td>${esc(x.last || '')}</td></tr>`).join('') || '<tr><td colspan="10">Không có bạn nào.</td></tr>'}</table></div>
+          <p class="hint">Ô xanh = bạn đã làm trạm đó (số nhỏ là điểm cao nhất). Ô xám = chưa làm.</p>` + objectives(items, names, c) + analysis(items, names, c);
+          $('#rate').onchange = e => { rate = Math.max(1, Number(e.target.value) || 1); LS.set('kh_rate', rate); draw(); };
+          $('#paid').onclick = () => { if (!confirm('Máy sẽ nhớ là đã cộng xu cho các bạn trong danh sách đang hiện. Tiếp tục?')) return; base.forEach(x => paid[x.code] = xu(x)); LS.set('kh_paid', JSON.stringify(paid)); draw(); };
+          $('#cf').onchange = e => { c = e.target.value; draw(); };
+          document.querySelectorAll('.sc').forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
+          $('#csv').onclick = () => {
+            const head = ['Mã HS', 'Họ tên', 'Lớp', 'Trạng thái', 'Bài 3.1–3.6 đã làm', 'Trạm Sách đã làm', 'Số lần chơi', 'Tổng điểm', 'Xu', 'Xu cần cộng thêm', ...TRAMS.map(t => 'Điểm cao nhất ' + t.lbl), 'Lần chơi gần nhất'];
+            const lines = [head, ...rows.map(x => [x.code, x.name, x.cls, SLAB[status(x)].replace(/^\S+\s/, ''), nDone(x, L91) + '/' + L91.length, nDone(x, L92) + '/' + L92.length, x.plays, x.total, xu(x), moi(x), ...TRAMS.map(t => played(x, t) ? x.best[t.id] : ''), x.last])].map(l => l.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','));
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'tien-do-nha-khoa-hoc-nhi.csv'; a.click();
+          };
+        };
+        draw();
+      } catch (e) { $('#ares').innerHTML = '<div class="err">Không kết nối được.</div>'; }
+    }
+    $('#al').onclick = load;
+    $('#ak').onkeydown = e => { if (e.key === 'Enter') load(); };
+    if (saved && !DEMO) load();
+  }
+
+  window.addEventListener('hashchange', () => location.hash === '#admin' ? showAdmin() : showLogin());
+  if (location.hash === '#admin') showAdmin(); else showLogin();
+  window.__tt = { getR: () => R, setUser: u => { user = u; }, showHome, startRound, setMode: m => { mode = m; } }; // dùng cho kiểm thử
+})();
+</script>
+</body>
+</html>
