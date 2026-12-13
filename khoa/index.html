@@ -202,7 +202,7 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
     const t = GEN.TRAMS.find(x => x.id === id);
     const cand = {};
     const add = (f, src) => { try { const q = f(); if (q && q.id && !cand[q.id]) { q.src = q.src || ''; q._grp = src; cand[q.id] = q; } } catch (e) { } };
-    if (t.mix) t.mix.forEach(tid => { const b = GEN.BANKS[tid]; for (let r = 0; r < 3; r++) b.forEach(f => add(f, tid)); });
+    if (t.mix) t.mix.forEach(tid => { const b = GEN.TRAMS.find(x => x.id === tid).bank; for (let r = 0; r < 3; r++) b.forEach(f => add(f, tid)); });
     else for (let r = 0; r < 4; r++) t.bank.forEach(f => add(f, id));
     let all = Object.values(cand);
     const seenSet = new Set(seen);
@@ -490,8 +490,19 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
   ];
   GEN.BANKS.k8 = K8;
 
+  // Gộp câu trong sách vào từng trạm theo mục tiêu
+  const sachFor = pred => GEN.BANKS.k8.filter(f => { try { return pred(f().gen); } catch (e) { return false; } });
+  const BK = GEN.BANKS;
+  const T1 = BK.k1.concat(sachFor(g => g.startsWith('3.1'))), T2 = BK.k2.concat(sachFor(g => g.startsWith('3.2'))), T3 = BK.k3.concat(sachFor(g => g.startsWith('3.3'))),
+    T4 = BK.k4.concat(sachFor(g => g.startsWith('3.4') && !['3.4.b', '3.4.e'].includes(g))), T5 = BK.k5.concat(sachFor(g => ['3.4.b', '3.4.e'].includes(g))), T6 = BK.k6;
   GEN.TRAMS.push(
-    { id: 'k0', lesson: 'all', lbl: 'Tổng hợp', icon: '🔬', name: 'Ôn tập tổng hợp Chương 3', topic: 'Vật chất: hạt, rắn – lỏng, nóng chảy – đông đặc, phản ứng hoá học, gỉ sét, thực phẩm đông lạnh, bài tập sách', mix: ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k8'], bank: [] }
+    { id: 'k1', lesson: 'all', lbl: 'T1', icon: '🔬', name: 'Trạm 1 · Hạt kỳ diệu', topic: 'Vật liệu, chất và các hạt; mô hình hạt', bank: T1 },
+    { id: 'k2', lesson: 'all', lbl: 'T2', icon: '💧', name: 'Trạm 2 · Rắn hay lỏng?', topic: 'Tính chất chất rắn, chất lỏng; vì sao cát rót được', bank: T2 },
+    { id: 'k3', lesson: 'all', lbl: 'T3', icon: '🧊', name: 'Trạm 3 · Băng tan, nến chảy', topic: 'Nóng chảy, đông đặc, thí nghiệm công bằng, biểu đồ', bank: T3 },
+    { id: 'k4', lesson: 'all', lbl: 'T4', icon: '⚗️', name: 'Trạm 4 · Phòng thí nghiệm chất mới', topic: 'Phản ứng hoá học, dấu hiệu tạo ra chất mới', bank: T4 },
+    { id: 'k5', lesson: 'all', lbl: 'T5', icon: '🔩', name: 'Trạm 5 · Thám tử gỉ sét', topic: 'Vì sao sắt gỉ, cách ngăn gỉ sét', bank: T5 },
+    { id: 'k6', lesson: 'all', lbl: 'T6', icon: '❄️', name: 'Trạm 6 · Khảo sát thực phẩm đông lạnh', topic: 'Bảng kiểm đếm, biểu đồ cột, đọc số liệu', bank: T6 },
+    { id: 'k7', lesson: 'all', lbl: 'T7', icon: '🏆', name: 'Trạm 7 · Về đích: thử thách tổng hợp', topic: 'Trộn câu hỏi của cả 6 trạm', mix: ['k1', 'k2', 'k3', 'k4', 'k5', 'k6'], bank: [] }
   );
   GEN.LESSONS = [];
 
@@ -908,7 +919,7 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
           <div class="sgrid">${card('all', cnt.all, 'Cả lớp')}${card('none', cnt.none, 'Chưa chơi')}${card('some', cnt.some, 'Đang chơi')}${card('done', cnt.done, 'Hoàn thành tất cả')}</div>
           ${notYet.length ? `<div class="note"><b>Chưa chơi (${notYet.length}):</b> ${notYet.join(', ')}</div>` : '<div class="note ok">Cả lớp đều đã chơi 🎉</div>'}
           <div class="note">🪙 Cứ <input id="rate" type="number" min="1" value="${rate}" style="width:70px"> điểm = 1 xu. Cả lớp cần cộng thêm: <b>${base.reduce((a, x) => a + moi(x), 0)}</b> xu. <button class="btn" id="paid">Cô đã cộng xong</button><br><small>Bấm "Cô đã cộng xong" để máy nhớ số xu đã cộng; lần sau cột "Xu cần cộng thêm" chỉ hiện phần mới chơi thêm.</small></div>
-          <div class="scroll"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Trạng thái</th><th>Ôn tập tổng hợp</th><th>Số lần chơi</th><th>Tổng điểm</th><th>Xu</th><th>Xu cần cộng thêm</th><th>Lần cuối</th></tr>
+          <div class="scroll"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Trạng thái</th><th>Các trạm (${L91.length})</th><th>Số lần chơi</th><th>Tổng điểm</th><th>Xu</th><th>Xu cần cộng thêm</th><th>Lần cuối</th></tr>
           ${rows.map(x => `<tr><td>${esc(x.name || x.code)}<br><small>${esc(x.code)}</small></td><td>${esc(x.cls || '')}</td><td>${SLAB[status(x)]}</td><td>${chips(x, L91)}<small>${nDone(x, L91)}/${L91.length}</small></td><td>${x.plays}</td><td><b>${x.total}</b></td><td>${xu(x)}</td><td><b>${moi(x)}</b></td><td>${esc(x.last || '')}</td></tr>`).join('') || '<tr><td colspan="9">Không có bạn nào.</td></tr>'}</table></div>
           <p class="hint">Ô xanh = bạn đã làm trạm đó (số nhỏ là điểm cao nhất). Ô xám = chưa làm.</p>` + objectives(items, names, c) + analysis(items, names, c);
           $('#rate').onchange = e => { rate = Math.max(1, Number(e.target.value) || 1); LS.set('kh_rate', rate); draw(); };
@@ -916,7 +927,7 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
           $('#cf').onchange = e => { c = e.target.value; draw(); };
           document.querySelectorAll('.sc').forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
           $('#csv').onclick = () => {
-            const head = ['Mã HS', 'Họ tên', 'Lớp', 'Trạng thái', 'Đã chơi tổng hợp', 'Số lần chơi', 'Tổng điểm', 'Xu', 'Xu cần cộng thêm', ...TRAMS.map(t => 'Điểm cao nhất ' + t.lbl), 'Lần chơi gần nhất'];
+            const head = ['Mã HS', 'Họ tên', 'Lớp', 'Trạng thái', 'Số trạm đã chơi', 'Số lần chơi', 'Tổng điểm', 'Xu', 'Xu cần cộng thêm', ...TRAMS.map(t => 'Điểm cao nhất ' + t.lbl), 'Lần chơi gần nhất'];
             const lines = [head, ...rows.map(x => [x.code, x.name, x.cls, SLAB[status(x)].replace(/^\S+\s/, ''), nDone(x, L91) + '/' + L91.length, x.plays, x.total, xu(x), moi(x), ...TRAMS.map(t => played(x, t) ? x.best[t.id] : ''), x.last])].map(l => l.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','));
             const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'tien-do-nha-khoa-hoc-nhi.csv'; a.click();
           };
