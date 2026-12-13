@@ -888,6 +888,15 @@ GEN.MTB = [
   const mascot = (cls = '') => `<svg class="mascot ${cls}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="44" fill="#FFD84D" stroke="#2B2A33" stroke-width="5"/><circle cx="60" cy="64" r="34" fill="#FFF7E3"/><rect x="38" y="8" width="44" height="14" rx="7" fill="#FF8A3D" stroke="#2B2A33" stroke-width="4"/><circle cx="49" cy="58" r="5" fill="#2B2A33"/><circle cx="71" cy="58" r="5" fill="#2B2A33"/><path d="M48 74 Q60 86 72 74" fill="none" stroke="#2B2A33" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="70" r="5" fill="#FF9AA2" opacity=".7"/><circle cx="78" cy="70" r="5" fill="#FF9AA2" opacity=".7"/><path d="M60 64 L60 46 M60 64 L72 70" stroke="#E5484D" stroke-width="4" stroke-linecap="round"/></svg>`;
   const view = h => { app.innerHTML = h; window.scrollTo(0, 0); };
 
+  /* điểm của game Toán không lẫn với game Khoa học (các trạm Khoa học có mã bắt đầu bằng k) */
+  const isK = id => /^k/.test(id);
+  function mkUser(code, r) {
+    const best = r.best || {}; let plays = r.plays || 0, total = r.total || 0;
+    if (r.byTram) { plays = 0; total = 0; Object.keys(r.byTram).forEach(k => { if (!isK(k)) { plays += r.byTram[k].plays; total += r.byTram[k].total; } }); }
+    else if (Object.keys(best).some(isK)) { plays = 0; total = 0; Object.keys(best).forEach(k => { if (!isK(k)) { total += best[k]; plays++; } }); }
+    const tb = {}; Object.keys(best).forEach(k => { if (!isK(k)) tb[k] = best[k]; });
+    return { code, name: r.name, cls: r.cls, plays, total, best: tb };
+  }
   /* ================= ĐĂNG NHẬP ================= */
   function showLogin(msg) {
     document.body.classList.remove('adm');
@@ -909,7 +918,7 @@ GEN.MTB = [
         else {
           const r = await api('login', { code });
           if (!r.ok) { showLogin(r.msg || 'Không tìm thấy mã này. Em kiểm tra lại với cô nhé!'); return; }
-          user = { code, name: r.name, cls: r.cls, plays: r.plays || 0, total: r.total || 0, best: r.best || {} };
+          user = mkUser(code, r);
         }
         LS.set('tt_last', code); flush(); showHome();
       } catch (e) { showLogin('Không kết nối được mạng. Em thử lại nhé!'); }
@@ -1135,6 +1144,8 @@ GEN.MTB = [
         LS.set('tt_ak', $('#rm').checked ? key : '');
         let items = [];
         try { const ri = await api('items', { key }); if (ri.ok) items = ri.items; } catch (e) { }
+        r.rows = r.rows.map(x => { const u = mkUser(x.code, x); return Object.assign({}, x, { plays: u.plays, total: u.total, best: u.best }); });
+        items = items.filter(x => !isK(String(x[5] || '')));
         const names = {}; r.rows.forEach(x => names[x.code] = x.name);
         const classes = [...new Set(r.rows.map(x => x.cls).filter(Boolean))].sort();
         let c = '', f = 'all';
