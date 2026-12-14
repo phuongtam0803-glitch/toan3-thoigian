@@ -625,7 +625,7 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
   async function api(action, params) {
     const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
     try {
-      const r = await fetch(CFG.SCRIPT_URL + '?' + new URLSearchParams({ action, ...params }), { signal: ctl.signal });
+      const r = await fetch(CFG.SCRIPT_URL + '?' + new URLSearchParams({ action, g: 'kh', ...params }), { signal: ctl.signal });
       return await r.json();
     } finally { clearTimeout(to); }
   }
