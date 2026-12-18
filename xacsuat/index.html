@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thử Vận May – Toán 3, Bài 10.1 Khả năng xảy ra của biến cố</title>
+<meta name="claude:search" content="Game ôn Toán lớp 3, Bài 10.1 Khả năng xảy ra của biến cố: từ ngữ chỉ khả năng, túi bóng, vòng quay, búng đồng xu, gieo xúc xắc.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#FFF7E3;--ink:#2B2A33;--mut:#6b6877;--pri:#FF8A3D;--pri-d:#E26F22;--teal:#1FB6A6;--blue:#3B82F6;--card:#fff;--ok:#2EAD5B;--okbg:#E4F7EA;--bad:#E5484D;--badbg:#FDE7E8;--yel:#FFF2B3;--grn:#D9F0D3;--line:#F0DFB8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Segoe UI',Roboto,Arial,sans-serif;font-size:18px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+#app{max-width:720px;margin:0 auto;padding:12px 14px 40px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 0 var(--ink)}
+.center{text-align:center}
+h1{font-size:28px;line-height:1.15;margin:6px 0;color:var(--pri-d)}
+h2{font-size:24px;margin:6px 0}
+.sub{margin:6px 0 14px;color:var(--mut)}
+.h{font-weight:800;margin-bottom:8px}
+.mascot{width:64px;height:64px;vertical-align:middle}
+.mascot.big{width:110px;height:110px}
+.mascot.sm{width:40px;height:40px;margin-right:8px}
+.btn{font:inherit;font-weight:800;font-size:19px;padding:12px 20px;border-radius:16px;border:3px solid var(--ink);background:var(--pri);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink);min-height:50px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{background:#d9d4c7;color:#8b8678;box-shadow:0 4px 0 #8b8678;border-color:#8b8678;cursor:not-allowed}
+.btn.big{display:block;width:100%;margin:12px 0 0}
+.btn.ghost{background:#fff;color:var(--ink)}
+.link{font:inherit;background:none;border:0;color:var(--blue);font-weight:800;cursor:pointer;padding:8px}
+.inp{font:inherit;font-size:22px;font-weight:800;width:100%;padding:12px 14px;border:3px solid var(--ink);border-radius:14px;text-align:center;text-transform:uppercase;background:#fff}
+.inp.num{text-transform:none;width:120px}
+.inp.good{background:var(--okbg);border-color:var(--ok)}.inp.bad{background:var(--badbg);border-color:var(--bad)}
+label{display:block;font-weight:800;margin:14px 0 6px}
+.err{color:var(--bad);font-weight:800;min-height:24px;margin-top:6px}
+.note{background:var(--yel);border:2px dashed #c9a400;border-radius:12px;padding:8px 12px;font-size:16px;margin:10px 0}
+.note.ok{background:var(--okbg);border-color:var(--ok);border-style:solid}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.top>div:first-child{display:flex;align-items:center}
+.prog{flex:1;height:14px;background:#fff;border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.stats{display:flex;gap:12px;margin:10px 0}
+.stats div{flex:1;background:#fff;border:3px solid var(--ink);border-radius:16px;text-align:center;padding:8px}
+.stats b{display:block;font-size:30px;color:var(--pri-d);line-height:1.1}.stats span{font-size:15px;color:var(--mut)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;font:inherit;font-weight:800;padding:12px 6px;border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff}
+.hint{font-size:15px;color:var(--mut);margin:8px 0 0}
+.tram{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px;margin:10px 0;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.tram:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.tram .ic{font-size:36px}.tram .tx{flex:1}.tram .tx b{display:block;font-size:19px}.tram small{color:var(--mut);font-size:15px;display:block}
+.tram .bs{font-weight:800;font-size:15px;white-space:nowrap}
+.legend{text-align:center;color:var(--mut);font-size:15px}
+.score{display:flex;gap:10px;margin:10px 0}
+.score div{flex:1;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 10px;text-align:center}
+.score small{display:block;font-size:13px;color:var(--mut)}.score b{font-size:24px}
+.score .turn{background:var(--yel)}
+.turnbar{border-radius:12px;padding:6px 12px;font-weight:800;text-align:center;color:#fff;margin:6px 0}
+.turnbar.p0{background:var(--teal)}.turnbar.p1{background:var(--blue)}
+.q .badge{display:inline-block;font-size:14px;font-weight:800;padding:3px 10px;border-radius:20px;background:var(--grn);border:2px solid var(--ink)}
+.q .badge.hard{background:#FFD9B8}
+.prompt{font-size:21px;font-weight:800;margin:12px 0}
+.vis{margin:10px 0;overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:17px;background:#fff}
+.tbl th,.tbl td{border:2px solid var(--ink);padding:6px 8px;text-align:center}
+.tbl th{background:var(--yel)}
+.tbl td:first-child{text-align:left}
+.clockwrap{text-align:center}.clock{width:210px;height:210px}.clock.mirror{transform:scaleX(-1)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;font:inherit;font-size:20px;font-weight:800;text-align:left;padding:12px;border:3px solid var(--ink);border-radius:16px;background:#fff;cursor:pointer;min-height:54px}
+.opt b{width:34px;height:34px;flex:none;border-radius:50%;background:var(--yel);border:2px solid var(--ink);display:grid;place-items:center}
+.opt:active:not(:disabled){background:var(--yel)}
+.opt.good{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.typebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.unit{font-weight:800;font-size:20px}
+.slotsarea{margin:10px 0}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:118px;min-height:62px;vertical-align:middle;border:3px dashed #8b8678;border-radius:14px;background:#faf6ea;padding:3px}
+.slot.good{border:3px solid var(--ok);background:var(--okbg)}.slot.bad{border:3px solid var(--bad);background:var(--badbg)}
+.nest{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--grn);border:3px solid var(--ink);border-radius:16px;padding:8px 10px;margin:8px 0;flex-wrap:wrap}
+.nestlab{font-weight:800;flex:1;min-width:120px}.nestlab b{font-size:22px}
+.ord{display:flex;align-items:center;gap:10px;margin:8px 0}.ord>b{width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.ord .slot{flex:1}
+.eq{display:flex;align-items:flex-end;justify-content:center;gap:6px;flex-wrap:wrap}
+.eqbox{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;font-size:16px}.eqbox .slot{min-width:92px}.eqbox small{font-weight:800;color:var(--mut)}.eqbox>b{padding:14px 6px}
+.op{font-size:24px;font-weight:800;padding-bottom:14px}
+.tbl .slot{min-width:64px;min-height:44px;border-radius:10px}
+.bankwrap{margin-top:14px;background:#fffbe9;border:3px dashed var(--line);border-radius:16px;padding:8px 10px;min-height:96px}
+.bankwrap small{display:block;color:var(--mut);font-size:14px;margin-bottom:6px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;min-height:56px}
+.chip{background:var(--yel);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:800;font-size:18px;line-height:1.25;text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 var(--ink)}
+.slot .chip{box-shadow:none;margin:0}
+.chip.sel{outline:4px solid var(--blue);background:#dbe8ff}
+.chip.lift{opacity:.3}
+.chip.ghost{position:fixed;transform:translate(-50%,-60%);z-index:99;pointer-events:none;opacity:.92;box-shadow:0 8px 16px rgba(0,0,0,.3);margin:0}
+.reveal{font-size:15px;color:var(--bad);font-weight:800;margin:2px 0 6px}
+.fb{display:flex;gap:8px;align-items:flex-start;border:3px solid var(--ink);border-radius:18px;padding:12px;margin:12px 0 0}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.part{background:var(--yel)}
+.fb .mascot{flex:none}.gain{font-weight:800;color:var(--pri-d)}
+.how{margin-top:6px;font-size:17px}
+.stars{font-size:46px;letter-spacing:6px;color:#d8d3c6}.stars .on{color:#FFB400}
+.bigscore{font-size:48px;font-weight:800;color:var(--pri-d)}.bigscore small{font-size:20px;color:var(--mut)}
+.battle{background:var(--yel);border-radius:14px;padding:8px}
+.adm{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.adm select{font:inherit;padding:8px;border:3px solid var(--ink);border-radius:12px}
+.scroll{overflow-x:auto}
+@media (max-width:420px){body{font-size:17px}.prompt{font-size:19px}.slot{min-width:100px}.clock{width:180px;height:180px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.lessons button{font:inherit;text-align:center;padding:10px 6px;border:3px solid var(--ink);border-radius:16px;background:#fff;cursor:pointer;line-height:1.2}
+.lessons button b{display:block;font-size:19px}.lessons button small{font-size:13px;color:var(--mut)}
+.lessons button.on{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--ink)}.lessons button.on small{color:#e9fffb}
+.q .badge.book{background:#DCEBF7;margin-left:6px}
+.clockrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px}.clockrow .clock{width:140px;height:140px}
+.opts.pics{grid-template-columns:1fr 1fr}.opts.pics .opt{flex-direction:column;padding:8px}.opts.pics .clock{width:130px;height:130px}
+.chip .clock{width:96px;height:96px;display:block}.chip:has(.clock){padding:4px}
+.mini{display:flex;align-items:center;gap:8px}.mini .clock{width:84px;height:84px;flex:none}
+.nestlab .clock{width:84px;height:84px}
+
+.hint{font-size:14px;color:var(--mut);margin:-4px 0 8px}
+#ares h3{margin:22px 0 8px}
+
+#musicbtn{position:fixed;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:22px;cursor:pointer;box-shadow:0 3px 0 var(--ink);z-index:50}
+body{padding-bottom:76px}#musicbtn{width:44px;height:44px;font-size:20px}
+
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:15px}.chk input{width:20px;height:20px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.sc{font:inherit;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.sc b{font-size:26px}.sc span{font-size:13px}.sc.on{background:var(--teal);color:#fff;box-shadow:0 3px 0 var(--ink)}
+.chips{display:inline-flex;gap:4px;flex-wrap:wrap;margin-right:6px}
+.chips i{font-style:normal;font-size:12px;padding:2px 6px;border-radius:8px;background:#E8E6EE;color:#7a7888;display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.chips i.on{background:#CFEFD6;color:#1d6b34}.chips i b{font-size:11px;background:#fff;border-radius:6px;padding:0 4px}
+.tbl small{color:var(--mut)}
+
+body.adm #musicbtn{display:none}.tbl td:first-child{min-width:130px}
+
+.bd{padding:2px 8px;border-radius:10px;font-size:13px;white-space:nowrap}.bd.ok{background:#CFEFD6;color:#1d6b34}.bd.mid{background:#FFF0B8;color:#7a5a00}.bd.bad{background:#FFD5D5;color:#9b1c1c}.bd.g{background:#E8E6EE;color:#7a7888}h4{margin:12px 0 4px}
+.pm{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
+.bar{width:100%;max-width:320px;height:auto;display:block;margin:6px auto}
+.pics .opt{padding:6px}
+.tallyrow{font-size:34px;font-weight:800;letter-spacing:4px;text-align:center;color:#2B2A33}
+.tg{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#E5484D}
+
+.bag{width:118px;height:118px}.spin{width:108px;height:117px}.bagrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.coins{width:100%;max-width:340px}.dice{width:100%;max-width:340px}.tiles{width:100%;max-width:260px}.shirts{width:100%;max-width:380px}.jar{width:100%;max-width:200px}
+.legend2{font-size:.78rem;color:#555;margin:2px 0 6px;text-align:center}.tbl2{border-collapse:collapse;margin:6px auto}.tbl2 th,.tbl2 td{border:2px solid #2B2A33;padding:4px 14px;text-align:center;font-weight:700}.tbl2 th{background:#FFE8A8}
+.mt{margin:6px 0;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ====== CÀI ĐẶT CỦA CÔ ======
+   Dán đường link /exec của Google Apps Script vào giữa hai dấu nháy.
+   Để trống = chế độ chơi thử (điểm chỉ lưu trên máy). */
+window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX1foMp7-MAroPeAuvOOaBcQADVtrnH6l_kU4_a7HoYBWXiaCgY9hkR3A1PS1w/exec' };
+</script>
+<script>/* Ngân hàng câu hỏi – Toán 3, Bài 10.1 Khả năng xảy ra của biến cố (thuần JS) */
+(function (root) {
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const uniq = a => [...new Set(a)];
+  const mcqQ = o => {
+    const w = uniq(o.wrong.filter(x => x !== o.correct)).slice(0, 3);
+    return { kind: 'mcq', pts: o.pts, prompt: o.prompt, html: o.html || '', options: shuffle([o.correct, ...w]).map(t => ({ t, ok: t === o.correct })), explain: o.explain, gen: o.gen };
+  };
+  /* đúng / sai: thứ tự cố định */
+  const tfQ = o => ({ kind: 'mcq', pts: o.pts, prompt: o.prompt, html: o.html || '', options: [{ t: 'Đúng', ok: !!o.ok }, { t: 'Sai', ok: !o.ok }], explain: o.explain, gen: o.gen });
+  /* chọn hình: options là html (svg), đáp án đúng đặt ngẫu nhiên */
+  const picQ = o => ({ kind: 'mcq', optHtml: true, picName: 'hình', pts: o.pts, prompt: o.prompt, html: o.html || '', options: shuffle(o.opts.map((t, i) => ({ t, ok: i === 0 }))), explain: o.explain, gen: o.gen });
+  const typeQ = o => ({ kind: 'type', pts: o.pts, prompt: o.prompt, html: o.html || '', answer: o.answer, unit: o.unit, explain: o.explain, gen: o.gen });
+  const slotsQ = o => ({ kind: 'slots', pts: o.pts, prompt: o.prompt, html: o.html || '', tpl: o.tpl, chips: o.chips, slots: o.slots, explain: o.explain, gen: o.gen });
+
+  /* ---------- hình mô hình hạt ---------- */
+  function particles(kind) {
+    const cols = 5, rows = 4, sp = kind === 'solid' ? 17 : 25, r = 7.5, W = 140, H = 112;
+    if (kind === 'gas') {
+      let s = `<svg class="pm" viewBox="0 0 ${W} ${H}" role="img" aria-label="mô hình hạt"><rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="10" fill="#fff" stroke="#2B2A33" stroke-width="3"/>`;
+      const pts = []; let guard = 0;
+      while (pts.length < 6 && guard++ < 400) { const x = 16 + Math.random() * (W - 32), y = 16 + Math.random() * (H - 32); if (pts.every(q => Math.hypot(q[0] - x, q[1] - y) > 36)) pts.push([x, y]); }
+      pts.forEach(q => { s += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" fill="#FF9A5C" stroke="#2B2A33" stroke-width="2"/>`; });
+      return s + '</svg>';
+    }
+    const w = (cols - 1) * sp, h = (rows - 1) * sp, ox = (W - w) / 2, oy = kind === 'solid' ? (H - h) / 2 : (H - h) / 2 + 2;
+    let s = `<svg class="pm" viewBox="0 0 ${W} ${H}" role="img" aria-label="mô hình hạt"><rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="10" fill="#fff" stroke="#2B2A33" stroke-width="3"/>`;
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+      let x = ox + j * sp, y = oy + i * sp;
+      if (kind === 'liquid') { x += (i % 2 ? 6 : -3) + (Math.random() * 7 - 3.5); y += Math.random() * 8 - 4; }
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${kind === 'solid' ? '#6BA8FF' : '#2CC4B3'}" stroke="#2B2A33" stroke-width="2"/>`;
+    }
+    return s + '</svg>';
+  }
+  const tally = n => { let h = ''; for (let i = 0; i < Math.floor(n / 5); i++) h += '<span class="tg">||||</span> '; h += '|'.repeat(n % 5); return `<div class="tallyrow">${h}</div>`; };
+  /* biểu đồ cột đơn giản */
+  function barChart(labels, vals, title) {
+    const W = 300, H = 170, max = Math.max(...vals), top = 28, base = 130, bw = 34, gap = (W - 30 - labels.length * bw) / (labels.length + 1);
+    const col = ['#FF8A3D', '#1FB6A6', '#3B82F6', '#E5484D', '#B07CFF'];
+    let s = `<svg class="bar" viewBox="0 0 ${W} ${H}" role="img" aria-label="biểu đồ cột"><text x="${W / 2}" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#2B2A33">${title}</text><line x1="26" y1="${base}" x2="${W - 4}" y2="${base}" stroke="#2B2A33" stroke-width="2"/><line x1="26" y1="${top}" x2="26" y2="${base}" stroke="#2B2A33" stroke-width="2"/>`;
+    for (let v = 0; v <= max; v += max > 12 ? 5 : 2) { const y = base - v / max * (base - top - 6); s += `<text x="22" y="${y + 4}" text-anchor="end" font-size="10" fill="#555">${v}</text><line x1="26" y1="${y}" x2="${W - 4}" y2="${y}" stroke="#ddd" stroke-width="1"/>`; }
+    labels.forEach((l, i) => { const x = 30 + gap * (i + 1) + bw * i, hh = vals[i] / max * (base - top - 6); s += `<rect x="${x}" y="${base - hh}" width="${bw}" height="${hh}" fill="${col[i % 5]}" stroke="#2B2A33" stroke-width="2"/><text x="${x + bw / 2}" y="${base + 14}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2A33">${l}</text>`; });
+    return s + '</svg>';
+  }
+
+  root.GEN = { TRAMS: [], BANKS: {}, H: { rnd, pick, shuffle, uniq, mcqQ, tfQ, picQ, typeQ, slotsQ, particles, barChart, tally } };
+  GEN.makeRound = function (id, team, seen) {
+    seen = seen || [];
+    const t = GEN.TRAMS.find(x => x.id === id);
+    const cand = {};
+    const add = (f, src) => { try { const q = f(); if (q && q.id && !cand[q.id]) { q.src = q.src || ''; q._grp = src; cand[q.id] = q; } } catch (e) { } };
+    if (t.mix) t.mix.forEach(tid => { const b = GEN.TRAMS.find(x => x.id === tid).bank; for (let r = 0; r < 3; r++) b.forEach(f => add(f, tid)); });
+    else for (let r = 0; r < 8; r++) t.bank.forEach(f => add(f, id));
+    let all = Object.values(cand);
+    const seenSet = new Set(seen);
+    const fresh = shuffle(all.filter(q => !seenSet.has(q.id))), old = shuffle(all.filter(q => seenSet.has(q.id)));
+    let pool = fresh.concat(old);
+    if (t.mix) { // chia đều các bài
+      const by = {}; pool.forEach(q => (by[q._grp] = by[q._grp] || []).push(q));
+      const keys = shuffle(Object.keys(by)), out = [];
+      for (let i = 0; out.length < 60 && keys.some(k => by[k].length); i++) { const k = keys[i % keys.length]; if (by[k].length) out.push(by[k].shift()); }
+      pool = out;
+    }
+    const N = 10;
+    if (!team) {
+      const hard = pool.filter(q => q.pts === 100), easy = pool.filter(q => q.pts !== 100);
+      const nh = Math.min(hard.length, Math.max(3, Math.round(N * 0.35))), pick10 = hard.slice(0, nh).concat(easy.slice(0, N - nh));
+      const rest = pool.filter(q => !pick10.includes(q)); while (pick10.length < N && rest.length) pick10.push(rest.shift());
+      return shuffle(pick10).slice(0, N);
+    }
+    const by = {}; pool.forEach(q => (by[q.pts] = by[q.pts] || []).push(q));
+    const out = [];
+    while (out.length < N) {
+      const ok = Object.keys(by).filter(k => by[k].length >= 2);
+      if (!ok.length) break;
+      const kk = pick(ok); out.push(by[kk].shift(), by[kk].shift());
+    }
+    return out;
+  };
+  GEN.qKey = q => q.gen || ('B:' + q.id);
+  if (typeof module !== 'undefined') module.exports = root.GEN;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* Trạm 1–7 – Toán 3, Bài 10.1 Khả năng xảy ra của biến cố */
+(function () {
+  const { rnd, pick, shuffle, uniq, mcqQ, tfQ, picQ, typeQ, slotsQ } = GEN.H;
+  const INK = '#2B2A33';
+  const PH = ['Không có khả năng', 'Khả năng thấp', '50-50 cơ hội', 'Khả năng cao', 'Chắc chắn'];
+  const phraseOf = (k, n) => k === 0 ? PH[0] : k === n ? PH[4] : 2 * k === n ? PH[2] : 2 * k < n ? PH[1] : PH[3];
+  const low = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const withSrc = (f, src) => () => { const q = f(); q.src = src; return q; };
+  const ids = (q, id) => { q.id = id; return q; };
+  const wrongPh = (c, n = 3) => shuffle(PH.filter(x => x !== c)).slice(0, n);
+  const phQ = (o) => { const q = mcqQ({ pts: o.pts, prompt: o.prompt, html: o.html, correct: o.ph, wrong: wrongPh(o.ph), explain: o.explain, gen: o.gen }); q.id = o.id; return q; };
+
+  /* ---------- hình vẽ ---------- */
+  function shape(s, x, y, r) {
+    const st = `fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"`;
+    if (s === 'circ') return `<circle cx="${x}" cy="${y}" r="${r * .85}" ${st}/>`;
+    if (s === 'sq') return `<rect x="${x - r * .8}" y="${y - r * .8}" width="${r * 1.6}" height="${r * 1.6}" ${st}/>`;
+    if (s === 'tri') return `<polygon points="${x},${y - r} ${x + r * .95},${y + r * .75} ${x - r * .95},${y + r * .75}" ${st}/>`;
+    let p = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; p += (x + rr * Math.cos(a)).toFixed(1) + ',' + (y + rr * Math.sin(a)).toFixed(1) + ' '; }
+    return `<polygon points="${p}" ${st}/>`;
+  }
+  const BALL = { do: '#E5484D', trang: '#FFFFFF', den: '#2B2A33', xanh: '#3B82F6', vang: '#F7C531', luc: '#2FA84F' };
+  const POS = [[44, 68], [65, 68], [86, 68], [44, 89], [65, 89], [86, 89], [44, 109], [65, 109], [86, 109]];
+  function bag(items, label) {
+    let s = `<svg class="bag" viewBox="0 0 130 130" role="img" aria-label="túi bóng"><path d="M30 46 C8 70 6 108 28 118 C48 126 82 126 102 118 C124 108 122 70 100 46 Z" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M42 46 Q48 30 38 22 L56 30 Q65 20 74 30 L92 22 Q82 30 88 46" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M40 47 Q65 55 90 47" stroke="${INK}" stroke-width="4" fill="none"/>`;
+    const pos = shuffle(POS.slice(0, Math.max(items.length, 1) > 6 ? 9 : 6)).slice(0, items.length);
+    items.forEach((it, i) => {
+      const [x, y] = pos[i];
+      if (it.shape) s += `<circle cx="${x}" cy="${y}" r="10" fill="#cfcfd6" stroke="${INK}" stroke-width="1.5"/>` + shape(it.shape, x, y, 6.5);
+      else s += `<circle cx="${x}" cy="${y}" r="9.5" fill="${BALL[it.color]}" stroke="${INK}" stroke-width="2"/>`;
+    });
+    if (label) s += `<text x="8" y="16" font-size="17" font-weight="800" fill="#E5484D">${label}</text>`;
+    return s + '</svg>';
+  }
+  const COL = { do: '#E5484D', xanh: '#3B82F6', vang: '#F7C531', luc: '#2FA84F', tim: '#8E5CD9' };
+  const CNAME = { do: 'đỏ', xanh: 'xanh dương', vang: 'vàng', luc: 'xanh lá', tim: 'tím' };
+  function spinner(cols, label) {
+    const n = cols.length, R = 52, cx = 60, cy = 60;
+    let s = `<svg class="spin" viewBox="0 0 120 130" role="img" aria-label="vòng quay">`;
+    cols.forEach((c, i) => {
+      const a0 = -Math.PI / 2 + i * 2 * Math.PI / n, a1 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / n;
+      const p = a => `${(cx + R * Math.cos(a)).toFixed(1)} ${(cy + R * Math.sin(a)).toFixed(1)}`;
+      s += n === 1 ? `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${COL[c]}" stroke="${INK}" stroke-width="2.5"/>` : `<path d="M${cx} ${cy} L${p(a0)} A${R} ${R} 0 ${n === 2 ? 1 : 0} 1 ${p(a1)} Z" fill="${COL[c]}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    });
+    s += `<polygon points="60,66 54,56 66,56" fill="${INK}"/><circle cx="60" cy="60" r="4" fill="${INK}"/>`;
+    if (label) s += `<text x="60" y="126" text-anchor="middle" font-size="15" font-weight="800" fill="#E5484D">${label}</text>`;
+    return s + '</svg>';
+  }
+  function coins(rs) {
+    const cols = 10, rows = Math.ceil(rs.length / cols);
+    let s = `<svg class="coins" viewBox="0 0 ${cols * 30} ${rows * 30}" role="img" aria-label="các đồng xu">`;
+    rs.forEach((r, i) => {
+      const x = (i % cols) * 30 + 15, y = Math.floor(i / cols) * 30 + 15;
+      s += `<circle cx="${x}" cy="${y}" r="13" fill="#F4C95D" stroke="#B98A1E" stroke-width="2"/>`;
+      s += r === 'N' ? `<circle cx="${x}" cy="${y - 3}" r="4.5" fill="#B98A1E"/><path d="M${x - 8} ${y + 8} Q${x} ${y - 1} ${x + 8} ${y + 8} Z" fill="#B98A1E"/>` : `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#7A5A10">$1</text>`;
+    });
+    return s + '</svg><div class="legend2">Mặt ngửa: hình đầu người · Mặt sấp: ghi $1</div>';
+  }
+  const PIP = { 1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [3, 1], [1, 3], [3, 3]], 5: [[1, 1], [3, 1], [2, 2], [1, 3], [3, 3]], 6: [[1, 1], [1, 2], [1, 3], [3, 1], [3, 2], [3, 3]] };
+  function dice(rs, perRow) {
+    perRow = perRow || 10; const rows = Math.ceil(rs.length / perRow);
+    let s = `<svg class="dice" viewBox="0 0 ${perRow * 34} ${rows * 34}" role="img" aria-label="các lần gieo xúc xắc">`;
+    rs.forEach((v, i) => {
+      const x = (i % perRow) * 34 + 2, y = Math.floor(i / perRow) * 34 + 2;
+      s += `<rect x="${x}" y="${y}" width="30" height="30" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+      PIP[v].forEach(p => { s += `<circle cx="${x + p[0] * 7.5}" cy="${y + p[1] * 7.5}" r="2.3" fill="${INK}"/>`; });
+    });
+    return s + '</svg>';
+  }
+  /* tất / áo / kẹo */
+  function pat(kind, x, y) {
+    let s = `<rect x="${x}" y="${y}" width="34" height="34" rx="6" fill="${kind === 'tron' ? '#9ED8C8' : '#fff'}" stroke="${INK}" stroke-width="2"/>`;
+    if (kind === 'soc') for (let i = 0; i < 4; i++) s += `<rect x="${x + 3}" y="${y + 5 + i * 8}" width="28" height="4" fill="#E5484D"/>`;
+    if (kind === 'cham') [[10, 10], [24, 10], [10, 24], [24, 24], [17, 17]].forEach(p => { s += `<circle cx="${x + p[0]}" cy="${y + p[1]}" r="3" fill="#3B82F6"/>`; });
+    if (kind === 'o') for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if ((i + j) % 2 === 0) s += `<rect x="${x + 4 + i * 9}" y="${y + 4 + j * 9}" width="9" height="9" fill="#8E5CD9"/>`;
+    return s;
+  }
+  const PNAME = { soc: 'kẻ sọc', cham: 'chấm bi', o: 'kẻ ô vuông', tron: 'màu trơn' };
+  function tiles(list) {
+    const per = 6, rows = Math.ceil(list.length / per);
+    let s = `<svg class="tiles" viewBox="0 0 ${per * 40} ${rows * 40}" role="img" aria-label="các chiếc tất">`;
+    list.forEach((k, i) => { s += pat(k, (i % per) * 40 + 3, Math.floor(i / per) * 40 + 3); });
+    return s + '</svg>';
+  }
+  function shirt(x, y, o, k) {
+    const c = o.fill || '#9ED8C8', lw = o.long ? 15 : 7;
+    let s = `<path d="M${x + 14} ${y} L${x + 28} ${y + 4} Q${x + 36} ${y + 9} ${x + 44} ${y + 4} L${x + 58} ${y} L${x + 58 + lw} ${y + 8 + (o.long ? 26 : 0)} L${x + 50 + lw * .4} ${y + 13 + (o.long ? 22 : 0)} L${x + 50} ${y + 46} L${x + 22} ${y + 46} L${x + 22 - 0} ${y + 13 + (o.long ? 22 : 0)} L${x + 14 - lw * .1} ${y + 9 + (o.long ? 24 : 0)} L${x + 7 - lw * .5 + 0} ${y + 8 + (o.long ? 26 : 0)} Z" fill="${c}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+    if (o.btn) for (let i = 0; i < 3; i++) s += `<circle cx="${x + 36}" cy="${y + 12 + i * 11}" r="2.2" fill="${INK}"/>`;
+    if (o.dot) [[28, 24], [44, 22], [36, 35], [27, 38], [46, 37]].forEach(p => { s += `<circle cx="${x + p[0]}" cy="${y + p[1]}" r="2.6" fill="#fff" stroke="${INK}" stroke-width="1"/>`; });
+    return s;
+  }
+  function shirts(list) {
+    let s = `<svg class="shirts" viewBox="0 0 ${list.length * 76 + 6} 64" role="img" aria-label="các chiếc áo">`;
+    list.forEach((o, i) => { s += shirt(i * 76 - 4, 6, o); });
+    return s + '</svg>';
+  }
+  function candies(list) {
+    const per = 5; const rows = Math.ceil(list.length / per);
+    let s = `<svg class="jar" viewBox="0 0 ${per * 34 + 14} ${rows * 32 + 24}" role="img" aria-label="lọ kẹo"><rect x="4" y="14" width="${per * 34 + 6}" height="${rows * 32 + 8}" rx="14" fill="#E8F5F7" stroke="${INK}" stroke-width="2.5"/><rect x="${per * 17 - 10}" y="2" width="44" height="12" rx="4" fill="#7FC9D1" stroke="${INK}" stroke-width="2"/>`;
+    list.forEach((c, i) => { const x = (i % per) * 34 + 24, y = Math.floor(i / per) * 32 + 34; s += `<ellipse cx="${x}" cy="${y}" rx="13" ry="10" fill="${COL[c]}" stroke="${INK}" stroke-width="2"/><ellipse cx="${x - 4}" cy="${y - 3}" rx="4" ry="2.5" fill="#fff" opacity=".6"/>`; });
+    return s + '</svg>';
+  }
+  const tallyTable = (rows, head) => `<table class="tbl2"><tr><th>${head[0]}</th><th>${head[1]}</th></tr>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+  const count = (arr, f) => arr.filter(f).length;
+
+  /* ---------- động cơ câu đúng/sai về khả năng ---------- */
+  function sentence(ph, who, feat) {
+    if (ph === 'Chắc chắn') return `Chắc chắn ${who} sẽ lấy ra ${feat}.`;
+    if (ph === 'Không có khả năng') return `Không có khả năng ${who} sẽ lấy ra ${feat}.`;
+    if (ph === 'Khả năng thấp') return `Có khả năng thấp ${who} sẽ lấy ra ${feat}.`;
+    if (ph === 'Khả năng cao') return `Có khả năng cao ${who} sẽ lấy ra ${feat}.`;
+    if (ph === '50-50 cơ hội') return `Có 50-50 cơ hội ${who} sẽ lấy ra ${feat}.`;
+    return `Có thể ${who} sẽ lấy ra ${feat}.`;
+  }
+  const truth = (ph, k, n) => ph === 'Có thể' ? k > 0 : phraseOf(k, n) === ph;
+  /* world: {items:[...], feats:[{name,test}], who, html, sig} */
+  function tfFrom(w, pts, gen, srcTag) {
+    const f = pick(w.feats), k = count(w.items, f.test), n = w.items.length;
+    const wantTrue = Math.random() < .5;
+    const cand = shuffle(PH.concat(['Có thể'])), phs = cand.filter(p => truth(p, k, n) === wantTrue);
+    const ph = phs.length ? phs[0] : cand[0], ok = truth(ph, k, n);
+    const q = tfQ({ pts, prompt: 'Đúng hay sai? ' + sentence(ph, w.who, f.name), html: w.html, ok, explain: `Có ${k}/${n} ${w.unit} ${f.name.replace(/^(tất|áo|kẹo) /, '')}, nên khả năng là “${low(phraseOf(k, n))}”.`, gen });
+    q.id = 'tf:' + w.sig + ':' + f.name + ':' + ph; if (srcTag) q.src = srcTag; return q;
+  }
+  function socks() {
+    const kinds = shuffle(['soc', 'cham', 'o', 'tron']), n = rnd(5, 8), list = [];
+    const k0 = rnd(2, 3); const ks = kinds.slice(0, k0); ks.forEach(k => list.push(k));
+    while (list.length < n) list.push(pick(ks.length > 2 && Math.random() < .3 ? kinds : ks));
+    const items = shuffle(list);
+    return { items, feats: kinds.map(k => ({ name: 'tất ' + PNAME[k], test: x => x === k })), who: 'Malik', unit: 'chiếc tất', html: tiles(items), sig: 's' + items.join(',') };
+  }
+  function shirtWorld() {
+    const items = []; const fills = ['#9BD36B', '#6CB6C9', '#F5B84B', '#E0507F', '#8B93D8'];
+    for (let i = 0; i < 5; i++) items.push({ fill: fills[i], btn: Math.random() < .5, dot: Math.random() < .4, long: Math.random() < .45 });
+    return { items, feats: [{ name: 'áo có cúc', test: o => o.btn }, { name: 'áo không có cúc', test: o => !o.btn }, { name: 'áo chấm bi', test: o => o.dot }, { name: 'áo dài tay', test: o => o.long }, { name: 'áo ngắn tay', test: o => !o.long }], who: 'Leo', unit: 'chiếc áo', html: shirts(items), sig: 'a' + items.map(o => +o.btn + '' + +o.dot + +o.long).join('') };
+  }
+  function jarWorld() {
+    const cs = shuffle(['do', 'vang', 'xanh', 'luc']).slice(0, rnd(2, 4)), items = []; cs.forEach(c => items.push(c));
+    while (items.length < 10) items.push(pick(Math.random() < .5 ? [cs[0], cs[0], cs[1]] : cs));
+    const it = shuffle(items);
+    return { items: it, feats: ['do', 'vang', 'xanh', 'luc'].map(c => ({ name: 'kẹo màu ' + CNAME[c], test: x => x === c })), who: 'Beth', unit: 'chiếc kẹo', html: candies(it), sig: 'j' + it.join(',') };
+  }
+
+  /* ---------- sự kiện hằng ngày ---------- */
+  const EV = [
+    ['Hôm nay mặt trời sẽ lặn.', 4, 'SBT tr.107'], ['Em thả một chiếc bánh xuống và nó bay lên trời.', 0], ['Em sẽ tìm được cỏ bốn lá.', 1], ['Em sẽ cao lên trong ba tháng tới.', 3],
+    ['Ngày mai em sẽ biến thành một con cá.', 0], ['Hôm nay em sẽ gặp một con khủng long ở trường.', 0], ['Ngày mai em sẽ trở nên nổi tiếng.', 1], ['Em tung đồng xu một lần và được mặt sấp.', 2],
+    ['Em tung xúc xắc một lần và được mặt có số chấm chẵn.', 2], ['Sau thứ Sáu sẽ là thứ Bảy.', 4], ['Ngày mai mặt trời sẽ mọc ở hướng đông.', 4], ['Em tung xúc xắc và được mặt có 7 chấm.', 0],
+    ['Em tung xúc xắc và được mặt có ít hơn 7 chấm.', 4], ['Em tung xúc xắc và được mặt có 6 chấm.', 1], ['Em tung xúc xắc và được mặt có số chấm lẻ.', 2], ['Em lấy quả táo đỏ từ chiếc túi chỉ có một quả táo đỏ và một quả táo xanh (không nhìn).', 2],
+    ['Em lấy một quả bóng đen từ túi chỉ có bóng trắng.', 0], ['Em lấy một quả bóng đỏ từ túi chỉ có bóng đỏ.', 4], ['Một chú chó sẽ biết nói tiếng Việt vào ngày mai.', 0], ['Em ăn kẹo và kẹo có vị ngọt.', 3]
+  ];
+  const evPool = (idp, pts, make) => () => { const e = pick(EV), q = make(e); q.id = idp + ':' + e[0]; q.pts = pts; q.gen = '10.1.a'; return q; };
+  const A = [];
+  A.push(evPool('e1', 50, e => mcqQ({ prompt: 'Chọn từ chỉ khả năng phù hợp: ' + e[0], correct: PH[e[1]], wrong: wrongPh(PH[e[1]]), explain: `“${e[0]}” — ${low(PH[e[1]])}.` })));
+  A.push(evPool('e2', 100, e => mcqQ({ prompt: 'Biến cố nào sau đây có cùng khả năng với “' + e[0].replace(/\.$/, '') + '”?', correct: (() => { const same = EV.filter(x => x[1] === e[1] && x[0] !== e[0]); return same.length ? pick(same)[0] : 'Sau thứ Sáu sẽ là thứ Bảy.'; })(), wrong: [], explain: '' })));
+  A.pop();
+  A.push(() => { const e = pick(EV), ph = Math.random() < .5 ? PH[e[1]] : pick(PH.filter(x => x !== PH[e[1]])), q = tfQ({ pts: 50, prompt: `Đúng hay sai? “${e[0].replace(/\.$/, '')}” — ${low(ph)}.`, ok: ph === PH[e[1]], explain: `Đúng là: ${low(PH[e[1]])}.`, gen: '10.1.a' }); q.id = 'e3:' + e[0] + ph; return q; });
+  A.push(() => { /* nối 3 biến cố với từ chỉ khả năng (phiếu tuần 18, SBT bài 1) */
+    const chosen = shuffle(uniq(EV.map(e => e[1]))).slice(0, 3), evs = chosen.map(c => pick(EV.filter(e => e[1] === c)));
+    const order = chosen, chips = PH.map((p, i) => ({ id: 'p' + i, html: p })), tpl = evs.map((e, i) => `<div class="mt">${e[0]} → {{${i}}}</div>`).join('');
+    const q = slotsQ({ pts: 100, prompt: 'Kéo từ chỉ khả năng vào đúng biến cố.', tpl, chips, slots: order.map(c => ({ expect: 'p' + c })), explain: evs.map((e, i) => `${e[0]} → ${low(PH[order[i]])}`).join('; '), gen: '10.1.a' });
+    q.id = 'e4:' + evs.map(e => e[0]).join('|'); q.src = 'Phiếu tuần 18 · Câu 1'; return q;
+  });
+  A.push(() => { const k = pick(['Hôm nay em sẽ gặp khủng long ở trường.', 'Em tung đồng xu một lần, nó xuất hiện mặt sấp.', 'Mặt trời sẽ lặn hôm nay.']); const m = { 'Hôm nay em sẽ gặp khủng long ở trường.': 0, 'Em tung đồng xu một lần, nó xuất hiện mặt sấp.': 2, 'Mặt trời sẽ lặn hôm nay.': 4 }; const q = mcqQ({ pts: 50, prompt: k, correct: PH[m[k]], wrong: wrongPh(PH[m[k]]), explain: low(PH[m[k]]) + '.', gen: '10.1.a' }); q.id = 'e5:' + k; q.src = 'Phiếu tuần 18 · Câu 1'; return q; });
+  A.push(() => { const ph = pick(PH), same = EV.filter(e => PH[e[1]] === ph), e = pick(same), wr = shuffle(EV.filter(x => PH[x[1]] !== ph)).slice(0, 3).map(x => x[0]); const q = mcqQ({ pts: 100, prompt: `Biến cố nào dưới đây có khả năng “${low(ph)}”?`, correct: e[0], wrong: wr, explain: `${e[0]} — ${low(ph)}.`, gen: '10.1.a' }); q.id = 'e6:' + ph + e[0]; return q; });
+  A.push(() => { const ph = pick([1, 3, 4]); const q = mcqQ({ pts: 50, prompt: 'Từ nào chỉ khả năng chắc chắn xảy ra?', correct: 'Chắc chắn', wrong: ['Không có khả năng', 'Khả năng thấp', '50-50 cơ hội'], explain: 'Chắc chắn là chắc chắn xảy ra.', gen: '10.1.a' }); q.id = 'e7:' + ph; q.id = 'e7'; return q; });
+  A.push(() => { const q = mcqQ({ pts: 50, prompt: 'Từ nào dùng khi biến cố không thể xảy ra?', correct: 'Không có khả năng', wrong: ['Khả năng thấp', '50-50 cơ hội', 'Khả năng cao'], explain: 'Biến cố không thể xảy ra: không có khả năng.', gen: '10.1.a' }); q.id = 'e8'; return q; });
+  A.push(() => { const q = mcqQ({ pts: 50, prompt: 'Khi tung đồng xu, khả năng ra mặt ngửa và khả năng ra mặt sấp là…', correct: '50-50 cơ hội', wrong: ['không có khả năng', 'khả năng thấp', 'chắc chắn'], explain: 'Đồng xu có hai mặt, mỗi mặt có 50-50 cơ hội.', gen: '10.1.a' }); q.id = 'e9'; return q; });
+  A.push(() => { const q = mcqQ({ pts: 100, prompt: 'Xếp các từ chỉ khả năng từ thấp đến cao, bạn nào đúng?', correct: 'Không có khả năng – Khả năng thấp – 50-50 cơ hội – Khả năng cao – Chắc chắn', wrong: ['Chắc chắn – Khả năng cao – 50-50 cơ hội – Khả năng thấp – Không có khả năng', 'Khả năng thấp – Không có khả năng – Khả năng cao – 50-50 cơ hội – Chắc chắn', 'Không có khả năng – 50-50 cơ hội – Khả năng thấp – Chắc chắn – Khả năng cao'], explain: 'Từ thấp đến cao: không có khả năng, khả năng thấp, 50-50 cơ hội, khả năng cao, chắc chắn.', gen: '10.1.a' }); q.id = 'e10'; return q; });
+  A.push(() => { const q = slotsQ({ pts: 100, prompt: 'Kéo các từ vào chỗ trống, theo thứ tự từ KHẢ NĂNG THẤP NHẤT đến CAO NHẤT.', tpl: '{{0}} → {{1}} → {{2}} → {{3}} → {{4}}', chips: PH.map((p, i) => ({ id: 'p' + i, html: p })), slots: PH.map((p, i) => ({ expect: 'p' + i })), explain: 'Không có khả năng → Khả năng thấp → 50-50 cơ hội → Khả năng cao → Chắc chắn.', gen: '10.1.a' }); q.id = 'e11'; return q; });
+  A.push(() => { const m = [['Mặt trời sẽ mọc ở hướng đông ngày mai.', 'Chắc chắn'], ['Em sẽ tung đồng xu và được mặt ngửa.', '50-50 cơ hội'], ['Em gặp một con rồng thật ở trường.', 'Không có khả năng']]; const e = pick(m), q = tfQ({ pts: 50, prompt: `Đúng hay sai? “${e[0].replace(/\.$/, '')}” có khả năng: ${low(e[1])}.`, ok: true, explain: 'Đúng rồi.', gen: '10.1.a' }); q.id = 'e12:' + e[0]; return q; });
+  const K1 = A.filter(f => { try { return f().id; } catch (e) { return false; } });
+
+  /* ---------- Trạm 2: túi bóng ---------- */
+  const SH = ['star', 'tri', 'sq', 'circ'], SHN = { star: 'ngôi sao', tri: 'tam giác', sq: 'hình vuông', circ: 'hình tròn' };
+  function bagSet(target, n) { // n túi, mỗi túi có tỉ lệ target khác nhau
+    for (let g = 0; g < 200; g++) {
+      const bs = [];
+      for (let i = 0; i < n; i++) { const t = rnd(3, 7), k = rnd(0, t), items = []; for (let j = 0; j < t; j++) items.push({ shape: j < k ? target : pick(SH.filter(s => s !== target)) }); bs.push({ items: shuffle(items), k, t }); }
+      const fr = bs.map(b => b.k / b.t); if (new Set(fr).size === n) return bs;
+    }
+    return null;
+  }
+  const bagQs = [];
+  [3, 4].forEach(nb => ['cao nhất', 'thấp nhất'].forEach(dir => bagQs.push(() => {
+    const target = pick(SH), bs = bagSet(target, nb); if (!bs) return null;
+    const fr = bs.map(b => b.k / b.t), best = dir === 'cao nhất' ? Math.max(...fr) : Math.min(...fr), ci = fr.indexOf(best);
+    const lab = 'ABCDE'.slice(0, nb).split('');
+    const q = picQ({ pts: nb === 4 ? 100 : 50, prompt: `Người lấy được quả bóng hình ${SHN[target]} sẽ chiến thắng. Chọn túi có khả năng thắng ${dir}.`, opts: [bag(bs[ci].items)].concat(bs.filter((_, i) => i !== ci).map(b => bag(b.items))), explain: `Túi này có ${bs[ci].k}/${bs[ci].t} quả bóng hình ${SHN[target]}, tỉ lệ ${dir}.`, gen: '10.1.a' });
+    q.id = 'b1:' + target + dir + bs.map(b => b.k + '/' + b.t).join(','); q.src = 'SBT tr.109 · Bài 5'; return q;
+  })));
+  const bagPhrase = () => { const target = pick(SH), t = rnd(2, 7), k = pick([0, 1, Math.floor(t / 2), t - 1, t].filter((v, i, a) => v >= 0 && v <= t)), items = []; for (let j = 0; j < t; j++) items.push({ shape: j < k ? target : pick(SH.filter(s => s !== target)) }); const q = phQ({ pts: 50, prompt: `Em lấy ngẫu nhiên một quả bóng từ túi này. Khả năng lấy được quả bóng hình ${SHN[target]} là gì?`, html: bag(shuffle(items)), ph: phraseOf(k, t), explain: `Có ${k}/${t} quả bóng hình ${SHN[target]}: ${low(phraseOf(k, t))}.`, gen: '10.1.a', id: 'b2:' + target + k + '/' + t + Math.random().toString(36).slice(2, 4) }); return q; };
+  const colorBag = (mode) => () => {
+    const cs = shuffle(['do', 'trang', 'den']), cn = { do: 'đỏ', trang: 'trắng', den: 'đen' };
+    const a = rnd(1, 3), b = rnd(1, 3); let na = a, nb = b, nc = 0; if (mode === 'none') nc = 0; const cnt = { [cs[0]]: na, [cs[1]]: nb, [cs[2]]: 0 };
+    if (mode === 'high') { if (na <= nb) na = nb + rnd(1, 2); cnt[cs[0]] = na; cnt[cs[1]] = nb; if (nb === 0) cnt[cs[1]] = 1; }
+    const items = []; Object.keys(cnt).forEach(c => { for (let i = 0; i < cnt[c]; i++) items.push({ color: c }); });
+    const total = items.length; let q;
+    if (mode === 'high') { const top = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x]); if (cnt[top[0]] === cnt[top[1]]) return null; q = mcqQ({ pts: 50, prompt: 'Có khả năng cao lấy được quả bóng màu ___ ra khỏi túi.', html: bag(shuffle(items)), correct: cn[top[0]], wrong: cs.map(c => cn[c]), explain: `Màu ${cn[top[0]]} có nhiều bóng nhất.`, gen: '10.1.a' }); }
+    if (mode === 'low') { const pos = Object.keys(cnt).filter(c => cnt[c] > 0).sort((x, y) => cnt[x] - cnt[y]); if (pos.length < 2 || cnt[pos[0]] === cnt[pos[1]]) return null; q = mcqQ({ pts: 100, prompt: 'Có khả năng thấp lấy được quả bóng màu ___ ra khỏi túi.', html: bag(shuffle(items)), correct: cn[pos[0]], wrong: cs.map(c => cn[c]), explain: `Màu ${cn[pos[0]]} có ít bóng nhất (nhưng vẫn có).`, gen: '10.1.a' }); }
+    if (mode === 'none') { q = mcqQ({ pts: 50, prompt: 'Không thể lấy được quả bóng màu ___ ra khỏi túi.', html: bag(shuffle(items)), correct: cn[cs[2]], wrong: [cn[cs[0]], cn[cs[1]]], explain: `Trong túi không có bóng màu ${cn[cs[2]]}.`, gen: '10.1.a' }); }
+    q.id = 'b3:' + mode + JSON.stringify(cnt); q.src = 'SBT tr.107 · Bài 2'; return q;
+  };
+  const bagOrder = () => {
+    const target = pick(SH), bs = bagSet(target, 3); if (!bs) return null;
+    const lab = ['A', 'B', 'C'], html = '<div class="bagrow">' + bs.map((b, i) => bag(b.items, lab[i])).join('') + '</div>';
+    const ord = [0, 1, 2].sort((x, y) => bs[y].k / bs[y].t - bs[x].k / bs[x].t);
+    const q = slotsQ({ pts: 100, prompt: `Xếp các túi theo khả năng lấy được quả bóng hình ${SHN[target]}, từ CAO đến THẤP.`, html, tpl: 'Cao nhất {{0}} → {{1}} → {{2}} Thấp nhất', chips: lab.map((l, i) => ({ id: 'l' + i, html: l })), slots: ord.map(i => ({ expect: 'l' + i })), explain: ord.map(i => `${lab[i]} (${bs[i].k}/${bs[i].t})`).join(' > '), gen: '10.1.a' });
+    q.id = 'b4:' + target + bs.map(b => b.k + '/' + b.t).join(','); q.src = 'Phiếu tuần 18 · Câu 3 · SBT tr.112 · Bài 8'; return q;
+  };
+  const bagMost = () => { const target = pick(SH), t = rnd(4, 8), items = []; const k = rnd(0, t); for (let j = 0; j < t; j++) items.push({ shape: j < k ? target : pick(SH.filter(s => s !== target)) }); const q = tfQ({ pts: 50, prompt: `Đúng hay sai? Trong túi này, ${k > t / 2 ? 'khả năng lấy được' : 'chắc chắn lấy được'} quả bóng hình ${SHN[target]} ${k > t / 2 ? 'là cao' : ''}.`, html: bag(shuffle(items)), ok: k > t / 2 && k < t || (k === t && false), explain: `Có ${k}/${t} quả hình ${SHN[target]}.`, gen: '10.1.a' }); q.id = 'b5:' + target + k + '/' + t + Math.random().toString(36).slice(2, 4); return q; };
+  const K2 = [bagPhrase, bagPhrase, bagPhrase, colorBag('high'), colorBag('low'), colorBag('none'), bagOrder, bagOrder].concat(bagQs);
+
+  /* ---------- Trạm 3: vòng quay ---------- */
+  function spinCols(nSlices, redN) { const others = shuffle(['xanh', 'vang', 'luc', 'tim']), c = []; for (let i = 0; i < redN; i++) c.push('do'); while (c.length < nSlices) c.push(others[(c.length - redN) % 3]); return shuffle(c); }
+  const spinPhrase = () => { const n = pick([2, 3, 4, 5, 6]), r = rnd(0, n); const cols = spinCols(n, r); const q = phQ({ pts: n > 4 ? 100 : 50, prompt: 'Khả năng quay vào ô màu đỏ là gì?', html: spinner(cols), ph: phraseOf(r, n), explain: `Có ${r}/${n} ô màu đỏ: ${low(phraseOf(r, n))}.`, gen: '10.1.a', id: 'c1:' + cols.join('') }); q.src = 'SHS tr.120 · Bài 4'; return q; };
+  const spinColour = () => { const n = pick([3, 4, 5, 6]), cs = shuffle(['do', 'xanh', 'vang', 'luc', 'tim']).slice(0, rnd(2, 3)), cols = []; for (let i = 0; i < n; i++) cols.push(cs[i % cs.length]); const sh = shuffle(cols), tc = pick(['do', 'xanh', 'vang', 'luc', 'tim']), k = count(sh, x => x === tc); const q = phQ({ pts: 50, prompt: `Khả năng quay vào ô màu ${CNAME[tc]} là gì?`, html: spinner(sh), ph: phraseOf(k, n), explain: `Có ${k}/${n} ô màu ${CNAME[tc]}: ${low(phraseOf(k, n))}.`, gen: '10.1.a', id: 'c2:' + sh.join('') + tc }); q.src = 'SHS tr.120 · Bài 4'; return q; };
+  const spinAny = () => { const n = rnd(2, 6), cols = spinCols(n, rnd(0, n)); const q = phQ({ pts: 50, prompt: 'Khả năng quay vào một ô có màu (bất kỳ màu nào) là gì?', html: spinner(cols), ph: 'Chắc chắn', explain: 'Ô nào cũng có màu nên chắc chắn.', gen: '10.1.a', id: 'c3:' + cols.join('') }); q.src = 'SHS tr.120 · Bài 4'; return q; };
+  const spinCompare = () => {
+    for (let g = 0; g < 100; g++) { const na = rnd(3, 6), nb = rnd(3, 6), ra = rnd(0, na), rb = rnd(0, nb); if (ra / na === rb / nb) continue; const A = spinCols(na, ra), B = spinCols(nb, rb), better = ra / na > rb / nb ? 'Vòng quay A' : 'Vòng quay B';
+      const q = mcqQ({ pts: 100, prompt: 'Em dễ quay vào ô màu đỏ hơn ở vòng quay A hay vòng quay B?', html: '<div class="bagrow">' + spinner(A, 'A') + spinner(B, 'B') + '</div>', correct: better, wrong: [better === 'Vòng quay A' ? 'Vòng quay B' : 'Vòng quay A', 'Hai vòng quay như nhau'], explain: `A có ${ra}/${na} ô đỏ, B có ${rb}/${nb} ô đỏ.`, gen: '10.1.a' }); q.id = 'c4:' + A.join('') + B.join(''); q.src = 'SHS tr.116 · Bắt đầu nào'; return q; } return null;
+  };
+  const spinFrom = () => { /* chọn vòng quay hợp với biến cố */ const cases = [['Vòng quay nào chắc chắn quay vào màu đỏ?', 'all'], ['Vòng quay nào không có khả năng quay vào màu đỏ?', 'none'], ['Vòng quay nào có 50-50 cơ hội quay vào màu đỏ?', 'half']]; const c = pick(cases), n = pick([2, 4, 6]);
+    const mk = k => spinCols(n, k), good = c[1] === 'all' ? n : c[1] === 'none' ? 0 : n / 2, others = shuffle([0, 1, n / 2, n - 1, n].filter(x => x !== good && x >= 0 && x <= n)).slice(0, 3);
+    if (others.length < 3) return null; const q = picQ({ pts: 50, prompt: c[0], opts: [spinner(mk(good))].concat(others.map(k => spinner(mk(k)))), explain: 'Đếm số ô đỏ so với tổng số ô.', gen: '10.1.a' }); q.id = 'c5:' + c[1] + n + Math.random().toString(36).slice(2, 4); return q; };
+  const jessQ = () => {
+    for (let g = 0; g < 50; g++) { const cs = ['do', 'xanh', 'vang', 'luc', 'tim'], cnt = cs.map(() => rnd(8, 16)), z = rnd(0, 4); cnt[z] = 0; const rows = cs.map((c, i) => [CNAME[c], cnt[i] ? `<span class="tg">${cnt[i]}</span>` : '0']); const mx = Math.max(...cnt); if (cnt.filter(x => x === mx).length > 1) continue;
+      const q = mcqQ({ pts: 100, prompt: 'Jess quay vòng quay 50 lần và ghi kết quả. Vòng quay của Jess nhiều khả năng KHÔNG có ô màu nào?', html: tallyTable(rows, ['Màu', 'Số lần']), correct: CNAME[cs[z]], wrong: shuffle(cs.filter((_, i) => i !== z)).slice(0, 3).map(c => CNAME[c]), explain: `Màu ${CNAME[cs[z]]} quay được 0 lần.`, gen: '10.1.c' }); q.id = 'c6:' + cnt.join(','); q.src = 'SHS tr.120 · Bài 5'; return q; } return null; };
+  const K3 = [spinPhrase, spinPhrase, spinColour, spinColour, spinAny, spinCompare, spinFrom, jessQ];
+
+  /* ---------- Trạm 4: tất, áo, lọ kẹo ---------- */
+  const mkTF = (gw, pts, src) => () => tfFrom(gw(), pts, '10.1.a', src);
+  const K4 = [
+    mkTF(socks, 50, 'SBT tr.109 · Bài 4'), mkTF(socks, 100, 'SBT tr.109 · Bài 4'), mkTF(shirtWorld, 50, 'Phiếu tuần 18 · Câu 2'), mkTF(shirtWorld, 100, 'Phiếu tuần 18 · Câu 2'),
+    mkTF(jarWorld, 50, 'SHS tr.122 · Kiểm tra'), mkTF(jarWorld, 100, 'SHS tr.122 · Kiểm tra'),
+    () => { const w = socks(), f = pick(w.feats), k = count(w.items, f.test), n = w.items.length, q = phQ({ pts: 100, prompt: `Malik lấy ngẫu nhiên một chiếc tất. Khả năng lấy được ${f.name} là gì?`, html: w.html, ph: phraseOf(k, n), explain: `Có ${k}/${n} chiếc ${f.name}: ${low(phraseOf(k, n))}.`, gen: '10.1.a', id: 'd7:' + w.sig + f.name }); q.src = 'SBT tr.109 · Bài 4'; return q; },
+    () => { const w = jarWorld(), f = pick(w.feats), k = count(w.items, f.test), q = phQ({ pts: 50, prompt: `Beth lấy ngẫu nhiên một chiếc kẹo trong lọ. Khả năng lấy được ${f.name} là gì?`, html: w.html, ph: phraseOf(k, 10), explain: `Có ${k}/10 chiếc ${f.name}: ${low(phraseOf(k, 10))}.`, gen: '10.1.a', id: 'd8:' + w.sig + f.name }); q.src = 'SHS tr.122 · Kiểm tra'; return q; },
+    () => { const w = shirtWorld(), f = pick(w.feats), k = count(w.items, f.test), q = phQ({ pts: 50, prompt: `Leo chọn ngẫu nhiên một chiếc áo trong tủ. Khả năng Leo lấy được ${f.name} là gì?`, html: w.html, ph: phraseOf(k, 5), explain: `Có ${k}/5 chiếc ${f.name}: ${low(phraseOf(k, 5))}.`, gen: '10.1.a', id: 'd9:' + w.sig + f.name }); q.src = 'Phiếu tuần 18 · Câu 2'; return q; }
+  ];
+
+  /* ---------- Trạm 5: tung xu, gieo xúc xắc ---------- */
+  const flips = n => { const r = []; for (let i = 0; i < n; i++) r.push(Math.random() < .5 ? 'N' : 'S'); return r; };
+  const rolls = n => { const r = []; for (let i = 0; i < n; i++) r.push(rnd(1, 6)); return r; };
+  const K5 = [
+    () => { const n = pick([10, 20]), r = flips(n), h = count(r, x => x === 'N'), q = typeQ({ pts: 50, prompt: `Otto bấm nút “Búng đồng xu” ${n} lần. Có bao nhiêu lần ra MẶT NGỬA?`, html: coins(r), answer: h, unit: 'lần', explain: `Đếm được ${h} lần mặt ngửa.`, gen: '10.1.b' }); q.id = 'f1:' + r.join(''); q.src = 'SHS tr.119 · Bài 3'; return q; },
+    () => { const n = pick([10, 20]), r = flips(n), s = count(r, x => x === 'S'), q = typeQ({ pts: 50, prompt: `Có bao nhiêu lần đồng xu ra MẶT SẤP (ghi $1)?`, html: coins(r), answer: s, unit: 'lần', explain: `Đếm được ${s} lần mặt sấp.`, gen: '10.1.b' }); q.id = 'f2:' + r.join(''); q.src = 'SHS tr.119 · Bài 3'; return q; },
+    () => { const n = pick([10, 20]), r = flips(n), h = count(r, x => x === 'N'); if (h * 2 === n) return null; const q = mcqQ({ pts: 100, prompt: 'Mặt nào xuất hiện nhiều lần hơn?', html: coins(r), correct: h * 2 > n ? 'Mặt ngửa' : 'Mặt sấp', wrong: [h * 2 > n ? 'Mặt sấp' : 'Mặt ngửa', 'Hai mặt bằng nhau'], explain: `Ngửa ${h} lần, sấp ${n - h} lần.`, gen: '10.1.c' }); q.id = 'f3:' + r.join(''); return q; },
+    () => { const n = pick([10, 20]), r = flips(n), h = count(r, x => x === 'N'), q = typeQ({ pts: 100, prompt: `Mặt ngửa ra ${h} lần. Hỏi mặt sấp ra bao nhiêu lần? (Tổng số lần búng là ${n}.)`, html: coins(r), answer: n - h, unit: 'lần', explain: `${n} − ${h} = ${n - h}.`, gen: '10.1.b' }); q.id = 'f4:' + r.join(''); return q; },
+    () => { const r = flips(60), h = count(r, x => x === 'N'), q = typeQ({ pts: 100, prompt: 'Mỗi bạn trong nhóm búng đồng xu 10 lần, cả nhóm có 60 lần. Có bao nhiêu lần ra mặt ngửa?', html: coins(r), answer: h, unit: 'lần', explain: `Đếm được ${h} lần mặt ngửa.`, gen: '10.1.b' }); q.id = 'f5:' + r.join(''); q.src = 'SHS tr.122 · Bài 2'; return q; },
+    () => { const n = pick([20, 30]), r = rolls(n), v = rnd(1, 6), c = count(r, x => x === v), q = typeQ({ pts: 50, prompt: `Leo mô phỏng ${n} lần gieo xúc xắc. Số chấm ${v} xuất hiện bao nhiêu lần?`, html: dice(r, 10), answer: c, unit: 'lần', explain: `Đếm được ${c} lần ra số ${v}.`, gen: '10.1.b' }); q.id = 'f6:' + r.join('') + v; q.src = 'Phiếu tuần 18 · Câu 4 · SBT tr.108'; return q; },
+    () => { for (let g = 0; g < 50; g++) { const n = pick([20, 30]), r = rolls(n), cn = [1, 2, 3, 4, 5, 6].map(v => count(r, x => x === v)), mx = Math.max(...cn); if (cn.filter(x => x === mx).length > 1) continue; const q = typeQ({ pts: 100, prompt: `Số chấm nào xuất hiện NHIỀU lần nhất trong ${n} lần gieo? (gõ số chấm)`, html: dice(r, 10), answer: cn.indexOf(mx) + 1, unit: 'chấm', explain: `Số ${cn.indexOf(mx) + 1} ra ${mx} lần: nhiều nhất.`, gen: '10.1.c' }); q.id = 'f7:' + r.join(''); q.src = 'Phiếu tuần 18 · Câu 4'; return q; } return null; },
+    () => { for (let g = 0; g < 80; g++) { const n = 30, r = rolls(n), cn = [1, 2, 3, 4, 5, 6].map(v => count(r, x => x === v)), mn = Math.min(...cn); if (cn.filter(x => x === mn).length > 1 || mn === 0) continue; const q = typeQ({ pts: 100, prompt: `Số chấm nào xuất hiện ÍT lần nhất trong ${n} lần gieo? (gõ số chấm)`, html: dice(r, 10), answer: cn.indexOf(mn) + 1, unit: 'chấm', explain: `Số ${cn.indexOf(mn) + 1} chỉ ra ${mn} lần.`, gen: '10.1.c' }); q.id = 'f8:' + r.join(''); q.src = 'Phiếu tuần 18 · Câu 4'; return q; } return null; },
+    () => { const v = pick([1, 2, 3, 4, 5, 6]), q = mcqQ({ pts: 50, prompt: 'Mặt xúc xắc có các số chấm từ 1 đến 6. Không có khả năng gieo ra số chấm nào dưới đây?', correct: pick(['7', '8', '9', '10']), wrong: ['1', '3', '5', '6', '2', '4'], explain: 'Xúc xắc chỉ có từ 1 đến 6 chấm.', gen: '10.1.c' }); q.id = 'f9:' + q.options.map(o => o.t).sort().join(''); q.src = 'SBT tr.108 · Bài 3'; return q; },
+    () => { const m = [['Khả năng gieo ra mặt 7 chấm là gì?', 0], ['Khả năng gieo ra số chấm nhỏ hơn 10 là gì?', 4], ['Khả năng gieo ra số chấm lẻ là gì?', 2], ['Khả năng gieo ra mặt 3 chấm là gì?', 1], ['Khả năng gieo ra số chấm nhỏ hơn 7 là gì?', 4], ['Khả năng gieo ra mặt 8 chấm là gì?', 0], ['Khả năng gieo ra số chấm chẵn là gì?', 2], ['Khả năng gieo ra số chấm lớn hơn 4 là gì?', 1]], e = pick(m), q = phQ({ pts: 100, prompt: e[0], ph: PH[e[1]], explain: `Xúc xắc có 6 mặt: ${low(PH[e[1]])}.`, gen: '10.1.c', id: 'f10:' + e[0] }); q.src = 'SHS tr.121 · Tiếp theo'; return q; },
+    () => { const cs = rolls(10).map(x => x), q = mcqQ({ pts: 100, prompt: 'Gieo xúc xắc 50 lần. Em nghĩ số chấm 1 sẽ xuất hiện khoảng bao nhiêu lần?', correct: 'Khoảng 8 lần', wrong: ['0 lần', 'Khoảng 25 lần', 'Đúng 50 lần'], explain: '50 lần chia cho 6 mặt, mỗi mặt khoảng 8 lần.', gen: '10.1.c' }); q.id = 'f11'; q.src = 'SHS tr.121 · Tiếp theo'; return q; },
+    () => { const n = rnd(10, 20), r = flips(n), h = count(r, x => x === 'N'), rows = [['Mặt ngửa', h], ['Mặt sấp', n - h]], q = typeQ({ pts: 100, prompt: 'Hoàn thành bảng kết quả: số lần ra mặt SẤP là bao nhiêu?', html: coins(r) + tallyTable([['Mặt ngửa', h], ['Mặt sấp', '?']], ['Mặt', 'Tổng']), answer: n - h, unit: 'lần', explain: `${n} − ${h} = ${n - h}.`, gen: '10.1.b' }); q.id = 'f12:' + r.join(''); q.src = 'SHS tr.119 · Bài 3'; return q; }
+  ];
+
+  /* ---------- Trạm 6: thử thách ---------- */
+  const K6 = [
+    () => { const n = 20, r = []; for (let i = 0; i < n; i++) r.push(rnd(1, 10)); const v = rnd(1, 10), c = count(r, x => x === v), q = typeQ({ pts: 50, prompt: `Rose chọn ngẫu nhiên 20 số từ 1 đến 10: ${r.join(', ')}. Số ${v} xuất hiện bao nhiêu lần?`, answer: c, unit: 'lần', explain: `Đếm được ${c} lần.`, gen: '10.1.b' }); q.id = 'g1:' + r.join(',') + v; q.src = 'SBT tr.110 · Bài 6'; return q; },
+    () => { const r = []; for (let i = 0; i < 20; i++) r.push(rnd(1, 10)); const q = mcqQ({ pts: 100, prompt: `Rose chọn ngẫu nhiên các số từ 1 đến 10. Chắc chắn ra một số thấp hơn…`, correct: '11', wrong: ['10', '9', '5'], explain: 'Mọi số từ 1 đến 10 đều thấp hơn 11.', gen: '10.1.c' }); q.id = 'g2'; q.src = 'SBT tr.110 · Bài 6'; return q; },
+    () => { const q = mcqQ({ pts: 50, prompt: 'Rose chọn ngẫu nhiên một số từ 1 đến 10. Khả năng ra số 11 là gì?', correct: 'Không có khả năng', wrong: ['Khả năng thấp', '50-50 cơ hội', 'Chắc chắn'], explain: 'Chỉ có các số từ 1 đến 10 nên không thể ra 11.', gen: '10.1.c' }); q.id = 'g3'; q.src = 'SBT tr.110 · Bài 6'; return q; },
+    () => { const k = rnd(1, 10), q = phQ({ pts: 100, prompt: `Rose chọn ngẫu nhiên một số từ 1 đến 10. Khả năng ra số ${k} là gì?`, ph: 'Khả năng thấp', explain: '10 số, mỗi số chỉ có 1 cơ hội trong 10: khả năng thấp.', gen: '10.1.c', id: 'g4:' + k }); q.src = 'SBT tr.110 · Bài 6'; return q; },
+    () => { const t = rnd(0, 10), dir = pick(['lớn hơn', 'nhỏ hơn']), k = dir === 'lớn hơn' ? 10 - t : t - 1; if (k < 0) return null; const q = phQ({ pts: 100, prompt: `Rose chọn ngẫu nhiên một số từ 1 đến 10. Khả năng ra số ${dir} ${t} là gì?`, ph: phraseOf(k, 10), explain: `Có ${k}/10 số ${dir} ${t}: ${low(phraseOf(k, 10))}.`, gen: '10.1.c', id: 'g5:' + dir + t }); q.src = 'SBT tr.110 · Bài 6'; return q; },
+    () => { const t = rnd(0, 7), dir = pick(['lớn hơn', 'nhỏ hơn']), k = dir === 'lớn hơn' ? 6 - t : t - 1; if (k < 0 || k > 6) return null; const q = phQ({ pts: 100, prompt: `Em gieo một con xúc xắc. Khả năng ra số chấm ${dir} ${t} là gì?`, ph: phraseOf(k, 6), explain: `Có ${k}/6 mặt ${dir} ${t}: ${low(phraseOf(k, 6))}.`, gen: '10.1.c', id: 'g12:' + dir + t }); q.src = 'SHS tr.121 · Tiếp theo'; return q; },
+    () => { const q = tfQ({ pts: 50, prompt: 'Đúng hay sai? Nếu trong túi không có bóng xanh thì không có khả năng lấy được bóng xanh.', ok: true, explain: 'Không có bóng xanh thì không thể lấy được.', gen: '10.1.a' }); q.id = 'g13'; return q; },
+    () => { const q = tfQ({ pts: 50, prompt: 'Đúng hay sai? Túi có 1 quả bóng đỏ và 5 quả bóng xanh, khả năng lấy được bóng đỏ là cao.', ok: false, explain: 'Chỉ có 1 trong 6 quả là bóng đỏ: khả năng thấp.', gen: '10.1.a' }); q.id = 'g14'; return q; },
+    () => { const q = tfQ({ pts: 100, prompt: 'Đúng hay sai? Búng đồng xu 3 lần được 3 mặt ngửa thì lần sau chắc chắn ra mặt sấp.', ok: false, explain: 'Mỗi lần búng, hai mặt vẫn có 50-50 cơ hội.', gen: '10.1.c' }); q.id = 'g15'; return q; },
+    () => { const q = mcqQ({ pts: 100, prompt: 'Bạn An búng đồng xu 10 lần, được 6 lần mặt ngửa và 4 lần mặt sấp. Em nhận xét thế nào?', correct: 'Khả năng ra hai mặt gần bằng nhau, kết quả chỉ chênh một chút', wrong: ['Đồng xu bị hỏng vì ngửa nhiều hơn', 'Lần sau chắc chắn ra mặt sấp', 'Mặt ngửa chắc chắn ra nhiều hơn mặt sấp'], explain: 'Kết quả thí nghiệm có thể chênh lệch một chút, hai mặt vẫn có 50-50 cơ hội.', gen: '10.1.c' }); q.id = 'g16'; q.src = 'SHS tr.121'; return q; },
+    () => { const q = mcqQ({ pts: 100, prompt: 'Để khảo sát khả năng của biến cố bằng thí nghiệm, em nên làm gì?', correct: 'Làm thí nghiệm nhiều lần và ghi kết quả vào bảng', wrong: ['Làm một lần rồi đoán kết quả', 'Chỉ nhìn bạn khác làm rồi kết luận', 'Chọn kết quả mà em thích nhất'], explain: 'Làm nhiều lần và ghi vào bảng giúp nhận xét chính xác hơn.', gen: '10.1.c' }); q.id = 'g17'; q.src = 'SHS tr.121 · Suy nghĩ'; return q; },
+    () => { const q = mcqQ({ pts: 50, prompt: 'Bảng kiểm đếm giúp em làm gì khi làm thí nghiệm?', correct: 'Ghi lại và đếm số lần ra mỗi kết quả', wrong: ['Làm cho kết quả đổi khác', 'Đoán trước kết quả', 'Chọn người thắng cuộc'], explain: 'Bảng kiểm đếm dùng để ghi lại số lần của mỗi kết quả.', gen: '10.1.b' }); q.id = 'g18'; return q; },    () => { /* áo treo: chọn câu đúng */ const fills = { w: '#FFFFFF', b: '#2B2A33', g: '#9AA0A6' }, nm = { w: 'trắng', b: 'đen', g: 'xám' };
+      const cnt = { w: rnd(1, 3), b: rnd(2, 4), g: rnd(1, 3) }; const list = []; Object.keys(cnt).forEach(c => { for (let i = 0; i < cnt[c]; i++) list.push(c); }); const sh = shuffle(list), n = sh.length;
+      const mk = (c, ph) => sentence(ph, 'Malik', 'áo màu ' + nm[c]).replace('lấy ra áo', 'lấy được áo'); const cs = Object.keys(cnt), c0 = pick(cs), k = cnt[c0]; const right = mk(c0, phraseOf(k, n)); const wrongs = uniq(wrongPh(phraseOf(k, n), 4).map(p => mk(c0, p))).slice(0, 3);
+      const q = mcqQ({ pts: 100, prompt: 'Malik lấy ngẫu nhiên một chiếc áo thun từ giá treo. Câu nào dưới đây đúng?', html: shirts(sh.map(c => ({ fill: fills[c] }))), correct: right, wrong: wrongs, explain: `Có ${k}/${n} áo màu ${nm[c0]}: ${low(phraseOf(k, n))}.`, gen: '10.1.a' }); q.id = 'g6:' + sh.join('') + c0; q.src = 'SBT tr.111 · Bài 7'; return q; },
+    () => { const q = tfQ({ pts: 100, prompt: 'Đúng hay sai? Nếu một túi chỉ có bóng đỏ thì chắc chắn lấy được bóng đỏ.', ok: true, explain: 'Chỉ có bóng đỏ nên chắc chắn.', gen: '10.1.a' }); q.id = 'g7'; return q; },
+    () => { const q = tfQ({ pts: 100, prompt: 'Đúng hay sai? Búng đồng xu 10 lần thì chắc chắn được đúng 5 lần mặt ngửa.', ok: false, explain: 'Đó chỉ là khả năng; thực tế có thể ra số lần khác.', gen: '10.1.c' }); q.id = 'g8'; return q; },
+    () => { const q = tfQ({ pts: 50, prompt: 'Đúng hay sai? Khi gieo xúc xắc, số chấm nào cũng có khả năng ra như nhau.', ok: true, explain: 'Xúc xắc có 6 mặt giống nhau về khả năng.', gen: '10.1.c' }); q.id = 'g9'; return q; },
+    () => { const q = mcqQ({ pts: 100, prompt: 'Túi có 1 quả bóng đỏ và 3 quả bóng xanh. Lấy một quả mà không nhìn. Khả năng lấy được quả bóng xanh là…', correct: 'khả năng cao', wrong: ['không có khả năng', '50-50 cơ hội', 'khả năng thấp'], explain: 'Có 3 quả xanh trong 4 quả, nhiều hơn một nửa.', gen: '10.1.a' }); q.id = 'g10'; return q; },
+    () => { const q = mcqQ({ pts: 100, prompt: 'Một túi có 2 quả bóng đỏ và 2 quả bóng xanh. Khả năng lấy được quả bóng đỏ là…', correct: '50-50 cơ hội', wrong: ['khả năng cao', 'khả năng thấp', 'chắc chắn'], explain: '2 đỏ trong 4 quả, bằng một nửa.', gen: '10.1.a' }); q.id = 'g11'; return q; }
+  ];
+
+  GEN.TRAMS.push(
+    { id: 'x1', lesson: 'all', lbl: 'T1', icon: '💬', name: 'Trạm 1 · Từ ngữ may rủi', topic: 'Không có khả năng, khả năng thấp, 50-50, khả năng cao, chắc chắn', bank: K1 },
+    { id: 'x2', lesson: 'all', lbl: 'T2', icon: '👜', name: 'Trạm 2 · Túi bóng bí ẩn', topic: 'Đếm bóng trong túi để tìm khả năng', bank: K2 },
+    { id: 'x3', lesson: 'all', lbl: 'T3', icon: '🎡', name: 'Trạm 3 · Vòng quay may mắn', topic: 'Khả năng quay vào từng màu', bank: K3 },
+    { id: 'x4', lesson: 'all', lbl: 'T4', icon: '🧦', name: 'Trạm 4 · Ngăn kéo, tủ áo, lọ kẹo', topic: 'Đúng hay sai về khả năng lấy đồ vật', bank: K4 },
+    { id: 'x5', lesson: 'all', lbl: 'T5', icon: '🎲', name: 'Trạm 5 · Búng xu, gieo xúc xắc', topic: 'Làm thí nghiệm, đếm kết quả, nhận xét', bank: K5 },
+    { id: 'x6', lesson: 'all', lbl: 'T6', icon: '🧠', name: 'Trạm 6 · Thử thách nhà toán học', topic: 'Suy luận về khả năng và kết quả thí nghiệm', bank: K6 },
+    { id: 'x7', lesson: 'all', lbl: 'T7', icon: '🏆', name: 'Trạm 7 · Về đích: tổng hợp', topic: 'Trộn câu hỏi của cả 6 trạm', mix: ['x1', 'x2', 'x3', 'x4', 'x5', 'x6'], bank: [] }
+  );
+  GEN.LESSONS = [];
+  GEN.MTC = [
+    { id: '10.a', txt: 'Sử dụng các ngôn ngữ liên quan đến khả năng như "không có khả năng", "khả năng thấp", "50-50 cơ hội", "khả năng cao", "chắc chắn" để mô tả các tình huống quen thuộc.' },
+    { id: '10.b', txt: 'Thực hiện được các thí nghiệm ngẫu nhiên bằng cách sử dụng số lần thử nghiệm ít và nhiều.' },
+    { id: '10.c', txt: 'Trình bày và mô tả được kết quả bằng ngôn ngữ xác suất.' }
+  ];
+  GEN.MTB = [
+    { id: '10.1.a', mtc: '10.a', txt: 'Sử dụng các ngôn ngữ liên quan đến khả năng như "không có khả năng", "khả năng thấp", "50-50 cơ hội", "khả năng cao", "chắc chắn" để mô tả các tình huống quen thuộc.', keys: ['10.1.a'] },
+    { id: '10.1.b', mtc: '10.b', txt: 'Thực hiện được các thí nghiệm ngẫu nhiên bằng cách sử dụng số lần thử nghiệm ít và nhiều.', keys: ['10.1.b'] },
+    { id: '10.1.c', mtc: '10.c', txt: 'Trình bày và mô tả được kết quả của thí nghiệm ngẫu nhiên bằng ngôn ngữ xác suất.', keys: ['10.1.c'] }
+  ];
+  GEN.qLabel = k => { const m = GEN.MTB.find(b => b.keys.includes(k)); return m ? 'MTB ' + m.id + ' · ' + m.txt : k; };
+})();
+
+/* Nhạc nền vui nhẹ + âm thanh đúng/sai – tự tạo bằng Web Audio (không dùng file nhạc, không cần mạng) */
+(function () {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, master = null, musicGain = null, timer = null, nextT = 0, step = 0, on = true, started = false;
+  try { on = localStorage.getItem('xs_music') !== '0'; } catch (e) { }
+  const BPM = 104, SPB = 60 / BPM / 2;                    // mỗi bước = nốt móc đơn
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const CH = [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]];   // C, Am, F, G
+  const PENT = [0, 2, 4, 7, 9];
+  const motifs = [[0, 2, 4, 2, 3, 2, 1, 0], [4, 3, 2, 0, 1, 2, 3, 2], [0, 1, 2, 4, 3, 2, 1, 2], [2, 4, 3, 2, 1, 0, 1, 2]];
+  let motif = motifs[0];
+
+  function tone(t, f, dur, type, vol, dest) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function schedule() {
+    while (nextT < ctx.currentTime + 0.25) {
+      const bar = Math.floor(step / 8) % 4, s = step % 8, ch = CH[bar];
+      if (s === 0) motif = motifs[Math.floor(Math.random() * motifs.length)];
+      if (s % 4 === 0) tone(nextT, hz(ch[0] - 12), SPB * 3.6, 'triangle', 0.16, musicGain);           // bass
+      if (s % 2 === 1) tone(nextT, hz(ch[1] + 12), SPB * 0.8, 'sine', 0.05, musicGain);              // chấm phách nhẹ
+      const d = motif[s], root = [60, 57, 53, 55][bar];
+      if (s % 2 === 0 || Math.random() < .35) tone(nextT, hz(root + 12 + PENT[d % 5] + (d > 4 ? 12 : 0)), SPB * 1.6, 'sine', 0.1, musicGain);  // giai điệu
+      nextT += SPB; step++;
+    }
+  }
+  function ensure() {
+    if (!AC) return false;
+    if (!ctx) {
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination);
+      musicGain = ctx.createGain(); musicGain.gain.value = 0.5; musicGain.connect(master);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return true;
+  }
+  function play() {
+    if (!ensure() || timer) return;
+    nextT = ctx.currentTime + 0.1; step = 0; timer = setInterval(schedule, 80);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function sfx(notes, type, vol) {
+    if (!ensure()) return;
+    const t = ctx.currentTime + 0.01;
+    notes.forEach((m, i) => tone(t + i * 0.09, hz(m), 0.22, type, vol, master));
+  }
+  const btn = document.createElement('button');
+  btn.id = 'musicbtn'; btn.setAttribute('aria-label', 'Bật/tắt nhạc');
+  const paint = () => { btn.textContent = on ? '🔊' : '🔇'; btn.title = on ? 'Tắt nhạc nền' : 'Bật nhạc nền'; };
+  btn.onclick = () => {
+    on = !on; try { localStorage.setItem('xs_music', on ? '1' : '0'); } catch (e) { }
+    paint(); if (on) { started = true; play(); } else stop();
+  };
+  paint(); document.addEventListener('DOMContentLoaded', () => document.body.appendChild(btn));
+  if (document.body) document.body.appendChild(btn);
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) { stop(); ctx.suspend(); } else if (on && started) { ctx.resume(); play(); } });
+  window.SFX = {
+    start() { started = true; if (on) play(); },
+    ok() { sfx([72, 76, 79], 'triangle', 0.18); },
+    bad() { sfx([60, 56], 'sine', 0.16); },
+    win() { sfx([72, 76, 79, 84, 88], 'triangle', 0.2); }
+  };
+})();
+
+</script>
+<script>(function () {
+  const CFG = window.CONFIG || {};
+  const $ = s => document.querySelector(s);
+  const app = $('#app');
+  const DEMO = !CFG.SCRIPT_URL;
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const TRAMS = GEN.TRAMS;
+  let user = null, mode = 'solo', R = null, lesson = 'all';
+  const LESSONS = GEN.LESSONS;
+  const SEEN_N = 80;
+
+  /* ---------- gọi Google Apps Script ---------- */
+  async function api(action, params) {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(CFG.SCRIPT_URL + '?' + new URLSearchParams({ action, g: 'xs', ...params }), { signal: ctl.signal });
+      return await r.json();
+    } finally { clearTimeout(to); }
+  }
+  async function flush() {
+    if (DEMO) return;
+    let q = LS.get('xs_pending', []); if (!q.length) return;
+    const left = [];
+    for (const p of q) { try { const r = await api('save', p); if (!r.ok) left.push(p); } catch (e) { left.push(p); } }
+    LS.set('xs_pending', left);
+  }
+
+  const mascot = (cls = '') => `<svg class="mascot ${cls}" viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="22" width="88" height="88" rx="18" fill="#fff" stroke="#2B2A33" stroke-width="5"/><circle cx="40" cy="46" r="8" fill="#2B2A33"/><circle cx="80" cy="46" r="8" fill="#2B2A33"/><circle cx="60" cy="66" r="8" fill="#2B2A33"/><circle cx="40" cy="88" r="8" fill="#2B2A33"/><circle cx="80" cy="88" r="8" fill="#2B2A33"/><path d="M44 8 l8 14 M76 8 l-8 14" stroke="#2B2A33" stroke-width="5" stroke-linecap="round"/></svg>`;
+  const view = h => { app.innerHTML = h; window.scrollTo(0, 0); };
+
+  const isK = id => /^x/.test(id);
+  function mkUser(code, r) {
+    const best = r.best || {}; let plays = r.plays || 0, total = r.total || 0;
+    if (r.byTram) { plays = 0; total = 0; Object.keys(r.byTram).forEach(k => { if (isK(k)) { plays += r.byTram[k].plays; total += r.byTram[k].total; } }); }
+    else { plays = 0; total = 0; Object.keys(best).forEach(k => { if (isK(k)) { total += best[k]; plays++; } }); }
+    const kb = {}; Object.keys(best).forEach(k => { if (isK(k)) kb[k] = best[k]; });
+    return { code, name: r.name, cls: r.cls, plays, total, best: kb };
+  }
+  const seenKey = () => 'xs_seen_' + (user ? user.code : '');
+  /* ================= ĐĂNG NHẬP ================= */
+  function showLogin(msg) {
+    document.body.classList.remove('adm');
+    const last = LS.get('xs_last', '');
+    view(`<div class="card center login">${mascot('big')}
+      <h1>Thử Vận May</h1>
+      <p class="sub">Cùng ôn tập <b>Bài 10.1 · Khả năng xảy ra của biến cố</b>: không có khả năng, khả năng thấp, 50-50 cơ hội, khả năng cao và chắc chắn!</p>
+      ${DEMO ? '<div class="note">Chế độ chơi thử: chưa nối Google Sheets, điểm chỉ lưu trên máy này.</div>' : ''}
+      <label for="code">Nhập mã học sinh của em</label>
+      <input id="code" class="inp" autocomplete="off" autocapitalize="characters" placeholder="Ví dụ: VS12345" value="${esc(last)}">
+      <div class="err" id="err">${msg ? esc(msg) : ''}</div>
+      <button class="btn big" id="go">Vào chơi ▶</button></div>`);
+    const go = async () => {
+      const code = $('#code').value.trim().toUpperCase().replace(/\s+/g, '');
+      if (!code) { $('#err').textContent = 'Em hãy nhập mã học sinh nhé!'; return; }
+      window.SFX && SFX.start(); $('#go').disabled = true; $('#go').textContent = 'Đang vào…';
+      try {
+        if (DEMO) { const st = LS.get('xs_demo_' + code, { plays: 0, total: 0, best: {} }); user = { code, name: 'Bạn nhỏ', ...st }; }
+        else {
+          const r = await api('login', { code });
+          if (!r.ok) { showLogin(r.msg || 'Không tìm thấy mã này. Em kiểm tra lại với cô nhé!'); return; }
+          user = mkUser(code, r);
+        }
+        LS.set('xs_last', code); flush(); showHome();
+      } catch (e) { showLogin('Không kết nối được mạng. Em thử lại nhé!'); }
+    };
+    $('#go').onclick = go; $('#code').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+
+  /* ================= TRANG CHỦ ================= */
+  function showHome() {
+    view(`<div class="top"><div>${mascot('sm')}<b>Chào ${esc(user.name)}!</b></div><button class="link" id="out">Đổi bạn</button></div>
+      <div class="stats"><div><b>${user.total}</b><span>điểm tích lũy</span></div><div><b>${user.plays}</b><span>lần chơi</span></div></div>
+      <div class="card"><div class="h">Em chơi thế nào?</div>
+        <div class="seg"><button data-m="solo" class="${mode === 'solo' ? 'on' : ''}">🙋 Một mình</button><button data-m="team" class="${mode === 'team' ? 'on' : ''}">👨‍👩‍👧 Đấu với người nhà</button></div>
+        <p class="hint">${mode === 'team' ? 'Hai đội thay phiên nhau trên cùng một máy: em trả lời câu lẻ, người nhà trả lời câu chẵn. Hai câu liền nhau luôn cùng điểm cho công bằng.' : 'Mỗi lượt chơi có 10 câu. Chơi lại thì câu hỏi sẽ khác, em không thể học thuộc đáp án đâu!'}</p></div>
+      ${TRAMS.map(t => `<button class="tram" data-t="${t.id}"><span class="ic">${t.icon}</span><span class="tx"><b>${t.name}</b><small>${t.topic}</small></span><span class="bs">${user.best[t.id] ? '⭐ ' + user.best[t.id] : 'Chưa chơi'}</span></button>`).join('')}
+      <p class="legend">Câu dễ: <b>50 điểm</b> · Câu khó: <b>100 điểm</b></p>`);
+    document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { mode = b.dataset.m; showHome(); });
+    document.querySelectorAll('.tram').forEach(b => b.onclick = () => startRound(b.dataset.t));
+    $('#out').onclick = () => { user = null; showLogin(); };
+  }
+
+  /* ================= VÒNG CHƠI ================= */
+  function startRound(id) {
+    const team = mode === 'team';
+    const seenAll = LS.get(seenKey(), {});
+    R = { id, team, qs: GEN.makeRound(id, team, seenAll[id] || []), i: 0, sc: [0, 0], ok: [0, 0], max: [0, 0], log: [], rid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+    showQuestion();
+  }
+  function rememberSeen() {
+    const all = LS.get(seenKey(), {}), cur = (all[R.id] || []).concat(R.qs.map(q => q.id));
+    all[R.id] = cur.slice(-SEEN_N); LS.set(seenKey(), all);
+  }
+  const who = () => R.team ? (R.i % 2 === 0 ? 0 : 1) : 0;
+  const whoName = p => p === 0 ? user.name : 'Người nhà';
+
+  function showQuestion() {
+    const q = R.qs[R.i], p = who(), t = TRAMS.find(x => x.id === R.id);
+    view(`<div class="top"><button class="link" id="quit">✕ Thoát</button><div class="prog"><i style="width:${R.i / R.qs.length * 100}%"></i></div><span>${R.i + 1}/${R.qs.length}</span></div>
+      <div class="score ${R.team ? 'two' : ''}"><div class="${p === 0 ? 'turn' : ''}"><small>${esc(R.team ? user.name : 'Điểm')}</small><b>${R.sc[0]}</b></div>${R.team ? `<div class="${p === 1 ? 'turn' : ''}"><small>Người nhà</small><b>${R.sc[1]}</b></div>` : ''}</div>
+      ${R.team ? `<div class="turnbar p${p}">Lượt của <b>${esc(whoName(p))}</b></div>` : ''}
+      <div class="card q"><div class="badge ${q.pts === 100 ? 'hard' : ''}">${q.pts === 100 ? '🔥 Câu khó' : '🌱 Câu dễ'} · ${q.pts} điểm</div>${q.src ? `<div class="badge book">📘 ${esc(q.src)}</div>` : ''}
+        <div class="prompt">${q.prompt}</div>${q.html ? `<div class="vis">${q.html}</div>` : ''}<div id="ans"></div></div>
+      <div id="fb"></div>`);
+    $('#quit').onclick = () => { if (confirm('Thoát vòng chơi này? Điểm chưa được lưu.')) showHome(); };
+    const done = (frac, detail, chosen) => finishQ(q, p, frac, detail, chosen);
+    if (q.kind === 'mcq') mountMcq(q, done); else if (q.kind === 'type') mountType(q, done); else mountSlots(q, done);
+  }
+
+  function mountMcq(q, done) {
+    const L = 'ABCD';
+    $('#ans').innerHTML = `<div class="opts${q.optHtml ? ' pics' : ''}">${q.options.map((o, i) => `<button class="opt" data-i="${i}"><b>${L[i]}</b><span>${q.optHtml ? o.t : esc(o.t)}</span></button>`).join('')}</div>`;
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, ok = q.options[i].ok;
+      document.querySelectorAll('.opt').forEach((x, k) => { x.disabled = true; if (q.options[k].ok) x.classList.add('good'); });
+      if (!ok) b.classList.add('bad');
+      done(ok ? 1 : 0, ok ? '' : 'Đáp án đúng: <b>' + (q.optHtml ? 'hình ' + 'ABCD'[q.options.findIndex(o => o.ok)] : esc(q.options.find(o => o.ok).t)) + '</b>', q.optHtml ? 'hình ' + 'ABCD'[i] : q.options[i].t);
+    });
+  }
+  function mountType(q, done) {
+    $('#ans').innerHTML = `<div class="typebox"><input id="tin" class="inp num" inputmode="numeric" autocomplete="off" placeholder="?"><span class="unit">${q.unit}</span><button class="btn" id="tok">Trả lời</button></div>`;
+    const go = () => {
+      const v = $('#tin').value.trim().replace(',', '.'); if (v === '') { $('#tin').focus(); return; }
+      const ok = Number(v) === q.answer; $('#tin').disabled = true; $('#tok').disabled = true; $('#tin').classList.add(ok ? 'good' : 'bad');
+      done(ok ? 1 : 0, ok ? '' : `Đáp án đúng: <b>${q.answer} ${q.unit}</b>`, v);
+    };
+    $('#tok').onclick = go; $('#tin').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+
+  /* ---------- kéo thả (có cả chạm-chọn-chạm) ---------- */
+  function mountSlots(q, done) {
+    const tpl = q.tpl.replace(/\{\{(\d+)\}\}/g, (m, i) => `<span class="slot" data-i="${i}"></span>`);
+    $('#ans').innerHTML = `<div class="slotsarea">${tpl}</div><div class="bankwrap"><small>Kéo thẻ vào ô trống (hoặc chạm thẻ rồi chạm ô)</small><div class="bank" id="bank"></div></div><button class="btn big" id="chk" disabled>Kiểm tra</button>`;
+    const bank = $('#bank'), slots = [...document.querySelectorAll('.slot')], chk = $('#chk');
+    let sel = null, locked = false;
+    const shuf = q.chips.slice().sort(() => Math.random() - .5);
+    shuf.forEach(c => { const el = document.createElement('div'); el.className = 'chip'; el.dataset.id = c.id; el.innerHTML = c.html; bank.appendChild(el); bindChip(el); });
+    const upd = () => { chk.disabled = locked || slots.some(s => !s.querySelector('.chip')); };
+    function place(chip, tgt) {
+      if (locked) return;
+      if (tgt && tgt.classList.contains('slot')) { const occ = tgt.querySelector('.chip'); if (occ && occ !== chip) bank.appendChild(occ); tgt.appendChild(chip); } else bank.appendChild(chip);
+      if (sel) { sel.classList.remove('sel'); sel = null; } upd();
+    }
+    function bindChip(el) {
+      el.addEventListener('pointerdown', e => {
+        if (locked) return; e.preventDefault();
+        const sx = e.clientX, sy = e.clientY; let ghost = null, moved = false, ly = sy, timer = null;
+        const mv = ev => {
+          if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 7) { moved = true; ghost = el.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = el.offsetWidth + 'px'; document.body.appendChild(ghost); el.classList.add('lift'); }
+          ly = ev.clientY;
+          if (moved && !timer) timer = setInterval(() => { const H = window.innerHeight; if (ly > H - 90) window.scrollBy(0, 14); else if (ly < 90) window.scrollBy(0, -14); }, 16);
+          if (ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; }
+        };
+        const up = ev => {
+          document.removeEventListener('pointermove', mv); document.removeEventListener('pointercancel', up); if (timer) clearInterval(timer);
+          if (ghost) { ghost.remove(); el.classList.remove('lift'); }
+          if (moved) { const t = document.elementFromPoint(ev.clientX, ev.clientY), s = t && t.closest('.slot'), b = t && t.closest('.bank, .bankwrap'); if (s) place(el, s); else if (b) place(el, null); }
+          else if (el.parentNode.classList.contains('slot')) place(el, null);
+          else { if (sel && sel !== el) sel.classList.remove('sel'); sel = sel === el ? null : el; el.classList.toggle('sel', !!sel); }
+        };
+        document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up, { once: true }); document.addEventListener('pointercancel', up, { once: true });
+      });
+    }
+    slots.forEach(s => s.addEventListener('click', e => { if (sel && !e.target.closest('.chip')) place(sel, s); }));
+    chk.onclick = () => {
+      locked = true; chk.remove(); let good = 0; const wrong = [];
+      slots.forEach((s, i) => {
+        const chip = s.querySelector('.chip'), ok = chip && chip.dataset.id === q.slots[i].expect; if (ok) good++; s.classList.add(ok ? 'good' : 'bad');
+        if (!ok) { const ex = q.chips.find(c => c.id === q.slots[i].expect); const r = document.createElement('div'); r.className = 'reveal'; r.innerHTML = 'Đúng là: ' + ex.html.replace(/<br>/g, ' '); s.after(r); }
+      });
+      document.querySelectorAll('.chip').forEach(c => c.style.pointerEvents = 'none');
+      done(good / q.slots.length, good === q.slots.length ? '' : `Em xếp đúng <b>${good}/${q.slots.length}</b> ô.`);
+    };
+  }
+
+  /* ---------- sau mỗi câu ---------- */
+  function finishQ(q, p, frac, detail, chosen) {
+    if (p === 0) R.log.push([GEN.qKey(q), frac === 1 ? 1 : 0, String(chosen == null ? '' : chosen).slice(0, 40)]);
+    const gain = Math.round(q.pts * frac); R.sc[p] += gain; R.max[p] += q.pts; if (frac === 1) R.ok[p]++;
+    const last = R.i === R.qs.length - 1, ok = frac === 1;
+    window.SFX && (ok ? SFX.ok() : frac > 0 ? 0 : SFX.bad());
+    $('#fb').innerHTML = `<div class="fb ${ok ? 'good' : frac > 0 ? 'part' : 'bad'}">${mascot('sm')}<div><b>${ok ? pickOf(['Chính xác!', 'Giỏi quá!', 'Tuyệt vời!', 'Đúng rồi!']) : frac > 0 ? 'Gần đúng rồi!' : 'Chưa đúng, cố lên nhé!'}</b> <span class="gain">+${gain} điểm</span>
+      ${detail ? `<div>${detail}</div>` : ''}<div class="how"><b>Cách làm:</b> ${q.explain}</div></div></div><button class="btn big" id="nx">${last ? 'Xem kết quả 🏆' : 'Câu tiếp theo ▶'}</button>`;
+    $('#nx').onclick = () => { if (last) showResult(); else { R.i++; showQuestion(); } };
+    $('#nx').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  const pickOf = a => a[Math.floor(Math.random() * a.length)];
+
+  /* ================= KẾT QUẢ ================= */
+  function showResult() {
+    const t = TRAMS.find(x => x.id === R.id), nq = R.team ? R.qs.length / 2 : R.qs.length;
+    const frac = R.sc[0] / (R.max[0] || 1), stars = frac >= .85 ? 3 : frac >= .6 ? 2 : frac >= .3 ? 1 : 0;
+    let battle = '';
+    if (R.team) battle = R.sc[0] === R.sc[1] ? 'Hai đội hoà nhau!' : R.sc[0] > R.sc[1] ? `🎉 Đội ${esc(user.name)} thắng!` : '🎉 Đội Người nhà thắng!';
+    view(`<div class="card center">${mascot('big')}<h2>${t.name}</h2>
+      <div class="stars">${[0, 1, 2].map(i => `<span class="${i < stars ? 'on' : ''}">★</span>`).join('')}</div>
+      <div class="bigscore">${R.sc[0]} <small>/ ${R.max[0]} điểm</small></div>
+      <p>${esc(user.name)} đúng <b>${R.ok[0]}/${nq}</b> câu</p>
+      ${R.team ? `<p class="battle"><b>${battle}</b><br>Người nhà: ${R.sc[1]} điểm (đúng ${R.ok[1]}/${nq} câu)</p>` : ''}
+      <div class="note" id="sv">Đang lưu kết quả…</div>
+      <button class="btn big" id="again">🔁 Chơi lại (câu hỏi mới)</button><button class="btn ghost big" id="home">Về các trạm</button></div>`);
+    $('#again').onclick = () => startRound(R.id); $('#home').onclick = showHome;
+    window.SFX && SFX.win();
+    rememberSeen();
+    save(stars);
+  }
+  async function save(stars) {
+    const t = TRAMS.find(x => x.id === R.id);
+    const p = { code: user.code, tram: R.id, mode: R.team ? 'Đấu với người nhà' : 'Một mình', score: R.sc[0], correct: R.ok[0], total: R.team ? R.qs.length / 2 : R.qs.length, fam: R.team ? R.sc[1] : '', rid: R.rid, tn: t.name, qs: JSON.stringify(R.log) };
+    user.total += p.score; user.plays += 1; user.best[R.id] = Math.max(user.best[R.id] || 0, p.score);
+    if (DEMO) { LS.set('xs_demo_' + user.code, { plays: user.plays, total: user.total, best: user.best }); $('#sv') && ($('#sv').textContent = 'Đã lưu trên máy này (chế độ chơi thử).'); return; }
+    try { const r = await api('save', p); if (!r.ok) throw 0; $('#sv') && ($('#sv').textContent = '✓ Đã lưu kết quả cho cô!'); $('#sv') && $('#sv').classList.add('ok'); }
+    catch (e) { const q = LS.get('xs_pending', []); q.push(p); LS.set('xs_pending', q); $('#sv') && ($('#sv').textContent = 'Chưa lưu được (mất mạng?). Em mở lại game khi có mạng, máy sẽ tự gửi.'); }
+  }
+
+  /* ---------- điểm nghẽn theo mục tiêu bài / mục tiêu chương ---------- */
+  function objectives(items, names, c) {
+    const its = items.filter(x => !c || x[1] === c);
+    const nm = id => esc(names[id] || id), pct = v => Math.round(v * 100) + '%';
+    if (!its.length) return '';
+    const calc = (keys) => {
+      const set = {}; keys.forEach(k => set[k] = 1);
+      const st = {}; let n = 0, ok = 0;
+      its.forEach(x => { if (!set[x[2]]) return; n++; ok += x[3]; const s = st[x[0]] || (st[x[0]] = { n: 0, ok: 0 }); s.n++; s.ok += x[3]; });
+      const stuck = Object.keys(st).filter(id => st[id].n >= 3 && st[id].ok / st[id].n < .6);
+      return { n, rate: n ? ok / n : 0, nst: Object.keys(st).length, stuck };
+    };
+    const badge = r => r.n < 5 ? '<span class="bd g">Chưa đủ dữ liệu</span>' : r.rate >= .85 ? '<span class="bd ok">✅ Đạt</span>' : r.rate >= .6 ? '<span class="bd mid">🟡 Cần củng cố</span>' : '<span class="bd bad">🔴 Điểm nghẽn</span>';
+    const row = (id, txt, r) => `<tr><td><b>${id}</b><br><small>${esc(txt)}</small></td><td>${r.n}</td><td><b>${r.n ? pct(r.rate) : '–'}</b></td><td>${badge(r)}</td><td>${r.stuck.length ? r.stuck.map(nm).join(', ') : '–'}</td></tr>`;
+    const head = '<tr><th>Mục tiêu</th><th>Số lượt</th><th>Tỉ lệ đúng</th><th>Mức</th><th>Bạn cần kèm (đúng &lt; 60%, từ 3 câu)</th></tr>';
+    const mtb = GEN.MTB.map(m => ({ m, r: calc(m.keys) }));
+    const mtc = GEN.MTC.map(m => ({ m, r: calc([].concat(...GEN.MTB.filter(b => b.mtc === m.id).map(b => b.keys))) }));
+    return `<h3>🎯 Điểm nghẽn theo mục tiêu</h3><p class="hint">Gom các câu hỏi về mục tiêu bài (MTB) và nhóm mục tiêu chương (MTC) của Toán, Bài 10.1 Khả năng xảy ra của biến cố.</p>
+      <h4>Mục tiêu chương (MTC)</h4><div class="scroll"><table class="tbl">${head}${mtc.map(o => row('MTC ' + o.m.id, o.m.txt, o.r)).join('')}</table></div>
+      <h4>Mục tiêu bài (MTB)</h4><div class="scroll"><table class="tbl">${head}${mtb.map(o => row('MTB ' + o.m.id, o.m.txt, o.r)).join('')}</table></div>`;
+  }
+
+  /* ---------- phân tích từng dạng câu ---------- */
+  function analysis(items, names, c) {
+    const its = items.filter(x => !c || x[1] === c);
+    if (!its.length) return '<h3>Phân tích theo dạng câu</h3><div class="note">Chưa có dữ liệu từng câu. Các lượt chơi mới (sau khi cô cập nhật game) sẽ hiện ở đây.</div>';
+    const by = {};
+    its.forEach(x => {
+      const k = by[x[2]] || (by[x[2]] = { n: 0, ok: 0, wrong: {}, st: {} });
+      k.n++; k.ok += x[3];
+      if (!x[3] && x[4]) k.wrong[x[4]] = (k.wrong[x[4]] || 0) + 1;
+      const s = k.st[x[0]] || (k.st[x[0]] = { n: 0, ok: 0 }); s.n++; s.ok += x[3];
+    });
+    const arr = Object.keys(by).map(key => {
+      const k = by[key], stuck = Object.keys(k.st).filter(id => k.st[id].n >= 2 && k.st[id].ok / k.st[id].n < .5);
+      const top = Object.keys(k.wrong).sort((a, b) => k.wrong[b] - k.wrong[a])[0];
+      return { key, label: GEN.qLabel(key), n: k.n, rate: k.ok / k.n, stuck, nst: Object.keys(k.st).length, top, topN: top ? k.wrong[top] : 0 };
+    });
+    const pct = v => Math.round(v * 100) + '%';
+    const good = arr.filter(a => a.n >= 5 && a.rate >= .85).sort((a, b) => b.n - a.n).slice(0, 8);
+    const bad = arr.filter(a => a.n >= 5 && a.rate < .6).sort((a, b) => a.rate - b.rate).slice(0, 8);
+    const jam = arr.filter(a => a.stuck.length >= 2 || (a.stuck.length >= 1 && a.stuck.length / a.nst >= .2)).sort((a, b) => b.stuck.length - a.stuck.length).slice(0, 8);
+    const nm = id => esc(names[id] || id);
+    const tb = (head, rows) => rows.length ? `<div class="scroll"><table class="tbl"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.join('')}</table></div>` : '<div class="note">Chưa có dạng câu nào ở mục này.</div>';
+    const perSt = {};
+    arr.forEach(a => a.stuck.forEach(id => (perSt[id] = perSt[id] || []).push(a.label)));
+    const kem = Object.keys(perSt).sort((a, b) => perSt[b].length - perSt[a].length).slice(0, 15);
+    return `<h3>✅ Làm đúng nhiều</h3>${tb(['Dạng câu', 'Số lượt', 'Tỉ lệ đúng'], good.map(a => `<tr><td>${esc(a.label)}</td><td>${a.n}</td><td><b>${pct(a.rate)}</b></td></tr>`))}
+      <h3>❌ Làm sai nhiều</h3>${tb(['Dạng câu', 'Số lượt', 'Tỉ lệ đúng', 'Đáp án sai hay gặp nhất'], bad.map(a => `<tr><td>${esc(a.label)}</td><td>${a.n}</td><td><b>${pct(a.rate)}</b></td><td>${a.top ? esc(a.top) + ' (' + a.topN + ' lần)' : ''}</td></tr>`))}
+      <h3>🚧 Điểm nghẽn (chơi lại vẫn sai)</h3><p class="hint">Dạng câu mà bạn đã gặp từ 2 lần trở lên nhưng đúng dưới một nửa.</p>${tb(['Dạng câu', 'Số bạn kẹt', 'Các bạn'], jam.map(a => `<tr><td>${esc(a.label)}</td><td><b>${a.stuck.length}</b>/${a.nst}</td><td>${a.stuck.slice(0, 8).map(nm).join(', ')}${a.stuck.length > 8 ? '…' : ''}</td></tr>`))}
+      <h3>🤝 Bạn cần cô kèm thêm</h3>${tb(['Bạn', 'Số dạng đang kẹt', 'Các dạng'], kem.map(id => `<tr><td>${nm(id)}</td><td><b>${perSt[id].length}</b></td><td>${perSt[id].slice(0, 3).map(esc).join('; ')}${perSt[id].length > 3 ? '…' : ''}</td></tr>`))}`;
+  }
+
+  /* ================= TRANG CÔ (#admin) ================= */
+  function showAdmin() {
+    document.body.classList.add('adm');
+    const saved = LS.get('xs_ak', '');
+    view(`<div class="card"><h2>Trang của cô</h2>${DEMO ? '<div class="note">Chưa cài SCRIPT_URL nên chưa xem được dữ liệu thật.</div>' : ''}
+      <label>Mật khẩu cô đã đặt trong Apps Script</label><input id="ak" type="password" class="inp" value="${esc(saved)}">
+      <label class="chk"><input type="checkbox" id="rm" ${saved ? 'checked' : ''}> Nhớ mật khẩu trên máy này</label>
+      <button class="btn" id="al">Xem tiến độ cả lớp</button><div id="ares"></div></div>`);
+    const L91 = TRAMS, L92 = [];
+    const played = (x, t) => Object.prototype.hasOwnProperty.call(x.best, t.id);
+    const nDone = (x, L) => L.filter(t => played(x, t)).length;
+    const status = x => x.plays === 0 ? 'none' : (nDone(x, L91) === L91.length && nDone(x, L92) === L92.length) ? 'done' : 'some';
+    const SLAB = { none: '⬜ Chưa chơi', some: '🟡 Đang chơi', done: '✅ Hoàn thành' };
+    const chips = (x, L) => `<span class="chips">${L.map(t => `<i class="${played(x, t) ? 'on' : ''}" title="${esc(t.name)}${played(x, t) ? ': ' + x.best[t.id] + ' điểm' : ': chưa làm'}">${esc(t.lbl)}${played(x, t) ? '<b>' + x.best[t.id] + '</b>' : ''}</i>`).join('')}</span>`;
+    async function load() {
+      const key = $('#ak').value;
+      $('#ares').innerHTML = 'Đang tải…';
+      try {
+        const r = await api('summary', { key }); if (!r.ok) { $('#ares').innerHTML = '<div class="err">' + esc(r.msg || 'Sai mật khẩu') + '</div>'; return; }
+        LS.set('xs_ak', $('#rm').checked ? key : '');
+        let items = [];
+        try { const ri = await api('items', { key }); if (ri.ok) items = ri.items; } catch (e) { }
+        r.rows = r.rows.map(x => { const u = mkUser(x.code, x); return Object.assign({}, x, { plays: u.plays, total: u.total, best: u.best }); });
+        items = items.filter(x => isK(String(x[5] || '')));
+        const names = {}; r.rows.forEach(x => names[x.code] = x.name);
+        const classes = [...new Set(r.rows.map(x => x.cls).filter(Boolean))].sort();
+        let c = '', f = 'all';
+        let rate = Number(LS.get('xs_rate', 1)) || 1;
+        let paid = {}; try { paid = JSON.parse(LS.get('xs_paid', '{}')) || {}; } catch (e) { }
+        const xu = x => Math.floor(x.total / rate), moi = x => Math.max(0, xu(x) - (paid[x.code] || 0));
+        const draw = () => {
+          const base = r.rows.filter(x => !c || x.cls === c);
+          const cnt = { all: base.length, none: 0, some: 0, done: 0, l91: 0, l92: 0 };
+          base.forEach(x => { cnt[status(x)]++; if (nDone(x, L91) === L91.length) cnt.l91++; if (nDone(x, L92) === L92.length) cnt.l92++; });
+          const rows = base.filter(x => f === 'all' || (f === 'l91' ? nDone(x, L91) === L91.length : f === 'l92' ? nDone(x, L92) === L92.length : status(x) === f));
+          const card = (k, n, lab) => `<button class="sc ${f === k ? 'on' : ''}" data-f="${k}"><b>${n}</b><span>${lab}</span></button>`;
+          const notYet = base.filter(x => status(x) === 'none').map(x => esc(x.name || x.code));
+          $('#ares').innerHTML = `<div class="adm"><select id="cf"><option value="">Tất cả lớp</option>${classes.map(x => `<option ${x === c ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select><button class="btn" id="csv">Xuất file Excel (CSV)</button></div>
+          <div class="sgrid">${card('all', cnt.all, 'Cả lớp')}${card('none', cnt.none, 'Chưa chơi')}${card('some', cnt.some, 'Đang chơi')}${card('done', cnt.done, 'Hoàn thành tất cả')}</div>
+          ${notYet.length ? `<div class="note"><b>Chưa chơi (${notYet.length}):</b> ${notYet.join(', ')}</div>` : '<div class="note ok">Cả lớp đều đã chơi 🎉</div>'}
+          <div class="note">🪙 Cứ <input id="rate" type="number" min="1" value="${rate}" style="width:70px"> điểm = 1 xu. Cả lớp cần cộng thêm: <b>${base.reduce((a, x) => a + moi(x), 0)}</b> xu. <button class="btn" id="paid">Cô đã cộng xong</button><br><small>Bấm "Cô đã cộng xong" để máy nhớ số xu đã cộng; lần sau cột "Xu cần cộng thêm" chỉ hiện phần mới chơi thêm.</small></div>
+          <div class="scroll"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Trạng thái</th><th>Các trạm (${L91.length})</th><th>Số lần chơi</th><th>Tổng điểm</th><th>Xu</th><th>Xu cần cộng thêm</th><th>Lần cuối</th></tr>
+          ${rows.map(x => `<tr><td>${esc(x.name || x.code)}<br><small>${esc(x.code)}</small></td><td>${esc(x.cls || '')}</td><td>${SLAB[status(x)]}</td><td>${chips(x, L91)}<small>${nDone(x, L91)}/${L91.length}</small></td><td>${x.plays}</td><td><b>${x.total}</b></td><td>${xu(x)}</td><td><b>${moi(x)}</b></td><td>${esc(x.last || '')}</td></tr>`).join('') || '<tr><td colspan="9">Không có bạn nào.</td></tr>'}</table></div>
+          <p class="hint">Ô xanh = bạn đã làm trạm đó (số nhỏ là điểm cao nhất). Ô xám = chưa làm.</p>` + objectives(items, names, c) + analysis(items, names, c);
+          $('#rate').onchange = e => { rate = Math.max(1, Number(e.target.value) || 1); LS.set('xs_rate', rate); draw(); };
+          $('#paid').onclick = () => { if (!confirm('Máy sẽ nhớ là đã cộng xu cho các bạn trong danh sách đang hiện. Tiếp tục?')) return; base.forEach(x => paid[x.code] = xu(x)); LS.set('xs_paid', JSON.stringify(paid)); draw(); };
+          $('#cf').onchange = e => { c = e.target.value; draw(); };
+          document.querySelectorAll('.sc').forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
+          $('#csv').onclick = () => {
+            const head = ['Mã HS', 'Họ tên', 'Lớp', 'Trạng thái', 'Số trạm đã chơi', 'Số lần chơi', 'Tổng điểm', 'Xu', 'Xu cần cộng thêm', ...TRAMS.map(t => 'Điểm cao nhất ' + t.lbl), 'Lần chơi gần nhất'];
+            const lines = [head, ...rows.map(x => [x.code, x.name, x.cls, SLAB[status(x)].replace(/^\S+\s/, ''), nDone(x, L91) + '/' + L91.length, x.plays, x.total, xu(x), moi(x), ...TRAMS.map(t => played(x, t) ? x.best[t.id] : ''), x.last])].map(l => l.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','));
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'tien-do-thu-van-may.csv'; a.click();
+          };
+        };
+        draw();
+      } catch (e) { $('#ares').innerHTML = '<div class="err">Không kết nối được.</div>'; }
+    }
+    $('#al').onclick = load;
+    $('#ak').onkeydown = e => { if (e.key === 'Enter') load(); };
+    if (saved && !DEMO) load();
+  }
+
+  window.addEventListener('hashchange', () => location.hash === '#admin' ? showAdmin() : showLogin());
+  if (location.hash === '#admin') showAdmin(); else showLogin();
+  window.__tt = { getR: () => R, setUser: u => { user = u; }, showHome, startRound, setMode: m => { mode = m; } }; // dùng cho kiểm thử
+})();
+</script>
+</body>
+</html>

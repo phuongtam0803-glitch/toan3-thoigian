@@ -14,6 +14,7 @@
 const ADMIN_KEY = 'toan3a4-2026';
 const SHEET_ID = '1hy4wKIOnxSoYJVhpSHdTZM0G19XMGfR2wyRbrYDPxG0'; // game Toán
 const SHEET_ID_KH = '1beZrYj8NimQGRo3esKH0Z3iispoK_nbluwRSmrFi28w'; // game Khoa học (game gửi g=kh)
+const SHEET_ID_XS = '11IjazvPXPccdiaWetUMSftjVaj_VmzhB9swGGvmMnys'; // game Xác suất 10.1 (g=xs)
 const SHEET_DS = 'DanhSach';
 const SHEET_KQ = 'KetQua';
 const SHEET_CH = 'CauHoi';
@@ -31,7 +32,7 @@ function caiDat() {
   }
 }
 
-function ss_(g) { return SpreadsheetApp.openById(g === 'kh' ? SHEET_ID_KH : SHEET_ID); }
+function ss_(g) { return SpreadsheetApp.openById(g === 'kh' ? SHEET_ID_KH : g === 'xs' ? SHEET_ID_XS : SHEET_ID); }
 function dsSheet_(g) {
   const ss = ss_(g);
   let ds = ss.getSheetByName(SHEET_DS);
@@ -93,7 +94,7 @@ function ghiCauHoi_(code, cls, rid, tram, qs, g) {
 
 function doGet(e) {
   const p = e.parameter || {};
-  const g = p.g === 'kh' ? 'kh' : '';
+  const g = p.g === 'kh' ? 'kh' : p.g === 'xs' ? 'xs' : '';
   try {
     if (p.action === 'login') {
       const code = String(p.code || '').trim().toUpperCase();
