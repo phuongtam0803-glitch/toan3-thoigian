@@ -230,7 +230,7 @@ window.CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwoK58itX
     }
     return out;
   };
-  GEN.qKey = q => 'B:' + q.id;
+  GEN.qKey = q => q.gen || ('B:' + q.id);
   if (typeof module !== 'undefined') module.exports = root.GEN;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
